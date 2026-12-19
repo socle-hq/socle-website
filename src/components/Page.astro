@@ -1,0 +1,400 @@
+---
+import Sprite from './Sprite.astro';
+import '../styles/socle.css';
+import '../styles/site.css';
+import { locales, languages, strings, size, type Locale } from '../i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = strings[lang];
+const site = 'https://socle.heyramzy.com';
+const url = site + languages[lang].path;
+const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
+
+// The demo's figures, from the prototype's Compress PDF run.
+const files = [
+  { name: 'scan-contract', before: 18.4, after: 6.0 },
+  { name: 'report-2026', before: 4.9, after: 2.4 },
+  { name: 'invoice-0921', before: 1.3, after: 1.1 },
+];
+const step3Desc = t.step3Desc.replace('{from}', size(t, 24.6)).replace('{to}', size(t, 9.5));
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Socle Tools',
+  url,
+  description: t.description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11, macOS 13 or later, Linux',
+  softwareVersion: '0.1',
+  downloadUrl: releases,
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  inLanguage: locales.map((l) => languages[l].tag),
+  image: site + '/assets/og.png',
+};
+
+// Texts the scripts need, in this page's language.
+const ui = {
+  themeLabel: t.theme,
+  themes: { system: t.themeSystem, light: t.themeLight, dark: t.themeDark },
+  ctaFor: t.ctaFor,
+  kbdMobile: t.kbdMobile,
+  lang,
+  hints: Object.fromEntries(locales.map((l) => [l, { text: strings[l].hint, go: strings[l].hintGo, close: strings[l].close, path: languages[l].path, tag: languages[l].tag }])),
+};
+---
+<!doctype html>
+<html lang={languages[lang].tag}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.title}</title>
+<meta name="description" content={t.description}>
+<link rel="canonical" href={url}>
+{locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path}>)}
+<link rel="alternate" hreflang="x-default" href={site + '/'}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={languages[lang].og}>
+<meta property="og:site_name" content="Socle Tools">
+<meta property="og:title" content={t.title}>
+<meta property="og:description" content={t.ogDescription}>
+<meta property="og:image" content={site + '/assets/og.png'}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={t.ogAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<script is:inline>
+  // Theme: the visitor's choice, or the system's. Runs before paint to avoid a flash.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('socle-site-theme'); } catch (e) {}
+    var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+</head>
+<body>
+<Sprite />
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href={languages[lang].path} aria-label={t.backToTop}>
+      <img class="light-only" src="/assets/brand/socle-tools-colour.svg" alt="Socle Tools" width="157" height="26">
+      <img class="dark-only" src="/assets/brand/socle-tools-reversed.svg" alt="Socle Tools" width="157" height="26">
+    </a>
+    <nav aria-label={t.navMain}>
+      <a href="#features">{t.navHow}</a>
+      <a href="#free">{t.navOpen}</a>
+      <a href="https://github.com/socle-hq/socle-tools">GitHub</a>
+    </nav>
+    <details class="theme lang-menu" id="lang-menu">
+      <summary aria-label={t.language + ': ' + languages[lang].name} title={t.language + ': ' + languages[lang].name}><svg aria-hidden="true"><use href="#i-globe"/></svg><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <div class="lang-list">
+        {locales.map((l) => <a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}{l === lang && <svg aria-hidden="true"><use href="#i-check"/></svg>}</a>)}
+      </div>
+    </details>
+    <details class="theme" id="theme">
+      <summary aria-label={t.theme}><svg aria-hidden="true"><use href="#i-monitor"/></svg><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <div class="theme-menu" role="menu">
+        <button type="button" role="menuitemradio" data-v="system" aria-label={t.themeSystem} title={t.themeSystem}><svg aria-hidden="true"><use href="#i-monitor"/></svg></button>
+        <button type="button" role="menuitemradio" data-v="light" aria-label={t.themeLight} title={t.themeLight}><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button type="button" role="menuitemradio" data-v="dark" aria-label={t.themeDark} title={t.themeDark}><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </div>
+    </details>
+    <a class="btn btn-primary" href="#download">{t.download}</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <a class="pill" href={releases}><b>0.1</b>{t.pill}<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <h1>{t.h1}</h1>
+        <p class="sub">{t.sub}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-download"/></svg><span>{t.cta}</span></a>
+          <a class="link" href="#download">{t.other}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="meta">{t.heroMeta}</p>
+      </div>
+      <div class="lanes" role="img" aria-label={t.lanesAria}>
+        <div class="lane lane-web">
+          <p class="lane-title">{t.laneWeb}</p>
+          <div class="track">
+            <span class="chip"><svg><use href="#i-file"/></svg>passport.pdf</span>
+            <span class="path"><i class="trip"></i></span>
+            <span class="server"><svg><use href="#i-server"/></svg><span>{t.server}</span></span>
+            <span class="path"></span>
+            <span class="chip">passport.pdf</span>
+          </div>
+          <p class="lane-note">{t.laneWebNote}</p>
+        </div>
+        <div class="lane lane-here">
+          <p class="lane-title">{t.laneHere}</p>
+          <div class="track">
+            <span class="chip"><svg><use href="#i-file"/></svg>passport.pdf</span>
+            <span class="path solid"></span>
+            <span class="chip out"><svg><use href="#i-file"/></svg>passport-compressed.pdf</span>
+          </div>
+          <p class="lane-note">{t.laneHereNote}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>{t.demoH2}</h2>
+        <p>{t.demoSub}</p>
+      </div>
+      <ol class="demo" id="demo">
+        <li class="step is-on">
+          <button type="button" class="step-head" aria-controls="v1" aria-expanded="true"><span class="num mono">1</span><span><b>{t.step1}</b><span class="desc">{t.step1Before} <span id="kbd-hint">Ctrl K</span> {t.step1After}</span></span><i class="run" aria-hidden="true"></i></button>
+          <figure class="view" id="v1"><img class="light-only" src="/assets/screens/crop-home-light.webp" alt={t.step1Alt} width="1789" height="1000" loading="lazy"><img class="dark-only" src="/assets/screens/crop-home-dark.webp" alt={t.step1Alt} width="1789" height="1000" loading="lazy"><span class="dz" aria-hidden="true"></span><span class="dz-ico" aria-hidden="true"><svg><use href="#i-upload"/></svg></span><span class="drag" aria-hidden="true"><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span></span></figure>
+        </li>
+        <li class="step">
+          <button type="button" class="step-head" aria-controls="v2" aria-expanded="false"><span class="num mono">2</span><span><b>{t.step2}</b><span class="desc">{t.step2Desc}</span></span><i class="run" aria-hidden="true"></i></button>
+          <figure class="view" id="v2"><img class="light-only" src="/assets/screens/crop-compress-light.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"><img class="dark-only" src="/assets/screens/crop-compress-dark.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"></figure>
+        </li>
+        <li class="step">
+          <button type="button" class="step-head" aria-controls="v3" aria-expanded="false"><span class="num mono">3</span><span><b>{t.step3}</b><span class="desc">{step3Desc}</span></span><i class="run" aria-hidden="true"></i></button>
+          <figure class="view view-folder" id="v3">
+            <div class="folder" role="img" aria-label={t.folderAria}>
+              <div class="folder-bar"><svg aria-hidden="true"><use href="#i-folder"/></svg>{t.folder}<span class="mono">{size(t, 24.6)} → {size(t, 9.5)}</span></div>
+              <ul>
+                {files.map((f) => (
+                  <>
+                    <li><svg aria-hidden="true"><use href="#i-file"/></svg><span>{f.name}.pdf</span><span class="mono">{size(t, f.before)}</span></li>
+                    <li class="new"><svg aria-hidden="true"><use href="#i-file"/></svg><span>{f.name}-compressed.pdf</span><span class="tag-new">{t.newFile}</span><span class="mono">{size(t, f.after)}</span></li>
+                  </>
+                ))}
+              </ul>
+            </div>
+          </figure>
+        </li>
+      </ol>
+
+      <div class="more">
+        <h3 class="more-title">{t.moreTitle}</h3>
+        <ul class="more-list">
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-image"/></svg></span><b>{t.more1}</b><span>{t.more1Desc}</span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-film"/></svg></span><b>{t.more2}</b><span>{t.more2Desc}</span></li>
+          <li><span class="ic"><svg aria-hidden="true"><use href="#i-download"/></svg></span><b>{t.more3}</b><span>{t.more3Desc}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="promise" id="free">
+    <div class="wrap">
+      <h2>{t.promiseH2}</h2>
+      <div class="promises">
+        <div><svg class="n" aria-hidden="true"><use href="#i-github"/></svg><b>{t.promise1}</b><p>{t.promise1Desc}</p></div>
+        <div><svg class="n" aria-hidden="true"><use href="#i-user-x"/></svg><b>{t.promise2}</b><p>{t.promise2Desc}</p></div>
+        <div><svg class="n" aria-hidden="true"><use href="#i-copy"/></svg><b>{t.promise3}</b><p>{t.promise3Desc}</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="langs-h">{t.langsH2}</h2>
+      <p class="langs">
+        {locales.map((l, k) => (
+          <>
+            {k > 0 && <i>/</i>}
+            <a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>
+          </>
+        ))}
+      </p>
+      <p class="langs-note">{t.langsNote}</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>{t.dlH2}</h2>
+      </div>
+      <div class="dl">
+        <div class="dl-row" data-os="windows">
+          <h3>Windows<span class="tag">{t.yourSystem}</span></h3>
+          <div><p class="req">{t.winReq}</p><p class="mono">{t.winFile}</p></div>
+          <div class="btns"><a class="btn btn-ghost" href={releases}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a></div>
+        </div>
+        <div class="dl-row" data-os="mac">
+          <h3>Mac<span class="tag">{t.yourSystem}</span></h3>
+          <div><p class="req">{t.macReq}</p><p class="mono">{t.macFile}</p></div>
+          <div class="btns"><a class="btn btn-ghost" href={releases}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</a><a class="btn btn-ghost" href={releases}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</a></div>
+        </div>
+        <div class="dl-row" data-os="linux">
+          <h3>Linux<span class="tag">{t.yourSystem}</span></h3>
+          <div><p class="req">{t.linuxReq}</p><p class="mono">.AppImage · .deb</p></div>
+          <div class="btns"><a class="btn btn-ghost" href={releases}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a></div>
+        </div>
+      </div>
+      <div class="notes">
+        <p><b>{t.macQ}</b> {t.macA}</p>
+        <!-- Install help: replace with the maintainer's help page link when it exists. -->
+        <p><b>{t.launchQ}</b> {t.launchA} <a class="help-link" href={releases}>{t.help}</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a class="socle-line" href="https://github.com/socle-hq">{t.socleProject}</a>. {t.legal}</p>
+    <nav aria-label={t.footerAria}>
+      <a href="https://github.com/socle-hq/socle-tools">{t.source}</a>
+      <a href="https://github.com/socle-hq/socle-tools/blob/main/LICENSE">{t.licence}</a>
+      <a href="https://github.com/socle-hq/socle-tools/blob/main/TRADEMARKS.md">{t.trademarks}</a>
+      <a href="mailto:socle@heyramzy.com">socle@heyramzy.com</a>
+    </nav>
+    <nav class="lang-nav" aria-label={t.language}>
+      {locales.map((l) => <a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<div class="lang-hint" id="lang-hint" hidden>
+  <p></p>
+  <a class="btn btn-primary" href="/"></a>
+  <button type="button" class="lang-close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+
+<script is:inline define:vars={{ ui }}>
+  // Theme menu: System follows the computer, Light and Dark force a theme.
+  (function () {
+    var menu = document.getElementById('theme'), media = matchMedia('(prefers-color-scheme: dark)');
+    var icons = { system: 'monitor', light: 'sun', dark: 'moon' };
+    var choice = 'system';
+    try { choice = localStorage.getItem('socle-site-theme') || 'system'; } catch (e) {}
+    function apply() {
+      var dark = choice === 'dark' || (choice === 'system' && media.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      var summary = menu.querySelector('summary');
+      summary.setAttribute('aria-label', ui.themeLabel + ': ' + ui.themes[choice]);
+      summary.title = ui.themeLabel + ': ' + ui.themes[choice];
+      summary.querySelector('use').setAttribute('href', '#i-' + icons[choice]);
+      menu.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.v === choice)); });
+    }
+    menu.querySelectorAll('[data-v]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        choice = b.dataset.v;
+        try { localStorage.setItem('socle-site-theme', choice); } catch (e) {}
+        apply();
+        menu.open = false;
+      });
+    });
+    media.addEventListener('change', function () { if (choice === 'system') apply(); });
+    var langMenu = document.getElementById('lang-menu');
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target)) menu.open = false;
+      if (!langMenu.contains(e.target)) langMenu.open = false;
+    });
+    apply();
+  })();
+
+  // Demo: the three steps play in turn while the section is on screen. Clicking a step shows it and starts the cycle again from there.
+  (function () {
+    var demo = document.getElementById('demo'), steps = [].slice.call(demo.querySelectorAll('.step')), v1 = document.getElementById('v1'), v3 = document.getElementById('v3');
+    var i = 0, timer = null, seen = false;
+    var still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
+    var waits = [4300, 5500, 5500];
+    function play(v) { v.classList.remove('play'); void v.offsetWidth; v.classList.add('play'); }
+    function show(n) {
+      i = n;
+      steps.forEach(function (s, k) { s.classList.toggle('is-on', k === n); s.querySelector('.step-head').setAttribute('aria-expanded', String(k === n)); });
+      if (still.matches) return;
+      if (n === 0) play(v1);
+      if (n === 2) play(v3);
+    }
+    function stop() { clearTimeout(timer); timer = null; demo.classList.remove('auto'); }
+    function run() {
+      stop();
+      if (still.matches || narrow.matches || !seen) return;
+      void demo.offsetWidth; demo.classList.add('auto');
+      steps[i].querySelector('.run').style.animationDuration = waits[i] + 'ms';
+      timer = setTimeout(function () { show((i + 1) % steps.length); run(); }, waits[i]);
+    }
+    steps.forEach(function (s, k) { s.querySelector('.step-head').addEventListener('click', function () { show(k); run(); }); });
+    if (!('IntersectionObserver' in window)) return;
+    // Wide: the cycle runs while the section is visible and waits when it is not.
+    new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting;
+      if (!seen || narrow.matches) { stop(); return; }
+      if (!timer) { show(i); run(); }
+    }, { threshold: .3 }).observe(demo);
+    // Narrow: the steps are stacked and read at the visitor's pace; each picture plays when it comes into view.
+    var io = new IntersectionObserver(function (e) {
+      e.forEach(function (x) { if (x.isIntersecting && narrow.matches && !still.matches) play(x.target); });
+    }, { threshold: .6 });
+    io.observe(v1); io.observe(v3);
+    // The window can change width (a panel, a rotated tablet): follow it.
+    narrow.addEventListener('change', function () {
+      if (narrow.matches) { stop(); return; }
+      if (seen) { show(i); run(); }
+    });
+  })();
+
+  // Suggest the visitor's system; every option stays visible.
+  (function () {
+    var ua = navigator.userAgent;
+    // Phones and tablets get no guess: the app runs on computers.
+    var mobile = /Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+    // The shortcut as the visitor's own keyboard writes it; a phone or tablet shows both, for the computer they will use.
+    var isMac = /Mac/.test(ua) && !mobile;
+    document.getElementById('kbd-hint').textContent = isMac ? '⌘ K' : mobile ? ui.kbdMobile : 'Ctrl K';
+    var os = mobile ? null : /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
+    if (!os) return;
+    var row = document.querySelector('[data-os="' + os + '"]');
+    row.classList.add('mine');
+    var first = row.querySelector('.btn'); first.classList.remove('btn-ghost'); first.classList.add('btn-primary');
+    document.querySelector('#hero-dl span').textContent = ui.ctaFor.replace('{os}', { windows: 'Windows', mac: 'Mac', linux: 'Linux' }[os]);
+  })();
+
+  // Language: never redirect. Offer the visitor's own language once, and remember the choice.
+  (function () {
+    var key = 'socle-site-lang', chosen = null;
+    try { chosen = localStorage.getItem(key); } catch (e) {}
+    document.querySelectorAll('a[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem(key, a.dataset.lang); } catch (e) {} });
+    });
+    if (chosen) return;
+    var wanted = null;
+    (navigator.languages || [navigator.language || '']).some(function (tag) {
+      var low = String(tag).toLowerCase(), base = low.split('-')[0];
+      if (ui.hints[low]) wanted = low;
+      else if (base === 'pt') wanted = 'pt-br';
+      else if (ui.hints[base]) wanted = base;
+      return !!wanted;
+    });
+    if (!wanted || wanted === ui.lang) return;
+    var h = ui.hints[wanted], box = document.getElementById('lang-hint');
+    box.setAttribute('lang', h.tag);
+    box.querySelector('p').textContent = h.text;
+    var go = box.querySelector('a');
+    go.textContent = h.go; go.href = h.path; go.setAttribute('hreflang', h.tag);
+    go.addEventListener('click', function () { try { localStorage.setItem(key, wanted); } catch (e) {} });
+    var close = box.querySelector('.lang-close');
+    close.setAttribute('aria-label', h.close); close.title = h.close;
+    close.addEventListener('click', function () {
+      try { localStorage.setItem(key, ui.lang); } catch (e) {}
+      box.hidden = true;
+    });
+    box.hidden = false;
+  })();
+</script>
+</body>
+</html>

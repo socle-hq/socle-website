@@ -1,9 +1,26 @@
 # Socle Tools website
 
-The one-page site for [Socle Tools](https://github.com/socle-hq/socle-tools), served by GitHub Pages at https://socle.heyramzy.com.
+The site of [Socle Tools](https://github.com/socle-hq/socle-tools), at https://socle.heyramzy.com, in the five languages of the app: English, Français, Español, Português and Bahasa Indonesia.
 
-Static files only: `index.html` and `assets/`. There is no build step. Open `index.html` in a browser to see it.
+Built with [Astro](https://astro.build) into static HTML, and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
+
+## Work on it
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # writes dist/
+```
+
+- `src/components/Page.astro` is the page, shared by every language.
+- `src/i18n.ts` holds every word, per language. Terms follow the app's own translations.
+- `src/styles/` holds the design tokens (`socle.css`) and the page styles (`site.css`).
+- `public/` is copied as it is: brand files, fonts, screens, the share image, `CNAME` and `robots.txt`.
+
+The visitor's language is never forced: each language has its own address (`/fr/`, `/es/`, `/pt-br/`, `/id/`), and a visitor whose browser prefers another one is offered it once.
+
+## Rules
 
 - No tracking, no analytics, no cookies, and nothing loaded from other servers.
-- Fonts: Hanken Grotesk and JetBrains Mono, self-hosted under the SIL Open Font License (see `assets/fonts/`).
+- Fonts: Hanken Grotesk and JetBrains Mono, self-hosted under the SIL Open Font License (see `public/assets/fonts/`).
 - Socle and Socle Tools are trademarks; the logos are used as they are.
