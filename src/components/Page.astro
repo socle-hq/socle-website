@@ -253,11 +253,17 @@ const ui = {
       if (!seen || narrow.matches) { stop(); return; }
       if (!timer) { show(i); run(); }
     }, { threshold: .3 }).observe(demo);
-    // Narrow: the steps are stacked and read at the visitor's pace; each picture plays when it comes into view.
+    // Narrow: the steps are stacked and read at the visitor's pace. When a picture comes into view,
+    // its number lights up (and stays lit) and the picture plays.
+    if (!still.matches) demo.classList.add('lighting');
     var io = new IntersectionObserver(function (e) {
-      e.forEach(function (x) { if (x.isIntersecting && narrow.matches && !still.matches) play(x.target); });
+      e.forEach(function (x) {
+        if (!x.isIntersecting || !narrow.matches || still.matches) return;
+        x.target.closest('.step').classList.add('lit');
+        if (x.target === v1 || x.target === v3) play(x.target);
+      });
     }, { threshold: .6 });
-    io.observe(v1); io.observe(v3);
+    steps.forEach(function (s) { io.observe(s.querySelector('.view')); });
     // The window can change width (a panel, a rotated tablet): follow it.
     narrow.addEventListener('change', function () {
       if (narrow.matches) { stop(); return; }

@@ -181,11 +181,14 @@ p{text-wrap:pretty}
   .demo{display:block}.step{display:block}
   .step-head{cursor:default;padding-bottom:16px}.step-head b{color:var(--foreground)}.step-head .num{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
   .run{display:none}
+  .demo.lighting .step:not(.lit) .num{background:none;border-color:var(--border-strong);color:var(--muted-foreground)}
+  .demo.lighting .step.lit .num{animation:numlit .5s cubic-bezier(.2,.8,.2,1)}
   .view{opacity:1;visibility:visible;transform:none;margin:0 0 28px;border-radius:14px}
   .view-folder{aspect-ratio:auto;padding:16px 10px}.folder{width:100%;font-size:13px}.folder li{gap:8px;padding:8px}.folder-bar .mono{display:none}
   .view-queue{aspect-ratio:auto;padding:16px 0 16px 16px;justify-content:flex-start}.view-queue img{width:150%;max-width:none;border-radius:10px 0 0 10px}
   .more-list{grid-template-columns:1fr;gap:20px}
 }
+@keyframes numlit{0%{transform:scale(.85)}55%{transform:scale(1.15)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.view{transition:none}.run{display:none}}
 /* Promise band */
 .promise{margin-top:136px;background:var(--pine-700);color:#fff;position:relative;overflow:hidden;isolation:isolate}
