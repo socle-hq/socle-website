@@ -13,6 +13,9 @@ const t = strings[lang];
 const site = 'https://socle.heyramzy.com';
 const url = site + languages[lang].path;
 const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
+// How to open the unsigned app. Points to `dev` until 0.1.0 is merged into `main`: then use
+// https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md
+const installHelp = 'https://github.com/socle-hq/socle-tools/blob/dev/docs/INSTALL.md';
 
 // The demo's figures, from the prototype's Compress PDF run.
 const files = [
@@ -207,8 +210,7 @@ const ui = {
       </div>
       <div class="notes">
         <p><b>{t.macQ}</b> {t.macA}</p>
-        <!-- Install help: replace with the maintainer's help page link when it exists. -->
-        <p><b>{t.launchQ}</b> {t.launchA} <a class="help-link" href={releases}>{t.help}</a>.</p>
+        <p><b>{t.launchQ}</b> {t.launchA} <a class="help-link" href={installHelp}>{t.help}</a>.</p>
       </div>
     </div>
   </section>
