@@ -38,8 +38,6 @@ const ld = {
 
 // Texts the scripts need, in this page's language.
 const ui = {
-  themeLabel: t.theme,
-  themes: { system: t.themeSystem, light: t.themeLight, dark: t.themeDark },
   ctaFor: t.ctaFor,
   kbdMobile: t.kbdMobile,
   lang,
@@ -99,14 +97,6 @@ const ui = {
       <summary aria-label={t.language + ': ' + languages[lang].name} title={t.language + ': ' + languages[lang].name}><svg aria-hidden="true"><use href="#i-globe"/></svg><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
       <div class="lang-list">
         {locales.map((l) => <a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}{l === lang && <svg aria-hidden="true"><use href="#i-check"/></svg>}</a>)}
-      </div>
-    </details>
-    <details class="theme" id="theme">
-      <summary aria-label={t.theme}><svg aria-hidden="true"><use href="#i-monitor"/></svg><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-      <div class="theme-menu" role="menu">
-        <button type="button" role="menuitemradio" data-v="system" aria-label={t.themeSystem} title={t.themeSystem}><svg aria-hidden="true"><use href="#i-monitor"/></svg></button>
-        <button type="button" role="menuitemradio" data-v="light" aria-label={t.themeLight} title={t.themeLight}><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
-        <button type="button" role="menuitemradio" data-v="dark" aria-label={t.themeDark} title={t.themeDark}><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
       </div>
     </details>
     <a class="btn btn-primary" href="#download">{t.download}</a>
@@ -255,15 +245,19 @@ const ui = {
 <footer>
   <div class="wrap">
     <p><a class="socle-line" href="https://github.com/socle-hq">{t.socleProject}</a>. {t.legal}</p>
+    <div class="foot-end">
     <nav aria-label={t.footerAria}>
       <a href="https://github.com/socle-hq/socle-tools">{t.source}</a>
       <a href="https://github.com/socle-hq/socle-tools/blob/main/LICENSE">{t.licence}</a>
       <a href="https://github.com/socle-hq/socle-tools/blob/main/TRADEMARKS.md">{t.trademarks}</a>
       <a href="mailto:socle@heyramzy.com">socle@heyramzy.com</a>
     </nav>
-    <nav class="lang-nav" aria-label={t.language}>
-      {locales.map((l) => <a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>)}
-    </nav>
+    <div class="theme-switch" id="theme" role="radiogroup" aria-label={t.theme}>
+      <button type="button" role="radio" data-v="system" aria-label={t.themeSystem} title={t.themeSystem}><svg aria-hidden="true"><use href="#i-monitor"/></svg></button>
+      <button type="button" role="radio" data-v="light" aria-label={t.themeLight} title={t.themeLight}><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" role="radio" data-v="dark" aria-label={t.themeDark} title={t.themeDark}><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+    </div>
   </div>
 </footer>
 
@@ -274,36 +268,28 @@ const ui = {
 </div>
 
 <script is:inline define:vars={{ ui }}>
-  // Theme menu: System follows the computer, Light and Dark force a theme.
+  // Theme: System follows the computer, Light and Dark force a theme.
   (function () {
-    var menu = document.getElementById('theme'), media = matchMedia('(prefers-color-scheme: dark)');
-    var icons = { system: 'monitor', light: 'sun', dark: 'moon' };
+    var group = document.getElementById('theme'), media = matchMedia('(prefers-color-scheme: dark)');
     var choice = 'system';
     try { choice = localStorage.getItem('socle-site-theme') || 'system'; } catch (e) {}
     function apply() {
       var dark = choice === 'dark' || (choice === 'system' && media.matches);
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      var summary = menu.querySelector('summary');
-      summary.setAttribute('aria-label', ui.themeLabel + ': ' + ui.themes[choice]);
-      summary.title = ui.themeLabel + ': ' + ui.themes[choice];
-      summary.querySelector('use').setAttribute('href', '#i-' + icons[choice]);
-      menu.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.v === choice)); });
+      group.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.v === choice)); });
     }
-    menu.querySelectorAll('[data-v]').forEach(function (b) {
+    group.querySelectorAll('[data-v]').forEach(function (b) {
       b.addEventListener('click', function () {
         choice = b.dataset.v;
         try { localStorage.setItem('socle-site-theme', choice); } catch (e) {}
         apply();
-        menu.open = false;
       });
     });
     media.addEventListener('change', function () { if (choice === 'system') apply(); });
-    var langMenu = document.getElementById('lang-menu');
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target)) menu.open = false;
-      if (!langMenu.contains(e.target)) langMenu.open = false;
-    });
     apply();
+    // The language menu closes when the visitor clicks elsewhere.
+    var langMenu = document.getElementById('lang-menu');
+    document.addEventListener('click', function (e) { if (!langMenu.contains(e.target)) langMenu.open = false; });
   })();
 
   // Demo: the three steps play in turn while the section is on screen. Clicking a step shows it and starts the cycle again from there.
@@ -392,8 +378,11 @@ const ui = {
     close.addEventListener('click', function () {
       try { localStorage.setItem(key, ui.lang); } catch (e) {}
       box.hidden = true;
+      document.body.style.paddingBottom = '';
     });
     box.hidden = false;
+    // Keep the end of the page reachable above the suggestion.
+    document.body.style.paddingBottom = box.offsetHeight + 32 + 'px';
   })();
 </script>
 </body>
