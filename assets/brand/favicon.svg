@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 208 208" width="208" height="208" role="img" aria-labelledby="t">
+  <title id="t">Socle</title>
+  <style>#block{fill:#0B4F4A}#cornerstone{fill:#FF7AA2}@media (prefers-color-scheme: dark){#block{fill:#FFFFFF}}</style>
+  <path id="block" d="M24 0H168A24 24 0 0 1 192 24V168A24 24 0 0 1 168 192H88V108H0V24A24 24 0 0 1 24 0Z"/>
+  <path id="cornerstone" d="M0 120H64A8 8 0 0 1 72 128V192H24A24 24 0 0 1 0 168Z"/>
+</svg>
