@@ -12,8 +12,8 @@ pnpm dev      # http://localhost:4321
 pnpm build    # writes dist/
 ```
 
-- `src/components/Page.astro` is the page, shared by every language.
-- `src/i18n.ts` holds every word, per language. Terms follow the app's own translations.
+- `src/components/Page.astro` is the home page and `Privacy.astro` the privacy page, each shared by every language. `Header.astro`, `Footer.astro` and `HeadCommon.astro` are used by both.
+- `src/i18n.ts` holds every word, per language. Terms follow the app's own translations. The privacy text must stay true: check the app's README before changing it.
 - `src/styles/` holds the design tokens (`socle.css`) and the page styles (`site.css`).
 - `public/` is copied as it is: brand files, fonts, screens, the share image, `CNAME` and `robots.txt`.
 

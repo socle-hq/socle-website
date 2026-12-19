@@ -88,6 +88,7 @@ const en = {
   socleProject: 'A Socle project',
   legal: 'Free software under the GNU GPL v3.0 only. Socle and Socle Tools are trademarks.',
   footerAria: 'Footer',
+  privacy: 'Privacy',
   source: 'Source code',
   licence: 'Licence',
   trademarks: 'Trademarks',
@@ -174,6 +175,7 @@ const fr: Strings = {
   socleProject: 'Un projet Socle',
   legal: 'Logiciel libre sous licence GNU GPL v3.0 uniquement. Socle et Socle Tools sont des marques.',
   footerAria: 'Pied de page',
+  privacy: 'Confidentialité',
   source: 'Code source',
   licence: 'Licence',
   trademarks: 'Marques',
@@ -257,6 +259,7 @@ const es: Strings = {
   socleProject: 'Un proyecto de Socle',
   legal: 'Software libre bajo la GNU GPL v3.0 únicamente. Socle y Socle Tools son marcas.',
   footerAria: 'Pie de página',
+  privacy: 'Privacidad',
   source: 'Código fuente',
   licence: 'Licencia',
   trademarks: 'Marcas',
@@ -340,6 +343,7 @@ const ptBr: Strings = {
   socleProject: 'Um projeto Socle',
   legal: 'Software livre sob a GNU GPL v3.0 apenas. Socle e Socle Tools são marcas.',
   footerAria: 'Rodapé',
+  privacy: 'Privacidade',
   source: 'Código-fonte',
   licence: 'Licença',
   trademarks: 'Marcas',
@@ -423,6 +427,7 @@ const id: Strings = {
   socleProject: 'Sebuah proyek Socle',
   legal: 'Perangkat lunak bebas di bawah GNU GPL v3.0 saja. Socle dan Socle Tools adalah merek dagang.',
   footerAria: 'Kaki halaman',
+  privacy: 'Privasi',
   source: 'Kode sumber',
   licence: 'Lisensi',
   trademarks: 'Merek dagang',
@@ -438,3 +443,133 @@ export const strings: Record<Locale, Strings> = { en, fr, es, 'pt-br': ptBr, id 
 export function size(t: Strings, value: number): string {
   return value.toFixed(1).replace('.', t.decimal) + '\u00a0' + t.mb;
 }
+
+// The privacy page. Every sentence must stay true: check the app's README before changing it.
+type Privacy = {
+  title: string; description: string; h1: string; updated: string; intro: string;
+  siteH: string; site: string[]; hostH: string; host: string[]; hostLink: string;
+  appH: string; app: string[]; contactH: string; contact: string;
+};
+
+export const privacy: Record<Locale, Privacy> = {
+  en: {
+    title: 'Privacy — Socle Tools',
+    description: 'This site and the Socle Tools app collect nothing about you.',
+    h1: 'Privacy',
+    updated: 'Last updated: 19 December 2026',
+    intro: 'This site and the Socle Tools app collect nothing about you.',
+    siteH: 'This site',
+    site: [
+      'No cookies, no analytics, no ads, no tracking. Fonts and scripts come from this site only.',
+      'Your theme and language choices are saved in your browser, on your device. They are never sent to us.',
+    ],
+    hostH: 'Hosting',
+    host: [
+      'GitHub Pages hosts this site, and the download buttons lead to GitHub. Like any web host, GitHub may record technical data such as your IP address to deliver the pages and keep them secure.',
+    ],
+    hostLink: 'GitHub’s privacy statement',
+    appH: 'The app',
+    app: [
+      'Socle Tools works on your computer: no account, no upload, no ads, no tracking.',
+      'It uses the internet only to download a video from a link you give it, and to get updates or the extra parts it asks you about.',
+    ],
+    contactH: 'Contact',
+    contact: 'A question about your privacy? Write to',
+  },
+  fr: {
+    title: 'Confidentialité — Socle Tools',
+    description: 'Ce site et l’app Socle Tools ne collectent rien sur vous.',
+    h1: 'Confidentialité',
+    updated: 'Dernière mise à jour : 19 décembre 2026',
+    intro: 'Ce site et l’app Socle Tools ne collectent rien sur vous.',
+    siteH: 'Ce site',
+    site: [
+      'Pas de cookies, pas de statistiques, pas de publicité, pas de pistage. Les polices et les scripts viennent uniquement de ce site.',
+      'Vos choix de thème et de langue sont enregistrés dans votre navigateur, sur votre appareil. Ils ne nous sont jamais envoyés.',
+    ],
+    hostH: 'Hébergement',
+    host: [
+      'Ce site est hébergé par GitHub Pages, et les boutons de téléchargement mènent à GitHub. Comme tout hébergeur, GitHub peut enregistrer des données techniques, comme votre adresse IP, pour afficher les pages et les protéger.',
+    ],
+    hostLink: 'Déclaration de confidentialité de GitHub',
+    appH: 'L’app',
+    app: [
+      'Socle Tools travaille sur votre ordinateur : pas de compte, pas d’envoi, pas de publicité, pas de pistage.',
+      'Elle n’utilise Internet que pour télécharger une vidéo depuis un lien que vous lui donnez, et pour récupérer les mises à jour ou les éléments supplémentaires qu’elle vous propose.',
+    ],
+    contactH: 'Contact',
+    contact: 'Une question sur votre vie privée ? Écrivez à',
+  },
+  es: {
+    title: 'Privacidad — Socle Tools',
+    description: 'Este sitio y la app Socle Tools no recopilan nada sobre ti.',
+    h1: 'Privacidad',
+    updated: 'Última actualización: 19 de diciembre de 2026',
+    intro: 'Este sitio y la app Socle Tools no recopilan nada sobre ti.',
+    siteH: 'Este sitio',
+    site: [
+      'Sin cookies, sin estadísticas, sin anuncios, sin rastreo. Las fuentes y los scripts vienen solo de este sitio.',
+      'Tus preferencias de tema e idioma se guardan en tu navegador, en tu dispositivo. Nunca nos llegan.',
+    ],
+    hostH: 'Alojamiento',
+    host: [
+      'GitHub Pages aloja este sitio, y los botones de descarga llevan a GitHub. Como cualquier servicio de alojamiento, GitHub puede registrar datos técnicos, como tu dirección IP, para mostrar las páginas y protegerlas.',
+    ],
+    hostLink: 'Declaración de privacidad de GitHub',
+    appH: 'La app',
+    app: [
+      'Socle Tools trabaja en tu ordenador: sin cuenta, sin subidas, sin anuncios, sin rastreo.',
+      'Solo usa internet para descargar un vídeo desde un enlace que le des, y para obtener actualizaciones o las piezas adicionales que te propone.',
+    ],
+    contactH: 'Contacto',
+    contact: '¿Una pregunta sobre tu privacidad? Escribe a',
+  },
+  'pt-br': {
+    title: 'Privacidade — Socle Tools',
+    description: 'Este site e o app Socle Tools não coletam nada sobre você.',
+    h1: 'Privacidade',
+    updated: 'Última atualização: 19 de dezembro de 2026',
+    intro: 'Este site e o app Socle Tools não coletam nada sobre você.',
+    siteH: 'Este site',
+    site: [
+      'Sem cookies, sem estatísticas, sem anúncios, sem rastreamento. As fontes e os scripts vêm apenas deste site.',
+      'Suas escolhas de tema e idioma ficam salvas no seu navegador, no seu dispositivo. Elas nunca são enviadas para nós.',
+    ],
+    hostH: 'Hospedagem',
+    host: [
+      'O GitHub Pages hospeda este site, e os botões de download levam ao GitHub. Como qualquer serviço de hospedagem, o GitHub pode registrar dados técnicos, como seu endereço IP, para exibir as páginas e protegê-las.',
+    ],
+    hostLink: 'Declaração de privacidade do GitHub',
+    appH: 'O app',
+    app: [
+      'O Socle Tools trabalha no seu computador: sem conta, sem upload, sem anúncios, sem rastreamento.',
+      'Ele só usa a internet para baixar um vídeo de um link que você fornecer e para obter atualizações ou os componentes extras que ele propõe.',
+    ],
+    contactH: 'Contato',
+    contact: 'Uma dúvida sobre sua privacidade? Escreva para',
+  },
+  id: {
+    title: 'Privasi — Socle Tools',
+    description: 'Situs ini dan aplikasi Socle Tools tidak mengumpulkan apa pun tentang Anda.',
+    h1: 'Privasi',
+    updated: 'Terakhir diperbarui: 19 Desember 2026',
+    intro: 'Situs ini dan aplikasi Socle Tools tidak mengumpulkan apa pun tentang Anda.',
+    siteH: 'Situs ini',
+    site: [
+      'Tanpa cookie, tanpa statistik, tanpa iklan, tanpa pelacakan. Font dan skrip hanya berasal dari situs ini.',
+      'Pilihan tema dan bahasa Anda disimpan di browser, di perangkat Anda. Pilihan itu tidak pernah dikirim kepada kami.',
+    ],
+    hostH: 'Hosting',
+    host: [
+      'Situs ini di-hosting oleh GitHub Pages, dan tombol unduh mengarah ke GitHub. Seperti layanan hosting lainnya, GitHub dapat mencatat data teknis, seperti alamat IP Anda, untuk menampilkan halaman dan menjaga keamanannya.',
+    ],
+    hostLink: 'Pernyataan privasi GitHub',
+    appH: 'Aplikasi',
+    app: [
+      'Socle Tools bekerja di komputer Anda: tanpa akun, tanpa unggahan, tanpa iklan, tanpa pelacakan.',
+      'Aplikasi ini hanya memakai internet untuk mengunduh video dari tautan yang Anda berikan, dan untuk mengambil pembaruan atau komponen tambahan yang ditawarkannya.',
+    ],
+    contactH: 'Kontak',
+    contact: 'Ada pertanyaan tentang privasi Anda? Tulis ke',
+  },
+};

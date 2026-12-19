@@ -1,0 +1,30 @@
+---
+import { locales, languages, strings, type Locale } from '../i18n';
+
+// `page` is the path after the language: '' for home, 'privacy/' for the privacy page.
+interface Props { lang: Locale; page?: string }
+const { lang, page = '' } = Astro.props;
+const t = strings[lang];
+// On another page, the section links lead back to the home page.
+const home = page ? languages[lang].path : '';
+---
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href={languages[lang].path} aria-label={t.backToTop}>
+      <img class="light-only" src="/assets/brand/socle-tools-colour.svg" alt="Socle Tools" width="157" height="26">
+      <img class="dark-only" src="/assets/brand/socle-tools-reversed.svg" alt="Socle Tools" width="157" height="26">
+    </a>
+    <nav aria-label={t.navMain}>
+      <a href={home + '#features'}>{t.navHow}</a>
+      <a href={home + '#free'}>{t.navOpen}</a>
+      <a href="https://github.com/socle-hq/socle-tools">GitHub</a>
+    </nav>
+    <details class="theme lang-menu" id="lang-menu">
+      <summary aria-label={t.language + ': ' + languages[lang].name} title={t.language + ': ' + languages[lang].name}><svg aria-hidden="true"><use href="#i-globe"/></svg><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <div class="lang-list">
+        {locales.map((l) => <a href={languages[l].path + page} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}{l === lang && <svg aria-hidden="true"><use href="#i-check"/></svg>}</a>)}
+      </div>
+    </details>
+    <a class="btn btn-primary" href={home + '#download'}>{t.download}</a>
+  </div>
+</header>

@@ -1,0 +1,55 @@
+---
+import { languages, strings, type Locale } from '../i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = strings[lang];
+---
+<footer>
+  <div class="wrap">
+    <p><a class="socle-line" href="https://github.com/socle-hq">{t.socleProject}</a>. {t.legal}</p>
+    <div class="foot-end">
+    <nav aria-label={t.footerAria}>
+      <a href={languages[lang].path + 'privacy/'}>{t.privacy}</a>
+      <a href="https://github.com/socle-hq/socle-tools">{t.source}</a>
+      <a href="https://github.com/socle-hq/socle-tools/blob/main/LICENSE">{t.licence}</a>
+      <a href="https://github.com/socle-hq/socle-tools/blob/main/TRADEMARKS.md">{t.trademarks}</a>
+      <a href="mailto:socle@heyramzy.com">socle@heyramzy.com</a>
+    </nav>
+    <div class="theme-switch" id="theme" role="radiogroup" aria-label={t.theme}>
+      <button type="button" role="radio" data-v="system" aria-label={t.themeSystem} title={t.themeSystem}><svg aria-hidden="true"><use href="#i-monitor"/></svg></button>
+      <button type="button" role="radio" data-v="light" aria-label={t.themeLight} title={t.themeLight}><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" role="radio" data-v="dark" aria-label={t.themeDark} title={t.themeDark}><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  // Theme: System follows the computer, Light and Dark force a theme.
+  (function () {
+    var group = document.getElementById('theme'), media = matchMedia('(prefers-color-scheme: dark)');
+    var choice = 'system';
+    try { choice = localStorage.getItem('socle-site-theme') || 'system'; } catch (e) {}
+    function apply() {
+      var dark = choice === 'dark' || (choice === 'system' && media.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      group.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.v === choice)); });
+    }
+    group.querySelectorAll('[data-v]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        choice = b.dataset.v;
+        try { localStorage.setItem('socle-site-theme', choice); } catch (e) {}
+        apply();
+      });
+    });
+    media.addEventListener('change', function () { if (choice === 'system') apply(); });
+    apply();
+    // The language menu closes when the visitor clicks elsewhere, and remembers the language picked.
+    var langMenu = document.getElementById('lang-menu');
+    document.addEventListener('click', function (e) { if (!langMenu.contains(e.target)) langMenu.open = false; });
+    langMenu.querySelectorAll('a[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('socle-site-lang', a.dataset.lang); } catch (e) {} });
+    });
+  })();
+</script>

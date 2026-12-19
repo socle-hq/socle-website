@@ -271,3 +271,12 @@ footer nav a:hover{color:var(--foreground)}
 html:not([lang="en"]) .hero h1{max-width:14ch}
 .theme-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+
+/* Text pages (privacy): one readable column */
+.doc .wrap{max-width:720px;padding-top:72px}
+.doc h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.doc .doc-date{margin:12px 0 0;font-size:14px;color:var(--muted-foreground)}
+.doc .doc-intro{margin:32px 0 0;font-size:20px;line-height:1.5;color:var(--foreground)}
+.doc h2{font-size:20px;letter-spacing:-.01em;margin:48px 0 0}
+.doc p{margin:12px 0 0;font-size:16.5px;line-height:1.65;color:var(--muted-foreground)}
+.doc p a{color:var(--foreground);text-underline-offset:3px}

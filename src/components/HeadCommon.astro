@@ -1,0 +1,12 @@
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<script is:inline>
+  // Theme: the visitor's choice, or the system's. Runs before paint to avoid a flash.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('socle-site-theme'); } catch (e) {}
+    var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
