@@ -39,7 +39,6 @@ const ld = {
 // Texts the scripts need, in this page's language.
 const ui = {
   ctaFor: t.ctaFor,
-  kbdMobile: t.kbdMobile,
   lang,
   hints: Object.fromEntries(locales.map((l) => [l, { text: strings[l].hint, go: strings[l].hintGo, close: strings[l].close, path: languages[l].path, tag: languages[l].tag }])),
 };
@@ -339,9 +338,9 @@ const ui = {
     var ua = navigator.userAgent;
     // Phones and tablets get no guess: the app runs on computers.
     var mobile = /Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
-    // The shortcut as the visitor's own keyboard writes it; a phone or tablet shows both, for the computer they will use.
-    var isMac = /Mac/.test(ua) && !mobile;
-    document.getElementById('kbd-hint').textContent = isMac ? '⌘ K' : mobile ? ui.kbdMobile : 'Ctrl K';
+    // The shortcut as the visitor's keyboard writes it: Apple devices (Mac, iPhone, iPad) show Command, the rest Ctrl.
+    var apple = /Mac|iPhone|iPad|iPod/.test(ua);
+    document.getElementById('kbd-hint').textContent = apple ? '⌘ K' : 'Ctrl K';
     var os = mobile ? null : /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
     if (!os) return;
     var row = document.querySelector('[data-os="' + os + '"]');
