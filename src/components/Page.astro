@@ -195,6 +195,7 @@ const ui = {
       <div class="sec-head">
         <h2>{t.dlH2}</h2>
       </div>
+      <p class="dl-phone" id="dl-phone" hidden><svg aria-hidden="true"><use href="#i-laptop"/></svg>{t.dlPhone}</p>
       <div class="dl">
         <div class="dl-row" data-os="windows">
           <h3>Windows<span class="tag">{t.yourSystem}</span></h3>
@@ -320,13 +321,40 @@ const ui = {
   var launch = (function () {
     var box = document.getElementById('first-launch'), tabs = box.querySelector('.launch-tabs');
     var buttons = [].slice.call(tabs.querySelectorAll('[role="tab"]'));
-    function pick(os, focus) {
+    var os = box.querySelector('.launch-os'), first = true, swap = null;
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    var ease = 'cubic-bezier(.16,1,.3,1)';
+    function panelOf(b) { return document.getElementById('launch-' + b.dataset.launch); }
+    function show(sys) { buttons.forEach(function (b) { panelOf(b).hidden = b.dataset.launch !== sys; }); }
+    function pick(sys, focus) {
+      // A change still under way ends at once, so quick clicks never stack up.
+      if (swap) swap();
+      var old = buttons.filter(function (b) { return !panelOf(b).hidden; })[0];
       buttons.forEach(function (b) {
-        var on = b.dataset.launch === os;
+        var on = b.dataset.launch === sys;
         b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
-        document.getElementById('launch-' + b.dataset.launch).hidden = !on;
         if (on && focus) b.focus();
       });
+      if (window.socleSeg) window.socleSeg(tabs);
+      var next = document.getElementById('launch-' + sys);
+      if (first || still.matches || !old || panelOf(old) === next) { first = false; show(sys); return; }
+      // The highlight slides first; the old steps fade out, then the new ones fade in
+      // while the block eases to its new height.
+      var from = os.offsetHeight, out = panelOf(old).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: 'ease-in', fill: 'forwards' });
+      var done = false, runs = [out];
+      swap = function () {
+        if (done) return; done = true; swap = null;
+        runs.forEach(function (r) { r.cancel(); });
+        show(sys);
+      };
+      out.onfinish = function () {
+        if (done) return;
+        out.cancel(); show(sys);
+        var to = os.offsetHeight;
+        runs = [next.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: ease })];
+        if (to !== from) runs.push(os.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 260, easing: ease }));
+        runs[0].onfinish = function () { done = true; swap = null; };
+      };
     }
     buttons.forEach(function (b, k) {
       b.addEventListener('click', function () { pick(b.dataset.launch); });
@@ -336,6 +364,8 @@ const ui = {
       });
     });
     tabs.hidden = false; box.classList.add('tabbed');
+    window.addEventListener('resize', function () { if (window.socleSeg) window.socleSeg(tabs); });
+    if (document.fonts) document.fonts.ready.then(function () { if (window.socleSeg) window.socleSeg(tabs); });
     pick('windows');
     return pick;
   })();
@@ -360,7 +390,12 @@ const ui = {
     // First launch opens on the visitor's system; a phone or tablet gets the Mac steps, the most asked.
     launch(os || (apple ? 'mac' : 'windows'));
     // On a phone there is no system to name, so the one button leads to the list of all three.
-    if (mobile) document.querySelector('.hero .cta .link').style.display = 'none';
+    if (mobile) {
+      document.querySelector('.hero .cta .link').style.display = 'none';
+      // The app runs on a computer: say so above the list, and give every system's button the same clear outline.
+      document.getElementById('dl-phone').hidden = false;
+      document.querySelector('.dl').classList.add('on-phone');
+    }
     if (!os) return;
     var row = document.querySelector('[data-os="' + os + '"]');
     row.classList.add('mine');

@@ -29,12 +29,24 @@ const t = strings[lang];
   // Theme: System follows the computer, Light and Dark force a theme.
   (function () {
     var group = document.getElementById('theme'), media = matchMedia('(prefers-color-scheme: dark)');
+    // A choice of two or three: one highlight slides to the picked option (set up here, so it
+    // never slides on load; without the script each option keeps its own background).
+    function seg(g) {
+      var on = g.querySelector('[aria-checked="true"],[aria-selected="true"]');
+      if (!on) return;
+      var fresh = !g.classList.contains('seg');
+      g.classList.add('seg');
+      g.style.setProperty('--x', on.offsetLeft + 'px');
+      g.style.setProperty('--w', on.offsetWidth + 'px');
+      if (fresh) requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('seg-on'); }); });
+    }
     var choice = 'system';
     try { choice = localStorage.getItem('socle-site-theme') || 'system'; } catch (e) {}
     function apply() {
       var dark = choice === 'dark' || (choice === 'system' && media.matches);
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       group.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.v === choice)); });
+      seg(group);
     }
     group.querySelectorAll('[data-v]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -45,19 +57,39 @@ const t = strings[lang];
     });
     media.addEventListener('change', function () { if (choice === 'system') apply(); });
     apply();
+    window.addEventListener('resize', function () { seg(group); });
+    if (document.fonts) document.fonts.ready.then(function () { seg(group); });
+    window.socleSeg = seg;
+    // The First launch tabs may have been set up before this script ran.
+    document.querySelectorAll('.launch-tabs:not([hidden])').forEach(seg);
     // The language menu closes when the visitor clicks elsewhere, and remembers the language picked.
     // The header menus close when the visitor clicks elsewhere, picks a link or presses Escape.
     var menus = [].slice.call(document.querySelectorAll('.top details'));
     var still = matchMedia('(prefers-reduced-motion: reduce)');
-    // The phone menu fades out before it closes; the others close at once.
+    // Menus ease out before they close: the phone menu and the language list fade, the
+    // language row in the phone menu folds. Without motion they close at once.
+    var fade = { 'nav-menu': ['.nav-sheet', 180], 'lang-menu': ['.lang-list', 140] };
+    function fold(m, opening) {
+      var list = m.querySelector('.nav-lang-list'), h = list.scrollHeight;
+      var a = list.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }],
+        { duration: opening ? 240 : 180, easing: opening ? 'cubic-bezier(.16,1,.3,1)' : 'ease-in', direction: opening ? 'normal' : 'reverse' });
+      if (!opening) { m.classList.add('closing'); a.onfinish = function () { m.open = false; m.classList.remove('closing'); }; }
+    }
     function shut(m) {
       if (!m.open || m.classList.contains('closing')) return;
-      if (m.id !== 'nav-menu' || still.matches || !m.querySelector('.nav-sheet').getClientRects().length) { m.open = false; return; }
+      var f = fade[m.id], panel = f ? m.querySelector(f[0]) : m.querySelector('.nav-lang-list');
+      if (still.matches || !panel || !panel.getClientRects().length) { m.open = false; return; }
+      if (!f) { fold(m, false); return; }
       m.classList.add('closing');
-      setTimeout(function () { m.open = false; m.classList.remove('closing'); }, 180);
+      setTimeout(function () { m.open = false; m.classList.remove('closing'); }, f[1]);
     }
     menus.forEach(function (m) {
-      m.querySelector('summary').addEventListener('click', function (e) { if (m.open) { e.preventDefault(); shut(m); } });
+      m.querySelector('summary').addEventListener('click', function (e) {
+        if (m.open) { e.preventDefault(); shut(m); return; }
+        // The language row in the phone menu opens in the same moment it is tapped, so the
+        // full list never shows for a frame before it unfolds.
+        if (m.classList.contains('nav-lang') && !still.matches) { e.preventDefault(); m.open = true; fold(m, true); }
+      });
     });
     document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) shut(m); }); });
     document.addEventListener('keydown', function (e) {

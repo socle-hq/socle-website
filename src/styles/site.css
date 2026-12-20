@@ -222,6 +222,10 @@ p{text-wrap:pretty}
 .dl-row .tag{display:none;margin-left:10px;font:500 11px var(--font-mono);letter-spacing:.06em;color:var(--primary-soft-foreground);vertical-align:middle}
 .dl-row.mine .tag{display:inline}
 .dl-row .btn-ghost{border:1px solid var(--border-strong)}
+.dl-phone{display:flex;align-items:center;gap:12px;margin:-8px 0 20px;padding:14px 16px;border-radius:14px;background:var(--primary-soft);color:var(--primary-soft-foreground);font-size:15px;line-height:1.45}
+.dl-phone svg{flex:none;width:22px;height:22px}
+.dl.on-phone .btn-ghost{border-color:var(--primary);color:var(--primary)}
+:root[data-theme="dark"] .dl.on-phone .btn-ghost{border-color:var(--pine-300);color:var(--pine-200)}
 .notes{margin-top:20px;font-size:14px;color:var(--muted-foreground)}
 .notes b{color:var(--foreground);font-weight:600}
 .notes a{color:var(--foreground);font-weight:500;text-underline-offset:3px}
@@ -409,6 +413,26 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 /* Held until the cards are on screen; the script lifts it */
 .lanes.wait .path::after,.lanes.wait .server svg,.lanes.wait .track>.chip:last-child{animation-play-state:paused}
 
+/* Two or three choices side by side: one highlight slides to the one picked */
+.seg{position:relative;isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:0;width:var(--w);transform:translateX(var(--x));border-radius:8px;background:var(--primary-soft)}
+.seg-on::before{transition:transform .3s var(--ease-out),width .3s var(--ease-out)}
+.seg button{transition:color .2s}
+.seg button[aria-checked="true"],.seg button[aria-selected="true"],.seg button[aria-checked="true"]:hover{background:transparent}
+
+/* First launch: the old steps fade out, the new ones fade in (script) */
+.launch-os{overflow:hidden}
+
+/* The language list drops in and fades out */
+.lang-menu[open] .lang-list{transform-origin:top right;animation:pop .18s var(--ease-out)}
+.lang-menu.closing .lang-list{animation:pop-out .14s ease-in forwards}
+@keyframes pop{from{opacity:0;translate:0 -4px;scale:.97}}
+@keyframes pop-out{to{opacity:0;translate:0 -4px;scale:.97}}
+.nav-lang-list{overflow:hidden}
+.top summary{-webkit-tap-highlight-color:transparent}
+.lang-menu .chev{transition:transform .2s var(--ease-out)}
+.lang-menu[open]:not(.closing) .chev{transform:rotate(180deg)}
+
 /* A press answers a click */
 .btn{transition:background var(--duration-fast),border-color var(--duration-fast),transform .15s var(--ease-out)}
 .btn:active,.copy:active{transform:scale(.97)}
@@ -416,4 +440,5 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 @media (prefers-reduced-motion:reduce){
   .lane .path::after,.lane .server svg,.lane .track>.chip:last-child{animation:none!important}
   .btn:active,.copy:active{transform:none}
+  .seg-on::before,.lang-menu[open] .lang-list,.lang-menu.closing .lang-list{transition:none;animation:none}
 }
