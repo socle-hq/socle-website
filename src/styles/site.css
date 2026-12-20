@@ -491,3 +491,7 @@ a:hover>svg.ext{transform:translate(1px,-1px);opacity:1}
 .launch .help-link svg.ext{margin-left:0}
 .launch .help-link:hover svg.ext{transform:translate(2px,-2px)}
 @media (prefers-reduced-motion:reduce){.launch .help-link:hover svg.ext{transform:none}}
+/* The light theme still tells the browser the site has its own dark theme, so a browser's
+   forced dark mode (Samsung Internet, Chrome's auto dark, some in-app browsers) leaves the
+   page alone instead of inverting its colours around untouched screenshots. */
+:root[data-theme="light"]{color-scheme:light dark}
