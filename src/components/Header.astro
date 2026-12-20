@@ -1,12 +1,15 @@
 ---
 import { locales, languages, strings, type Locale } from '../i18n';
+import { toolsPage } from '../tools';
 
-// `page` is the path after the language: '' for home, 'privacy/' for the privacy page.
+// `page` is the path after the language: '' for home, 'tools/' or 'privacy/' for the other pages.
 interface Props { lang: Locale; page?: string }
 const { lang, page = '' } = Astro.props;
 const t = strings[lang];
 // On another page, the section links lead back to the home page.
 const home = page ? languages[lang].path : '';
+const tools = languages[lang].path + 'tools/';
+const onTools = page === 'tools/' ? 'page' : undefined;
 ---
 {/* On the home page the header's Download button starts hidden on phones, until the hero's own button scrolls away. */}
 <header class:list={['top', !page && 'has-hero']}>
@@ -17,6 +20,7 @@ const home = page ? languages[lang].path : '';
     </a>
     <nav aria-label={t.navMain}>
       <a href={home + '#features'}>{t.navHow}</a>
+      <a href={tools} aria-current={onTools}>{toolsPage[lang].nav}</a>
       <a href={home + '#free'}>{t.navOpen}</a>
       <a href="https://github.com/socle-hq/socle-tools">GitHub</a>
     </nav>
@@ -32,6 +36,7 @@ const home = page ? languages[lang].path : '';
         <nav aria-label={t.navMain}>
           {page && <a href={languages[lang].path}>Socle Tools</a>}
           <a href={home + '#features'}>{t.navHow}</a>
+          <a href={tools} aria-current={onTools}>{toolsPage[lang].nav}</a>
           <a href={home + '#free'}>{t.navOpen}</a>
           <a href="https://github.com/socle-hq/socle-tools">GitHub</a>
         </nav>
