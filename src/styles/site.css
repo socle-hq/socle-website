@@ -430,9 +430,13 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 @keyframes pop{from{opacity:0;translate:0 -4px;scale:.97}}
 @keyframes pop-out{to{opacity:0;translate:0 -4px;scale:.97}}
 .nav-lang-list{overflow:hidden}
-.top summary{-webkit-tap-highlight-color:transparent}
 .lang-menu .chev{transition:transform .2s var(--ease-out)}
 .lang-menu[open]:not(.closing) .chev{transform:rotate(180deg)}
+
+/* Touch screens: no grey or coloured box flashed over what was tapped. Each control answers
+   on its own (buttons press, tabs slide, menus open); links dim for a moment. */
+html{-webkit-tap-highlight-color:transparent}
+a:not(.btn):active{opacity:.6}
 
 /* A press answers a click */
 .btn{transition:background var(--duration-fast),border-color var(--duration-fast),transform .15s var(--ease-out)}
