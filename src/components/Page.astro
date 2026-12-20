@@ -320,13 +320,24 @@ const ui = {
   var launch = (function () {
     var box = document.getElementById('first-launch'), tabs = box.querySelector('.launch-tabs');
     var buttons = [].slice.call(tabs.querySelectorAll('[role="tab"]'));
-    function pick(os, focus) {
+    var os = box.querySelector('.launch-os'), first = true;
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    function pick(sys, focus) {
+      var from = os.offsetHeight;
       buttons.forEach(function (b) {
-        var on = b.dataset.launch === os;
+        var on = b.dataset.launch === sys, panel = document.getElementById('launch-' + b.dataset.launch);
         b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
-        document.getElementById('launch-' + b.dataset.launch).hidden = !on;
+        panel.hidden = !on;
         if (on && focus) b.focus();
+        // The new steps settle in, and the block eases to its new height.
+        if (on && !first && !still.matches) {
+          panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter');
+          var to = os.offsetHeight;
+          if (to !== from) os.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 280, easing: 'cubic-bezier(.16,1,.3,1)' });
+        }
       });
+      first = false;
+      if (window.socleSeg) window.socleSeg(tabs);
     }
     buttons.forEach(function (b, k) {
       b.addEventListener('click', function () { pick(b.dataset.launch); });
@@ -336,6 +347,8 @@ const ui = {
       });
     });
     tabs.hidden = false; box.classList.add('tabbed');
+    window.addEventListener('resize', function () { if (window.socleSeg) window.socleSeg(tabs); });
+    if (document.fonts) document.fonts.ready.then(function () { if (window.socleSeg) window.socleSeg(tabs); });
     pick('windows');
     return pick;
   })();

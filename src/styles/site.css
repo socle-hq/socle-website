@@ -409,6 +409,27 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 /* Held until the cards are on screen; the script lifts it */
 .lanes.wait .path::after,.lanes.wait .server svg,.lanes.wait .track>.chip:last-child{animation-play-state:paused}
 
+/* Two or three choices side by side: one highlight slides to the one picked */
+.seg{position:relative;isolation:isolate}
+.seg::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:0;width:var(--w);transform:translateX(var(--x));border-radius:8px;background:var(--primary-soft)}
+.seg-on::before{transition:transform .3s var(--ease-out),width .3s var(--ease-out)}
+.seg button{transition:color .2s}
+.seg button[aria-checked="true"],.seg button[aria-selected="true"],.seg button[aria-checked="true"]:hover{background:transparent}
+
+/* First launch: the new steps settle in */
+.launch-os{overflow:hidden}
+.launch-panel.enter{animation:settle .32s var(--ease-out)}
+@keyframes settle{from{opacity:0;translate:0 6px}}
+
+/* The language list drops in and fades out */
+.lang-menu[open] .lang-list{transform-origin:top right;animation:pop .18s var(--ease-out)}
+.lang-menu.closing .lang-list{animation:pop-out .14s ease-in forwards}
+@keyframes pop{from{opacity:0;translate:0 -4px;scale:.97}}
+@keyframes pop-out{to{opacity:0;translate:0 -4px;scale:.97}}
+.nav-lang-list{overflow:hidden}
+.lang-menu .chev{transition:transform .2s var(--ease-out)}
+.lang-menu[open]:not(.closing) .chev{transform:rotate(180deg)}
+
 /* A press answers a click */
 .btn{transition:background var(--duration-fast),border-color var(--duration-fast),transform .15s var(--ease-out)}
 .btn:active,.copy:active{transform:scale(.97)}
@@ -416,4 +437,5 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 @media (prefers-reduced-motion:reduce){
   .lane .path::after,.lane .server svg,.lane .track>.chip:last-child{animation:none!important}
   .btn:active,.copy:active{transform:none}
+  .seg-on::before,.launch-panel.enter,.lang-menu[open] .lang-list,.lang-menu.closing .lang-list{transition:none;animation:none}
 }
