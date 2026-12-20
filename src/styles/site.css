@@ -484,3 +484,6 @@ a:hover>svg.ext{transform:translate(1px,-1px);opacity:1}
 .tools-page .back svg,.doc .back svg{transition:transform .2s var(--ease-out)}
 .tools-page .back:hover svg,.doc .back:hover svg{transform:rotate(180deg) translateX(3px)}
 @media (prefers-reduced-motion:reduce){.tools-page .back svg,.doc .back svg{transition:none}.tools-page .back:hover svg,.doc .back:hover svg{transform:rotate(180deg)}}
+/* Text links with an arrow are underlined at rest; on hover the line darkens and the arrow steps forward */
+.link,.launch .help-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .2s}
+.link:hover,.launch .help-link:hover{text-decoration-color:currentColor}
