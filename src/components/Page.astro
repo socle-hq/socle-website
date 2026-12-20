@@ -217,7 +217,7 @@ const ui = {
           <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
         </div>
       </div>
-      <p class="notes">{t.version} {version} · <a href={languages[lang].path + 'whats-new/'}>{t.whatsNew}</a></p>
+      <p class="notes">{t.version} {version} · <a class="link" href={languages[lang].path + 'whats-new/'}>{t.whatsNew}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <p class="notes"><b>{t.macQ}</b> {t.macA}</p>
       <div class="launch" id="first-launch">
         <h3>{t.launchQ}</h3>

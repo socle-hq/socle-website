@@ -252,6 +252,7 @@ p{text-wrap:pretty}
 .notes{margin-top:20px;font-size:14px;color:var(--muted-foreground)}
 .notes b{color:var(--foreground);font-weight:600}
 .notes a{color:var(--foreground);font-weight:500;text-underline-offset:3px}
+.notes .link{gap:4px;vertical-align:bottom}.notes .link svg{width:14px;height:14px}
 @media (max-width:760px){.dl-row{grid-template-columns:1fr;gap:6px;padding:20px}.dl-row h3{font-size:20px}.dl-row .btns{margin-top:12px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.dl-row .btn{justify-content:center}}
 
 /* Socle */
