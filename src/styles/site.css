@@ -480,3 +480,7 @@ a:hover>svg.ext{transform:translate(1px,-1px);opacity:1}
 .link svg,.launch .help-link svg{transition:transform .2s var(--ease-out)}
 .link:hover svg,.launch .help-link:hover svg{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.link svg,.launch .help-link svg{transition:none}.link:hover svg,.launch .help-link:hover svg{transform:none}}
+/* Back links (tools, privacy): the arrow steps back on hover */
+.tools-page .back svg,.doc .back svg{transition:transform .2s var(--ease-out)}
+.tools-page .back:hover svg,.doc .back:hover svg{transform:rotate(180deg) translateX(3px)}
+@media (prefers-reduced-motion:reduce){.tools-page .back svg,.doc .back svg{transition:none}.tools-page .back:hover svg,.doc .back:hover svg{transform:rotate(180deg)}}
