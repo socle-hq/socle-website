@@ -329,7 +329,8 @@ html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
 .copy:hover{background:var(--accent)}
 .copy svg{width:14px;height:14px}
 .launch-os .cmd-note{margin-top:8px;font-size:13px}
-.launch .help-link{margin-top:24px;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--foreground);text-underline-offset:3px}
+.launch .help-link{margin-top:24px;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--foreground);text-decoration:none;text-underline-offset:3px}
+.launch .help-link:hover{text-decoration:underline}
 .launch .help-link svg{width:15px;height:15px}
 .launch-os>div{min-width:0}
 .launch ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.55;color:var(--muted-foreground)}
@@ -475,3 +476,14 @@ a:not(.btn):active{opacity:.6}
 svg.ext{width:.8em;height:.8em;margin-left:.2em;vertical-align:-.05em;opacity:.7;transition:transform .2s var(--ease-out),opacity .2s}
 a:hover>svg.ext{transform:translate(1px,-1px);opacity:1}
 @media (prefers-reduced-motion:reduce){svg.ext{transition:none}}
+/* Text links with a trailing arrow: the arrow steps forward on hover */
+.link svg,.launch .help-link svg{transition:transform .2s var(--ease-out)}
+.link:hover svg,.launch .help-link:hover svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.link svg,.launch .help-link svg{transition:none}.link:hover svg,.launch .help-link:hover svg{transform:none}}
+/* Back links (tools, privacy): the arrow steps back on hover */
+.tools-page .back svg,.doc .back svg{transition:transform .2s var(--ease-out)}
+.tools-page .back:hover svg,.doc .back:hover svg{transform:rotate(180deg) translateX(3px)}
+@media (prefers-reduced-motion:reduce){.tools-page .back svg,.doc .back svg{transition:none}.tools-page .back:hover svg,.doc .back:hover svg{transform:rotate(180deg)}}
+/* Text links with an arrow are underlined at rest; on hover the line darkens and the arrow steps forward */
+.link,.launch .help-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .2s}
+.link:hover,.launch .help-link:hover{text-decoration-color:currentColor}
