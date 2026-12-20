@@ -13,7 +13,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 - Astro 5.18.1, static output, `trailingSlash: 'always'`, `build.format: 'directory'`. pnpm 11.29.1 (`packageManager` in `package.json`).
 - `pnpm install`, `pnpm dev` (http://localhost:4321), `pnpm build` (writes `dist/`). Without a global pnpm: `npx -y pnpm@11.29.1 build`.
-- No test suite. Check a change by building, serving `dist/` (for example `python3 -m http.server` from `dist/`) and looking at it in a browser at phone (360, 390), tablet (768, 900) and desktop (1280, 1440) widths, light and dark, in more than one language.
+- No test suite. Check a change by building, serving `dist/` (for example `python3 -m http.server` from `dist/`) and looking at it in a browser at phone (360, 390), tablet (768, 900), desktop (1280, 1440) and ultra-wide (2560×1080, 3440×1440) sizes, light and dark, in more than one language.
 
 ## Structure
 
