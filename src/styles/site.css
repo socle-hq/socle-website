@@ -70,11 +70,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--ring);outline-offset:
 /* Hero: what happens to your file, on a website and here */
 .hero{min-height:calc(100svh - 64px);display:flex;align-items:center;padding:48px 0 72px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:13.5px;color:var(--muted-foreground);background:var(--surface)}
-.pill b{font:500 11.5px var(--font-mono);color:var(--primary-soft-foreground);background:var(--primary-soft);padding:3px 8px;border-radius:99px}
-.pill:hover{color:var(--foreground)}
-.pill svg{transition:transform .2s}.pill:hover svg{transform:translateX(2px)}
-.hero h1{margin-top:28px;font-size:clamp(44px,6vw,80px);max-width:11ch}
+.hero h1{font-size:clamp(44px,6vw,80px);max-width:11ch}
 .hero .sub{margin-top:24px;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--muted-foreground);max-width:44ch}
 .hero .cta{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .hero .meta{margin-top:18px;font-size:14px;color:var(--muted-foreground)}
