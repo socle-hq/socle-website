@@ -313,10 +313,21 @@ const ui = {
     var lanes = document.querySelector('.lanes');
     if (!lanes || !('IntersectionObserver' in window)) return;
     lanes.classList.add('wait');
+    var until = Infinity;
     var seen = new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { lanes.classList.remove('wait'); seen.disconnect(); }
+      if (e[0].isIntersecting) { lanes.classList.remove('wait'); until = Date.now() + 4800; seen.disconnect(); }
     }, { threshold: 0.5 });
     seen.observe(lanes);
+    // Once it has rested, pointing at or tapping the cards plays the trip once more.
+    function again() {
+      if (Date.now() < until || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      lanes.classList.add('reset');
+      void lanes.offsetWidth;
+      lanes.classList.remove('reset');
+      until = Date.now() + 4800;
+    }
+    lanes.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') again(); });
+    lanes.addEventListener('click', again);
   })();
 
   // First launch: one system at a time. Without this script all three stay visible.
