@@ -1,0 +1,67 @@
+---
+import Sprite from './Sprite.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import HeadCommon from './HeadCommon.astro';
+import '../styles/socle.css';
+import '../styles/site.css';
+import { locales, languages, strings, type Locale } from '../i18n';
+import { toolsPage } from '../tools';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = toolsPage[lang];
+const t = strings[lang];
+const site = 'https://socle.heyramzy.com';
+const url = site + languages[lang].path + 'tools/';
+---
+<!doctype html>
+<html lang={languages[lang].tag}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p.title}</title>
+<meta name="description" content={p.description}>
+<link rel="canonical" href={url}>
+{locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + 'tools/'}>)}
+<link rel="alternate" hreflang="x-default" href={site + '/tools/'}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={languages[lang].og}>
+<meta property="og:site_name" content="Socle Tools">
+<meta property="og:title" content={p.title}>
+<meta property="og:description" content={p.description}>
+<meta property="og:image" content={site + '/assets/og.png'}>
+<HeadCommon />
+</head>
+<body>
+<Sprite />
+<Header lang={lang} page="tools/" />
+
+<main class="tools-page">
+  <div class="wrap">
+    <a class="back" href={languages[lang].path}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{t.backHome}</a>
+    <h1>{p.h1}</h1>
+    <p class="tools-intro">{p.intro}</p>
+
+    {p.categories.map((c) => (
+      <section class="tool-cat" aria-labelledby={'cat-' + c.id}>
+        <h2 id={'cat-' + c.id}><svg aria-hidden="true"><use href={'#' + c.icon}/></svg>{c.name}</h2>
+        <ul class="tool-grid">
+          {c.tools.map((tool) => (
+            <li><span class="ic"><svg aria-hidden="true"><use href={'#' + tool.icon}/></svg></span><b>{tool.name}</b><span>{tool.desc}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <div class="tools-end">
+      <a class="btn btn-primary" href={languages[lang].path + '#download'}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.cta}</a>
+      <p>{t.heroMeta}</p>
+    </div>
+  </div>
+</main>
+
+<Footer lang={lang} />
+</body>
+</html>

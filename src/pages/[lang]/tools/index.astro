@@ -1,0 +1,11 @@
+---
+import Tools from '../../../components/Tools.astro';
+import { locales, type Locale } from '../../../i18n';
+
+export function getStaticPaths() {
+  return locales.filter((lang) => lang !== 'en').map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+---
+<Tools lang={lang} />

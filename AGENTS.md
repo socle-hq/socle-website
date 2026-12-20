@@ -1,0 +1,72 @@
+# Socle Tools website — instructions for agents
+
+Read this before changing anything in this repository. Every agent follows it; `CLAUDE.md` only points here.
+
+## What this is
+
+- The public site of [Socle Tools](https://github.com/socle-hq/socle-tools), the first project of the Socle brand: an offline desktop app for files (PDF, images, video and audio), open source and free.
+- Address: https://socle.heyramzy.com (set in `public/CNAME` and `astro.config.mjs`).
+- Pages: home (hero, how it works in 3 steps, the promise, download, first launch help), tools (every tool of the current release, by category) and privacy.
+- Five languages, the same as the app: English (`/`), Français (`/fr/`), Español (`/es/`), Português (`/pt-br/`), Bahasa Indonesia (`/id/`).
+
+## Stack and commands
+
+- Astro 5.18.1, static output, `trailingSlash: 'always'`, `build.format: 'directory'`. pnpm 11.29.1 (`packageManager` in `package.json`).
+- `pnpm install`, `pnpm dev` (http://localhost:4321), `pnpm build` (writes `dist/`). Without a global pnpm: `npx -y pnpm@11.29.1 build`.
+- No test suite. Check a change by building, serving `dist/` (for example `python3 -m http.server` from `dist/`) and looking at it in a browser at phone (360, 390), tablet (768, 900) and desktop (1280, 1440) widths, light and dark, in more than one language.
+
+## Structure
+
+- `src/pages/` — routes only. `index.astro`, `tools/`, `privacy/` for English; `[lang]/…` for the other languages; `sitemap.xml.ts` lists every page in every language.
+- `src/components/` — `Page.astro` (home), `Tools.astro` (tools page), `Privacy.astro`, shared by every language; `Header.astro`, `Footer.astro` (also holds the shared client script: theme, segmented controls, menu and language list animations), `HeadCommon.astro` (meta, hreflang, share tags), `Sprite.astro` (inline Lucide icons).
+- `src/i18n.ts` — every string of the home, header, footer and privacy page, per language. Terms follow the app's own translations.
+- `src/tools.ts` — the tools page content per language: names and descriptions copied from the app's `locales/<lang>/main.ftl` in socle-tools.
+- `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
+- `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
+
+## Workflow
+
+- Work on `dev` (or a branch from it). Only `main` deploys: `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`.
+- After a change: build, check (see above), commit and push to `dev`, then show the maintainer a preview.
+- Open and merge a pull request `dev` → `main` only when the maintainer says so. Several changes are usually grouped before one merge.
+- Commit messages and documentation in English.
+
+## Site rules
+
+- No tracking, no analytics, no cookies, nothing loaded from other servers (fonts, scripts, images all self-hosted).
+- Fonts: Hanken Grotesk and JetBrains Mono, self-hosted (SIL OFL). Icons: Lucide (ISC), inlined in `Sprite.astro`; licence in `public/assets/icons/`.
+- Logos are used as they are: never redrawn, recoloured or cropped. No logo of another brand.
+- Plain words: no internal tool names (FFmpeg, yt-dlp, qpdf) in the text.
+- Only real app screenshots. No drawn or invented screens of the app.
+- Never claim what is not true. The privacy text and the tools list must match the app's actual release.
+- The visitor's language is never forced: each language has its own address; a visitor whose browser prefers another language is offered it once.
+- Every language gets the same change: a string added or changed in one language is added or changed in all five.
+- It must work in every current browser (Safari on iPhone and Mac, Firefox, Chrome, Edge), not only Chromium.
+
+## Writing the text
+
+- Write the way a person talks to another person: short sentences, one idea each. Say what the app does, not how the visitor should feel.
+- Do not tell visitors what they already know or can work out alone. Example: the phone note says "Socle Tools installs on a computer." and nothing more; the visitor knows how to open the page on a computer.
+- No marketing words: powerful, seamless, effortless, discover, unlock, elevate, revolutionary, and their equivalents in every language.
+- None of these habits: lists of three for rhythm, "not just X, but Y", rhetorical questions, dashes for effect, sentences that repeat what was just said.
+- Never promise what the app does not do. No invented figures, quotes or testimonials.
+- Write each language as a native speaker would, not word for word from English, using the app's own terms.
+- Before keeping a text, read it aloud. If it sounds like an advert or a machine, write it again, more simply.
+
+## Design rules
+
+- Brand colours: Pine #0B4F4A and Pink #FF7AA2. Pink appears once per screen at most.
+- One primary action per screen. Light and dark themes, chosen in the footer (system, light, dark).
+- Motion only where it explains something or answers an action (the file trip in the hero lanes, button press, menu and language list open and close, First launch tab crossfade, segmented control highlight). No scroll-reveal or decorative animation. All motion is off under `prefers-reduced-motion`.
+- `[hidden]{display:none!important}` is global: toggle visibility with the `hidden` attribute, never against a class's `display`.
+- Header: navigation shown above 900px; at 900px and below, a menu button with three uneven bars (20/14/8px) that become an X when open.
+- Section rhythm comes from `--gap` (`clamp(72px, calc(9vw + 36px), 136px)`); do not add ad-hoc section margins.
+- Hero title in languages other than English: capped at 14ch and a smaller size so it stays at about three lines on desktop.
+- On a phone, the download section shows a short note that the app installs on a computer, and the "Other systems" link is hidden.
+
+## Follow-ups
+
+- At each app release, check `src/tools.ts` and the tool count in the strings ("See all 13 tools", page intro and description) against the release.
+- When the tools list grows past about 25 to 30 tools, add a row of category links at the top of the tools page to jump to each category.
+- At 0.1.0, switch the install help link from `blob/dev/docs/INSTALL.md` to `blob/main/docs/INSTALL.md`.
+- Step 2 of "How it works" uses the Compress PDF screenshot. A real capture of the app's tool list could replace or join it later; never a drawn one.
