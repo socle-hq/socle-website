@@ -278,7 +278,8 @@ footer nav a:hover{color:var(--foreground)}
 .lang-list a[aria-current]{background:var(--primary-soft);color:var(--primary-soft-foreground)}
 .lang-list svg{width:16px;height:16px}
 @media (max-width:420px){.top .wrap{gap:12px}.top .logo img{height:22px}}
-html:not([lang="en"]) .hero h1{max-width:14ch}
+/* Longer languages: a smaller cap, so the title keeps to about three lines like English */
+html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
 .theme-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 
