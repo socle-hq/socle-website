@@ -224,10 +224,14 @@ const ui = {
         </div>
         <div class="launch-os">
           <div class="launch-panel" id="launch-windows" role="tabpanel" aria-labelledby="tab-windows"><h4>Windows</h4><ol>{t.launchWin.map((x) => <li>{x}</li>)}</ol></div>
-          <div class="launch-panel" id="launch-mac" role="tabpanel" aria-labelledby="tab-mac"><h4>Mac</h4><ol>{t.launchMac.map((x) => <li>{x}</li>)}</ol>
-            <div class="cmd"><code>{macCmd}</code><button type="button" class="copy" data-copied={t.copied}><svg aria-hidden="true"><use href="#i-copy"/></svg><span>{t.copy}</span></button></div>
-            <p class="cmd-note">{t.launchMacNote}</p>
-          </div>
+          <div class="launch-panel" id="launch-mac" role="tabpanel" aria-labelledby="tab-mac"><h4>Mac</h4><ol>
+            <li>{t.launchMac[0]}</li>
+            <li>{t.launchMac[1]}
+              <div class="cmd"><code>{macCmd}</code><button type="button" class="copy" data-copied={t.copied}><svg aria-hidden="true"><use href="#i-copy"/></svg><span>{t.copy}</span></button></div>
+              <p class="cmd-note">{t.launchMacNote}</p>
+            </li>
+            <li>{t.launchMac[2]}</li>
+          </ol></div>
           <div class="launch-panel" id="launch-linux" role="tabpanel" aria-labelledby="tab-linux"><h4>Linux</h4><ol>{t.launchLinux.map((x) => <li>{x}</li>)}</ol></div>
         </div>
         <Ext class="help-link" href={installHelp} lang={lang} arrow>{t.help}</Ext>
