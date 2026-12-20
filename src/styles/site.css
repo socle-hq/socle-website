@@ -310,6 +310,12 @@ html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
 .doc h2{font-size:20px;letter-spacing:-.01em;margin:48px 0 0}
 .doc p{margin:12px 0 0;font-size:16.5px;line-height:1.65;color:var(--muted-foreground)}
 .doc p a{color:var(--foreground);text-underline-offset:3px}
+.doc h3{font-size:16.5px;font-weight:600;margin:24px 0 0;color:var(--foreground)}
+.doc ul{margin:8px 0 0;padding-left:20px;font-size:16.5px;line-height:1.65;color:var(--muted-foreground)}
+.doc li+li{margin-top:6px}
+.doc li a{color:var(--foreground);text-underline-offset:3px}
+.doc li code{font:500 .88em var(--font-mono);color:var(--foreground)}
+.doc .release{scroll-margin-top:88px}
 
 /* Pink marks the visitor's own system: a "you are here" dot */
 .dl-row .tag::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:99px;background:var(--pink-500);vertical-align:1px}

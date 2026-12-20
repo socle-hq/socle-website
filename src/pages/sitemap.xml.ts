@@ -4,7 +4,7 @@ import { locales, languages } from '../i18n';
 // One entry per page and language, each listing all the others, so search engines show the right one.
 export const GET: APIRoute = ({ site }) => {
   const base = site!.origin;
-  const pages = ['', 'tools/', 'privacy/'];
+  const pages = ['', 'tools/', 'whats-new/', 'privacy/'];
   const urls = pages.flatMap((page) => {
     const alternates = locales
       .map((l) => `    <xhtml:link rel="alternate" hreflang="${languages[l].tag}" href="${base}${languages[l].path}${page}"/>`)

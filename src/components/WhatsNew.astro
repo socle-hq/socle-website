@@ -1,0 +1,64 @@
+---
+import Sprite from './Sprite.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import HeadCommon from './HeadCommon.astro';
+import '../styles/socle.css';
+import '../styles/site.css';
+import { locales, languages, strings, whatsNew, type Locale } from '../i18n';
+import { changelog, inline, parts } from '../changelog';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = whatsNew[lang];
+const t = strings[lang];
+const site = 'https://socle.heyramzy.com';
+const url = site + languages[lang].path + 'whats-new/';
+const versions = (await changelog())[lang];
+---
+<!doctype html>
+<html lang={languages[lang].tag}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p.title}</title>
+<meta name="description" content={p.description}>
+<link rel="canonical" href={url}>
+{locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + 'privacy/'}>)}
+<link rel="alternate" hreflang="x-default" href={site + '/whats-new/'}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={languages[lang].og}>
+<meta property="og:site_name" content="Socle Tools">
+<meta property="og:title" content={p.title}>
+<meta property="og:description" content={p.description}>
+<meta property="og:image" content={site + '/assets/og.png'}>
+<HeadCommon />
+</head>
+<body>
+<Sprite />
+<Header lang={lang} page="whats-new/" />
+
+<main class="doc">
+  <div class="wrap">
+    <a class="back" href={languages[lang].path}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{t.backHome}</a>
+    <h1>{p.h1}</h1>
+    <p class="doc-intro">{p.intro}</p>
+
+    {versions.map((v) => (
+      <div class="release" id={v.version}>
+        <h2>{t.version} {v.version}</h2>
+        {parts.map((part) => v.parts.filter((x) => x.part === part).map((x) => (
+          <>
+            <h3>{p.parts[part]}</h3>
+            <ul lang={v.lang === lang ? undefined : languages[v.lang].tag}>{x.items.map((item) => <li set:html={inline(item, t.newTab)} />)}</ul>
+          </>
+        )))}
+      </div>
+    ))}
+  </div>
+</main>
+
+<Footer lang={lang} />
+</body>
+</html>
