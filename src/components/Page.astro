@@ -373,8 +373,7 @@ const ui = {
   // Phones: the header's Download button waits until the hero's own button has scrolled away.
   (function () {
     var top = document.querySelector('.top'), cta = document.getElementById('hero-dl');
-    if (!('IntersectionObserver' in window)) return;
-    top.classList.add('has-hero');
+    if (!('IntersectionObserver' in window)) { top.classList.add('past-hero'); return; }
     new IntersectionObserver(function (e) { top.classList.toggle('past-hero', !e[0].isIntersecting); }).observe(cta);
   })();
 
