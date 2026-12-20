@@ -8,7 +8,8 @@ const t = strings[lang];
 // On another page, the section links lead back to the home page.
 const home = page ? languages[lang].path : '';
 ---
-<header class="top">
+{/* On the home page the header's Download button starts hidden on phones, until the hero's own button scrolls away. */}
+<header class:list={['top', !page && 'has-hero']}>
   <div class="wrap">
     <a class="logo" href={languages[lang].path} aria-label={t.backToTop}>
       <img class="light-only" src="/assets/brand/socle-tools-colour.svg" alt="Socle Tools" width="157" height="26">
