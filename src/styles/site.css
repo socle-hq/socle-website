@@ -429,6 +429,7 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 @keyframes pop{from{opacity:0;translate:0 -4px;scale:.97}}
 @keyframes pop-out{to{opacity:0;translate:0 -4px;scale:.97}}
 .nav-lang-list{overflow:hidden}
+.top summary{-webkit-tap-highlight-color:transparent}
 .lang-menu .chev{transition:transform .2s var(--ease-out)}
 .lang-menu[open]:not(.closing) .chev{transform:rotate(180deg)}
 

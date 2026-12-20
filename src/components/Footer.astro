@@ -83,11 +83,13 @@ const t = strings[lang];
       m.classList.add('closing');
       setTimeout(function () { m.open = false; m.classList.remove('closing'); }, f[1]);
     }
-    document.querySelectorAll('.nav-lang').forEach(function (m) {
-      m.addEventListener('toggle', function () { if (m.open && !still.matches) fold(m, true); });
-    });
     menus.forEach(function (m) {
-      m.querySelector('summary').addEventListener('click', function (e) { if (m.open) { e.preventDefault(); shut(m); } });
+      m.querySelector('summary').addEventListener('click', function (e) {
+        if (m.open) { e.preventDefault(); shut(m); return; }
+        // The language row in the phone menu opens in the same moment it is tapped, so the
+        // full list never shows for a frame before it unfolds.
+        if (m.classList.contains('nav-lang') && !still.matches) { e.preventDefault(); m.open = true; fold(m, true); }
+      });
     });
     document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) shut(m); }); });
     document.addEventListener('keydown', function (e) {
