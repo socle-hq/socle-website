@@ -72,3 +72,15 @@ Read this before changing anything in this repository. Every agent follows it; `
 - When the tools list grows past about 25 to 30 tools, add a row of category links at the top of the tools page to jump to each category.
 - At 0.1.0, switch the install help link from `blob/dev/docs/INSTALL.md` to `blob/main/docs/INSTALL.md`.
 - Step 2 of "How it works" uses the Compress PDF screenshot. A real capture of the app's tool list could replace or join it later; never a drawn one.
+- The hero has no badge above the title. A badge may come back for a release with news that speaks to everyone, linking to a plain-language "What's new" page on this site (in every language), never to GitHub release notes. Reuse its design, kept in commit e839aae (`.pill` in `src/styles/site.css`, markup in `src/components/Page.astro`):
+
+  ```css
+  .pill{display:inline-flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:13.5px;color:var(--muted-foreground);background:var(--surface)}
+  .pill b{font:500 11.5px var(--font-mono);color:var(--primary-soft-foreground);background:var(--primary-soft);padding:3px 8px;border-radius:99px}
+  .pill:hover{color:var(--foreground)}
+  .pill svg{transition:transform .2s}.pill:hover svg{transform:translateX(2px)}
+  ```
+
+  ```html
+  <a class="pill" href="…"><b>0.1</b>Text<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  ```
