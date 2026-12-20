@@ -5,11 +5,12 @@ import Footer from './Footer.astro';
 import HeadCommon from './HeadCommon.astro';
 import '../styles/socle.css';
 import '../styles/site.css';
-import { locales, languages, privacy, type Locale } from '../i18n';
+import { locales, languages, privacy, strings, type Locale } from '../i18n';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const p = privacy[lang];
+const t = strings[lang];
 const site = 'https://socle.heyramzy.com';
 const url = site + languages[lang].path + 'privacy/';
 const github = 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
@@ -39,6 +40,7 @@ const github = 'https://docs.github.com/en/site-policy/privacy-policies/github-g
 
 <main class="doc">
   <div class="wrap">
+    <a class="back" href={languages[lang].path}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{t.backHome}</a>
     <h1>{p.h1}</h1>
     <p class="doc-date">{p.updated}</p>
     <p class="doc-intro">{p.intro}</p>

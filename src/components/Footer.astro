@@ -46,9 +46,15 @@ const t = strings[lang];
     media.addEventListener('change', function () { if (choice === 'system') apply(); });
     apply();
     // The language menu closes when the visitor clicks elsewhere, and remembers the language picked.
-    var langMenu = document.getElementById('lang-menu');
-    document.addEventListener('click', function (e) { if (!langMenu.contains(e.target)) langMenu.open = false; });
-    langMenu.querySelectorAll('a[data-lang]').forEach(function (a) {
+    // The header menus close when the visitor clicks elsewhere, picks a link or presses Escape.
+    var menus = [].slice.call(document.querySelectorAll('.top details'));
+    document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) m.open = false; }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+    });
+    menus.forEach(function (m) { m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); }); });
+    document.querySelectorAll('.top a[data-lang]').forEach(function (a) {
       a.addEventListener('click', function () { try { localStorage.setItem('socle-site-lang', a.dataset.lang); } catch (e) {} });
     });
   })();
