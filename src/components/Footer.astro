@@ -1,5 +1,6 @@
 ---
 import { languages, strings, type Locale } from '../i18n';
+import Ext from './Ext.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -7,13 +8,13 @@ const t = strings[lang];
 ---
 <footer>
   <div class="wrap">
-    <p><a class="socle-line" href="https://github.com/socle-hq">{t.socleProject}</a>. {t.legal}</p>
+    <p><Ext class="socle-line" href="https://github.com/socle-hq" lang={lang}>{t.socleProject}</Ext>. {t.legal}</p>
     <div class="foot-end">
     <nav aria-label={t.footerAria}>
       <a href={languages[lang].path + 'privacy/'}>{t.privacy}</a>
-      <a href="https://github.com/socle-hq/socle-tools">{t.source}</a>
-      <a href="https://github.com/socle-hq/socle-tools/blob/main/LICENSE">{t.licence}</a>
-      <a href="https://github.com/socle-hq/socle-tools/blob/main/TRADEMARKS.md">{t.trademarks}</a>
+      <Ext href="https://github.com/socle-hq/socle-tools" lang={lang}>{t.source}</Ext>
+      <Ext href="https://github.com/socle-hq/socle-tools/blob/main/LICENSE" lang={lang}>{t.licence}</Ext>
+      <Ext href="https://github.com/socle-hq/socle-tools/blob/main/TRADEMARKS.md" lang={lang}>{t.trademarks}</Ext>
       <a href="mailto:socle@heyramzy.com">socle@heyramzy.com</a>
     </nav>
     <div class="theme-switch" id="theme" role="radiogroup" aria-label={t.theme}>

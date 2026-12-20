@@ -59,6 +59,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - One primary action per screen. Light and dark themes, chosen in the footer (system, light, dark).
 - Motion only where it explains something or answers an action (the file trip in the hero lanes, button press, menu and language list open and close, First launch tab crossfade, segmented control highlight). No scroll-reveal or decorative animation. All motion is off under `prefers-reduced-motion`.
 - `[hidden]{display:none!important}` is global: toggle visibility with the `hidden` attribute, never against a class's `display`.
+- A link that leaves the site uses `Ext.astro`: it opens in a new tab and tells screen readers so. The up-right arrow is used sparingly, only where leaving the site would surprise (today: GitHub in the header).
 - A page other than home has a back link that names a fixed destination ("Back to home"), never "previous page".
 - Header: navigation shown above 900px; at 900px and below, a menu button with three uneven bars (20/14/8px) that become an X when open.
 - Section rhythm comes from `--gap` (`clamp(72px, calc(9vw + 36px), 136px)`); do not add ad-hoc section margins.
