@@ -15,6 +15,7 @@ const url = site + languages[lang].path;
 const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
 // How to open the unsigned app. Points to `dev` until 0.1.0 is merged into `main`: then use
 // https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md
+const osName = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
 const macCmd = 'xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"';
 const installHelp = 'https://github.com/socle-hq/socle-tools/blob/dev/docs/INSTALL.md';
 
@@ -108,6 +109,8 @@ const ui = {
           <p class="lane-title">{t.laneHere}</p>
           <div class="track">
             <span class="chip"><svg><use href="#i-file"/></svg>passport.pdf</span>
+            <span class="path solid"></span>
+            <span class="app"><img src="/assets/brand/socle-tools-icon.svg" alt="" width="32" height="32">Socle Tools</span>
             <span class="path solid"></span>
             <span class="chip out"><svg><use href="#i-file"/></svg>passport-compressed.pdf</span>
           </div>
@@ -213,13 +216,16 @@ const ui = {
       <div class="launch" id="first-launch">
         <h3>{t.launchQ}</h3>
         <p class="launch-intro">{t.launchA}</p>
+        <div class="launch-tabs" role="tablist" aria-label={t.launchQ} hidden>
+          {(['windows', 'mac', 'linux'] as const).map((os) => <button type="button" role="tab" id={'tab-' + os} aria-controls={'launch-' + os} data-launch={os}>{osName[os]}</button>)}
+        </div>
         <div class="launch-os">
-          <div data-os="windows"><h4>Windows</h4><p>{t.launchWin}</p></div>
-          <div data-os="mac"><h4>Mac</h4><p>{t.launchMac}</p>
+          <div class="launch-panel" id="launch-windows" role="tabpanel" aria-labelledby="tab-windows"><h4>Windows</h4><ol>{t.launchWin.map((x) => <li>{x}</li>)}</ol></div>
+          <div class="launch-panel" id="launch-mac" role="tabpanel" aria-labelledby="tab-mac"><h4>Mac</h4><ol>{t.launchMac.map((x) => <li>{x}</li>)}</ol>
             <div class="cmd"><code>{macCmd}</code><button type="button" class="copy" data-copied={t.copied}><svg aria-hidden="true"><use href="#i-copy"/></svg><span>{t.copy}</span></button></div>
             <p class="cmd-note">{t.launchMacNote}</p>
           </div>
-          <div data-os="linux"><h4>Linux</h4><p>{t.launchLinux}</p></div>
+          <div class="launch-panel" id="launch-linux" role="tabpanel" aria-labelledby="tab-linux"><h4>Linux</h4><ol>{t.launchLinux.map((x) => <li>{x}</li>)}</ol></div>
         </div>
         <a class="help-link" href={installHelp}>{t.help}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -299,6 +305,38 @@ const ui = {
     });
   });
 
+  // First launch: one system at a time. Without this script all three stay visible.
+  var launch = (function () {
+    var box = document.getElementById('first-launch'), tabs = box.querySelector('.launch-tabs');
+    var buttons = [].slice.call(tabs.querySelectorAll('[role="tab"]'));
+    function pick(os, focus) {
+      buttons.forEach(function (b) {
+        var on = b.dataset.launch === os;
+        b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+        document.getElementById('launch-' + b.dataset.launch).hidden = !on;
+        if (on && focus) b.focus();
+      });
+    }
+    buttons.forEach(function (b, k) {
+      b.addEventListener('click', function () { pick(b.dataset.launch); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) pick(buttons[(k + d + buttons.length) % buttons.length].dataset.launch, true);
+      });
+    });
+    tabs.hidden = false; box.classList.add('tabbed');
+    pick('windows');
+    return pick;
+  })();
+
+  // Phones: the header's Download button waits until the hero's own button has scrolled away.
+  (function () {
+    var top = document.querySelector('.top'), cta = document.getElementById('hero-dl');
+    if (!('IntersectionObserver' in window)) return;
+    top.classList.add('has-hero');
+    new IntersectionObserver(function (e) { top.classList.toggle('past-hero', !e[0].isIntersecting); }).observe(cta);
+  })();
+
   // Suggest the visitor's system; every option stays visible.
   (function () {
     var ua = navigator.userAgent;
@@ -308,6 +346,8 @@ const ui = {
     var apple = /Mac|iPhone|iPad|iPod/.test(ua);
     document.getElementById('kbd-hint').textContent = apple ? '⌘ K' : 'Ctrl K';
     var os = mobile ? null : /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
+    // First launch opens on the visitor's system; a phone or tablet gets the Mac steps, the most asked.
+    launch(os || (apple ? 'mac' : 'windows'));
     if (!os) return;
     var row = document.querySelector('[data-os="' + os + '"]');
     row.classList.add('mine');
