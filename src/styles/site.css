@@ -416,10 +416,8 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 .seg button{transition:color .2s}
 .seg button[aria-checked="true"],.seg button[aria-selected="true"],.seg button[aria-checked="true"]:hover{background:transparent}
 
-/* First launch: the new steps settle in */
+/* First launch: the old steps fade out, the new ones fade in (script) */
 .launch-os{overflow:hidden}
-.launch-panel.enter{animation:settle .32s var(--ease-out)}
-@keyframes settle{from{opacity:0;translate:0 6px}}
 
 /* The language list drops in and fades out */
 .lang-menu[open] .lang-list{transform-origin:top right;animation:pop .18s var(--ease-out)}
@@ -437,5 +435,5 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 @media (prefers-reduced-motion:reduce){
   .lane .path::after,.lane .server svg,.lane .track>.chip:last-child{animation:none!important}
   .btn:active,.copy:active{transform:none}
-  .seg-on::before,.launch-panel.enter,.lang-menu[open] .lang-list,.lang-menu.closing .lang-list{transition:none;animation:none}
+  .seg-on::before,.lang-menu[open] .lang-list,.lang-menu.closing .lang-list{transition:none;animation:none}
 }
