@@ -348,6 +348,8 @@ const ui = {
     var os = mobile ? null : /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
     // First launch opens on the visitor's system; a phone or tablet gets the Mac steps, the most asked.
     launch(os || (apple ? 'mac' : 'windows'));
+    // On a phone there is no system to name, so the one button leads to the list of all three.
+    if (mobile) document.querySelector('.hero .cta .link').style.display = 'none';
     if (!os) return;
     var row = document.querySelector('[data-os="' + os + '"]');
     row.classList.add('mine');

@@ -48,12 +48,23 @@ const t = strings[lang];
     // The language menu closes when the visitor clicks elsewhere, and remembers the language picked.
     // The header menus close when the visitor clicks elsewhere, picks a link or presses Escape.
     var menus = [].slice.call(document.querySelectorAll('.top details'));
-    document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) m.open = false; }); });
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    // The phone menu fades out before it closes; the others close at once.
+    function shut(m) {
+      if (!m.open || m.classList.contains('closing')) return;
+      if (m.id !== 'nav-menu' || still.matches || !m.querySelector('.nav-sheet').getClientRects().length) { m.open = false; return; }
+      m.classList.add('closing');
+      setTimeout(function () { m.open = false; m.classList.remove('closing'); }, 180);
+    }
+    menus.forEach(function (m) {
+      m.querySelector('summary').addEventListener('click', function (e) { if (m.open) { e.preventDefault(); shut(m); } });
+    });
+    document.addEventListener('click', function (e) { menus.forEach(function (m) { if (!m.contains(e.target)) shut(m); }); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+      menus.forEach(function (m) { if (m.open) { shut(m); m.querySelector('summary').focus(); } });
     });
-    menus.forEach(function (m) { m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); }); });
+    menus.forEach(function (m) { m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { shut(m); }); }); });
     document.querySelectorAll('.top a[data-lang]').forEach(function (a) {
       a.addEventListener('click', function () { try { localStorage.setItem('socle-site-lang', a.dataset.lang); } catch (e) {} });
     });
