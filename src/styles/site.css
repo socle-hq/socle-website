@@ -200,7 +200,7 @@ p{text-wrap:pretty}
 .promises .n{width:24px;height:24px;color:var(--pine-300)}
 .promises b{display:block;margin:14px 0 8px;font-size:20px;letter-spacing:-.02em}
 .promises p{color:var(--pine-100);font-size:15px;max-width:34ch}
-@media (max-width:760px){.promises{grid-template-columns:1fr;gap:28px}.promise .wrap{padding-top:72px;padding-bottom:72px}}
+@media (max-width:760px){.promises{grid-template-columns:1fr;gap:28px;margin-top:40px;border-top:0;padding-top:0}.promise .wrap{padding-top:72px;padding-bottom:72px}}
 
 /* Languages */
 .langs{display:flex;flex-wrap:wrap;gap:4px 0;font-size:clamp(28px,4.4vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.15}
