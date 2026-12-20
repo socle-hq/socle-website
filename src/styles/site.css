@@ -414,13 +414,13 @@ html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
 :root{--ease-out:cubic-bezier(.16,1,.3,1)}
 
 /* The file trip: a dot runs along each line, the middle step answers, the new file arrives.
-   Three rounds, then it rests. Across on a wide card, down on a narrow one. */
+   One round, then it rests; pointing at or tapping the cards plays it again. Across on a wide card, down on a narrow one. */
 .lane .trip{display:none}
-.lane .path::after{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--muted-foreground);opacity:0;animation:go 4.2s var(--ease-out) .6s 3}
+.lane .path::after{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--muted-foreground);opacity:0;animation:go 4.2s var(--ease-out) .6s}
 .lane .path+.server+.path::after{animation-name:go2}
 .lane-here .path::after{background:var(--pine-200)}
-.lane .server svg{animation:node 4.2s ease .6s 3}
-.lane .track>.chip:last-child{animation:land 4.2s ease .6s 3}
+.lane .server svg{animation:node 4.2s ease .6s}
+.lane .track>.chip:last-child{animation:land 4.2s ease .6s}
 @keyframes go{0%{opacity:0;left:0}6%{opacity:1}26%{opacity:1;left:calc(100% - 8px)}32%,100%{opacity:0;left:calc(100% - 8px)}}
 @keyframes go2{0%,44%{opacity:0;left:0}50%{opacity:1}70%{opacity:1;left:calc(100% - 8px)}76%,100%{opacity:0;left:calc(100% - 8px)}}
 @container (max-width:529px){
@@ -435,6 +435,7 @@ html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
 
 /* Held until the cards are on screen; the script lifts it */
 .lanes.wait .path::after,.lanes.wait .server svg,.lanes.wait .track>.chip:last-child{animation-play-state:paused}
+.lanes.reset .path::after,.lanes.reset .server svg,.lanes.reset .track>.chip:last-child{animation:none!important}
 
 /* Two or three choices side by side: one highlight slides to the one picked */
 .seg{position:relative;isolation:isolate}

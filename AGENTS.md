@@ -57,7 +57,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 - Brand colours: Pine #0B4F4A and Pink #FF7AA2. Pink appears once per screen at most.
 - One primary action per screen. Light and dark themes, chosen in the footer (system, light, dark).
-- Motion only where it explains something or answers an action (the file trip in the hero lanes, button press, menu and language list open and close, First launch tab crossfade, segmented control highlight). No scroll-reveal or decorative animation. All motion is off under `prefers-reduced-motion`.
+- Motion only where it explains something or answers an action (the file trip in the hero lanes, button press, menu and language list open and close, First launch tab crossfade, segmented control highlight). No scroll-reveal or decorative animation. Nothing loops: the hero file trip plays once (again on hover or tap), the "How it works" demo plays one round of its three steps and rests on the last. All motion is off under `prefers-reduced-motion`.
 - `[hidden]{display:none!important}` is global: toggle visibility with the `hidden` attribute, never against a class's `display`.
 - A link that leaves the site uses `Ext.astro`: it opens in a new tab and tells screen readers so. The up-right arrow is used sparingly, only where leaving the site would surprise (today: GitHub in the header).
 - A page other than home has a back link that names a fixed destination ("Back to home"), never "previous page".

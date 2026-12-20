@@ -245,10 +245,11 @@ const ui = {
 </div>
 
 <script is:inline define:vars={{ ui }}>
-  // Demo: the three steps play in turn while the section is on screen. Clicking a step shows it and starts the cycle again from there.
+  // Demo: the three steps play in turn once, when the section is on screen, and rest on the last one.
+  // Clicking a step shows it and plays its picture; the visitor then goes at their own pace.
   (function () {
     var demo = document.getElementById('demo'), steps = [].slice.call(demo.querySelectorAll('.step')), v1 = document.getElementById('v1'), v3 = document.getElementById('v3');
-    var i = 0, timer = null, seen = false;
+    var i = 0, timer = null, seen = false, done = false;
     var still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
     var waits = [4300, 5500, 5500];
     function play(v) { v.classList.remove('play'); void v.offsetWidth; v.classList.add('play'); }
@@ -262,18 +263,21 @@ const ui = {
     function stop() { clearTimeout(timer); timer = null; demo.classList.remove('auto'); }
     function run() {
       stop();
-      if (still.matches || narrow.matches || !seen) return;
+      if (done || still.matches || narrow.matches || !seen) return;
       void demo.offsetWidth; demo.classList.add('auto');
       steps[i].querySelector('.run').style.animationDuration = waits[i] + 'ms';
-      timer = setTimeout(function () { show((i + 1) % steps.length); run(); }, waits[i]);
+      timer = setTimeout(function () {
+        if (i === steps.length - 1) { done = true; stop(); return; }
+        show(i + 1); run();
+      }, waits[i]);
     }
-    steps.forEach(function (s, k) { s.querySelector('.step-head').addEventListener('click', function () { show(k); run(); }); });
+    steps.forEach(function (s, k) { s.querySelector('.step-head').addEventListener('click', function () { done = true; stop(); show(k); }); });
     if (!('IntersectionObserver' in window)) return;
-    // Wide: the cycle runs while the section is visible and waits when it is not.
+    // Wide: the round runs while the section is visible and waits when it is not.
     new IntersectionObserver(function (e) {
       seen = e[0].isIntersecting;
       if (!seen || narrow.matches) { stop(); return; }
-      if (!timer) { show(i); run(); }
+      if (!timer && !done) { show(i); run(); }
     }, { threshold: .3 }).observe(demo);
     // Narrow: the steps are stacked and read at the visitor's pace. When a picture comes into view,
     // its number lights up (and stays lit) and the picture plays.
@@ -289,7 +293,7 @@ const ui = {
     // The window can change width (a panel, a rotated tablet): follow it.
     narrow.addEventListener('change', function () {
       if (narrow.matches) { stop(); return; }
-      if (seen) { show(i); run(); }
+      if (seen && !done) { show(i); run(); }
     });
   })();
 
@@ -313,10 +317,21 @@ const ui = {
     var lanes = document.querySelector('.lanes');
     if (!lanes || !('IntersectionObserver' in window)) return;
     lanes.classList.add('wait');
+    var until = Infinity;
     var seen = new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { lanes.classList.remove('wait'); seen.disconnect(); }
+      if (e[0].isIntersecting) { lanes.classList.remove('wait'); until = Date.now() + 4800; seen.disconnect(); }
     }, { threshold: 0.5 });
     seen.observe(lanes);
+    // Once it has rested, pointing at or tapping the cards plays the trip once more.
+    function again() {
+      if (Date.now() < until || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      lanes.classList.add('reset');
+      void lanes.offsetWidth;
+      lanes.classList.remove('reset');
+      until = Date.now() + 4800;
+    }
+    lanes.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') again(); });
+    lanes.addEventListener('click', again);
   })();
 
   // First launch: one system at a time. Without this script all three stay visible.
