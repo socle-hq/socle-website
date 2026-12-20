@@ -8,6 +8,7 @@ import '../styles/site.css';
 import { locales, languages, strings, size, type Locale } from '../i18n';
 import { toolsPage } from '../tools';
 import Ext from './Ext.astro';
+import { latestVersion } from '../changelog';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -20,6 +21,7 @@ const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
 const osName = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
 const macCmd = 'xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"';
 const installHelp = 'https://github.com/socle-hq/socle-tools/blob/dev/docs/INSTALL.md';
+const version = await latestVersion();
 
 // The demo's figures, from the prototype's Compress PDF run.
 const files = [
@@ -37,7 +39,7 @@ const ld = {
   description: t.description,
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Windows 10, Windows 11, macOS 13 or later, Linux',
-  softwareVersion: '0.1',
+  softwareVersion: version,
   downloadUrl: releases,
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
   isAccessibleForFree: true,
@@ -215,6 +217,7 @@ const ui = {
           <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
         </div>
       </div>
+      <p class="notes">{t.version} {version} · <a class="link" href={languages[lang].path + 'whats-new/'}>{t.whatsNew}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <p class="notes"><b>{t.macQ}</b> {t.macA}</p>
       <div class="launch" id="first-launch">
         <h3>{t.launchQ}</h3>

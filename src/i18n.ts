@@ -92,6 +92,8 @@ const en = {
   footerAria: 'Footer',
   privacy: 'Privacy',
   source: 'Source code',
+  whatsNew: 'What’s new',
+  version: 'Version',
   licence: 'Licence',
   trademarks: 'Trademarks',
   language: 'Language',
@@ -189,6 +191,8 @@ const fr: Strings = {
   footerAria: 'Pied de page',
   privacy: 'Confidentialité',
   source: 'Code source',
+  whatsNew: 'Nouveautés',
+  version: 'Version',
   licence: 'Licence',
   trademarks: 'Marques',
   language: 'Langue',
@@ -283,6 +287,8 @@ const es: Strings = {
   footerAria: 'Pie de página',
   privacy: 'Privacidad',
   source: 'Código fuente',
+  whatsNew: 'Novedades',
+  version: 'Versión',
   licence: 'Licencia',
   trademarks: 'Marcas',
   language: 'Idioma',
@@ -377,6 +383,8 @@ const ptBr: Strings = {
   footerAria: 'Rodapé',
   privacy: 'Privacidade',
   source: 'Código-fonte',
+  whatsNew: 'Novidades',
+  version: 'Versão',
   licence: 'Licença',
   trademarks: 'Marcas',
   language: 'Idioma',
@@ -471,6 +479,8 @@ const id: Strings = {
   footerAria: 'Kaki halaman',
   privacy: 'Privasi',
   source: 'Kode sumber',
+  whatsNew: 'Yang baru',
+  version: 'Versi',
   licence: 'Lisensi',
   trademarks: 'Merek dagang',
   language: 'Bahasa',
@@ -621,5 +631,49 @@ export const privacy: Record<Locale, Privacy> = {
     ],
     contactH: 'Kontak',
     contact: 'Ada pertanyaan tentang privasi Anda? Tulis ke',
+  },
+};
+
+// `parts` must match the headings of the translated changelogs in socle-tools.
+type WhatsNew = {
+  title: string; description: string; h1: string; intro: string;
+  parts: { new: string; improved: string; fixed: string };
+};
+
+export const whatsNew: Record<Locale, WhatsNew> = {
+  en: {
+    title: 'What’s new — Socle Tools',
+    description: 'What changed in each version of Socle Tools, newest first.',
+    h1: 'What’s new',
+    intro: 'What changed in each version of Socle Tools, newest first.',
+    parts: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
+  },
+  fr: {
+    title: 'Nouveautés — Socle Tools',
+    description: 'Ce qui a changé dans chaque version de Socle Tools, de la plus récente à la plus ancienne.',
+    h1: 'Nouveautés',
+    intro: 'Ce qui a changé dans chaque version de Socle Tools, de la plus récente à la plus ancienne.',
+    parts: { new: 'Nouveau', improved: 'Amélioré', fixed: 'Corrigé' },
+  },
+  es: {
+    title: 'Novedades — Socle Tools',
+    description: 'Lo que cambió en cada versión de Socle Tools, de la más reciente a la más antigua.',
+    h1: 'Novedades',
+    intro: 'Lo que cambió en cada versión de Socle Tools, de la más reciente a la más antigua.',
+    parts: { new: 'Nuevo', improved: 'Mejorado', fixed: 'Corregido' },
+  },
+  'pt-br': {
+    title: 'Novidades — Socle Tools',
+    description: 'O que mudou em cada versão do Socle Tools, da mais recente para a mais antiga.',
+    h1: 'Novidades',
+    intro: 'O que mudou em cada versão do Socle Tools, da mais recente para a mais antiga.',
+    parts: { new: 'Novo', improved: 'Melhorado', fixed: 'Corrigido' },
+  },
+  id: {
+    title: 'Yang baru — Socle Tools',
+    description: 'Apa yang berubah di setiap versi Socle Tools, dari yang terbaru.',
+    h1: 'Yang baru',
+    intro: 'Apa yang berubah di setiap versi Socle Tools, dari yang terbaru.',
+    parts: { new: 'Baru', improved: 'Ditingkatkan', fixed: 'Diperbaiki' },
   },
 };
