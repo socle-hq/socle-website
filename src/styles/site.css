@@ -68,7 +68,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--ring);outline-offset:
 @media (max-width:900px){.top nav{display:none}.theme{margin-left:auto}}
 
 /* Hero: what happens to your file, on a website and here */
-.hero{min-height:calc(100svh - 64px);display:flex;align-items:center;padding:48px 0 72px}
+.hero{min-height:calc(100vh - 64px);min-height:min(calc(100svh - 64px),900px);display:flex;align-items:center;padding:48px 0 72px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
 .hero h1{font-size:clamp(44px,6vw,80px);max-width:11ch}
 .hero .sub{margin-top:24px;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--muted-foreground);max-width:44ch}
