@@ -43,6 +43,16 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Every language gets the same change: a string added or changed in one language is added or changed in all five.
 - It must work in every current browser (Safari on iPhone and Mac, Firefox, Chrome, Edge), not only Chromium.
 
+## Writing the text
+
+- Write the way a person talks to another person: short sentences, one idea each. Say what the app does, not how the visitor should feel.
+- Do not tell visitors what they already know or can work out alone. Example: the phone note says "Socle Tools installs on a computer." and nothing more; the visitor knows how to open the page on a computer.
+- No marketing words: powerful, seamless, effortless, discover, unlock, elevate, revolutionary, and their equivalents in every language.
+- None of these habits: lists of three for rhythm, "not just X, but Y", rhetorical questions, dashes for effect, sentences that repeat what was just said.
+- Never promise what the app does not do. No invented figures, quotes or testimonials.
+- Write each language as a native speaker would, not word for word from English, using the app's own terms.
+- Before keeping a text, read it aloud. If it sounds like an advert or a machine, write it again, more simply.
+
 ## Design rules
 
 - Brand colours: Pine #0B4F4A and Pink #FF7AA2. Pink appears once per screen at most.
