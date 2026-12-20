@@ -406,6 +406,9 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 @keyframes node{0%,28%{transform:none}36%{transform:scale(1.14)}46%,100%{transform:none}}
 @keyframes land{0%,70%{transform:none}78%{transform:translateX(4px)}88%,100%{transform:none}}
 
+/* Held until the cards are on screen; the script lifts it */
+.lanes.wait .path::after,.lanes.wait .server svg,.lanes.wait .track>.chip:last-child{animation-play-state:paused}
+
 /* A press answers a click */
 .btn{transition:background var(--duration-fast),border-color var(--duration-fast),transform .15s var(--ease-out)}
 .btn:active,.copy:active{transform:scale(.97)}

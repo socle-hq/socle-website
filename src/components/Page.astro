@@ -305,6 +305,17 @@ const ui = {
     });
   });
 
+  // The hero's file trip waits until the cards are on screen (below the first screen on a phone).
+  (function () {
+    var lanes = document.querySelector('.lanes');
+    if (!lanes || !('IntersectionObserver' in window)) return;
+    lanes.classList.add('wait');
+    var seen = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { lanes.classList.remove('wait'); seen.disconnect(); }
+    }, { threshold: 0.5 });
+    seen.observe(lanes);
+  })();
+
   // First launch: one system at a time. Without this script all three stay visible.
   var launch = (function () {
     var box = document.getElementById('first-launch'), tabs = box.querySelector('.launch-tabs');
