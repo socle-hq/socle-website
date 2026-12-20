@@ -25,6 +25,20 @@ const home = page ? languages[lang].path : '';
         {locales.map((l) => <a href={languages[l].path + page} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}{l === lang && <svg aria-hidden="true"><use href="#i-check"/></svg>}</a>)}
       </div>
     </details>
+    <details class="theme nav-menu" id="nav-menu">
+      <summary>{t.menu}<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <div class="nav-sheet">
+        <nav aria-label={t.navMain}>
+          {page && <a href={languages[lang].path}>Socle Tools</a>}
+          <a href={home + '#features'}>{t.navHow}</a>
+          <a href={home + '#free'}>{t.navOpen}</a>
+          <a href="https://github.com/socle-hq/socle-tools">GitHub</a>
+        </nav>
+        <div class="nav-langs" aria-label={t.language}>
+          {locales.map((l) => <a href={languages[l].path + page} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>)}
+        </div>
+      </div>
+    </details>
     <a class="btn btn-primary" href={home + '#download'}>{t.download}</a>
   </div>
 </header>

@@ -15,6 +15,7 @@ const url = site + languages[lang].path;
 const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
 // How to open the unsigned app. Points to `dev` until 0.1.0 is merged into `main`: then use
 // https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md
+const macCmd = 'xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"';
 const installHelp = 'https://github.com/socle-hq/socle-tools/blob/dev/docs/INSTALL.md';
 
 // The demo's figures, from the prototype's Compress PDF run.
@@ -99,7 +100,7 @@ const ui = {
             <span class="path"><i class="trip"></i></span>
             <span class="server"><svg><use href="#i-server"/></svg><span>{t.server}</span></span>
             <span class="path"></span>
-            <span class="chip">passport.pdf</span>
+            <span class="chip"><svg><use href="#i-file"/></svg>passport-compressed.pdf</span>
           </div>
           <p class="lane-note">{t.laneWebNote}</p>
         </div>
@@ -208,9 +209,19 @@ const ui = {
           <div class="btns"><a class="btn btn-ghost" href={releases}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a></div>
         </div>
       </div>
-      <div class="notes">
-        <p><b>{t.macQ}</b> {t.macA}</p>
-        <p><b>{t.launchQ}</b> {t.launchA} <a class="help-link" href={installHelp}>{t.help}</a>.</p>
+      <p class="notes"><b>{t.macQ}</b> {t.macA}</p>
+      <div class="launch" id="first-launch">
+        <h3>{t.launchQ}</h3>
+        <p class="launch-intro">{t.launchA}</p>
+        <div class="launch-os">
+          <div data-os="windows"><h4>Windows</h4><p>{t.launchWin}</p></div>
+          <div data-os="mac"><h4>Mac</h4><p>{t.launchMac}</p>
+            <div class="cmd"><code>{macCmd}</code><button type="button" class="copy" data-copied={t.copied}><svg aria-hidden="true"><use href="#i-copy"/></svg><span>{t.copy}</span></button></div>
+            <p class="cmd-note">{t.launchMacNote}</p>
+          </div>
+          <div data-os="linux"><h4>Linux</h4><p>{t.launchLinux}</p></div>
+        </div>
+        <a class="help-link" href={installHelp}>{t.help}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -272,6 +283,21 @@ const ui = {
       if (seen) { show(i); run(); }
     });
   })();
+
+  // Copy the Mac command; the button says it worked, then goes back.
+  document.querySelectorAll('.copy').forEach(function (b) {
+    var label = b.querySelector('span'), text = label.textContent;
+    b.addEventListener('click', function () {
+      var cmd = b.previousElementSibling.textContent;
+      (navigator.clipboard ? navigator.clipboard.writeText(cmd) : Promise.reject()).then(function () {
+        label.textContent = b.dataset.copied;
+        setTimeout(function () { label.textContent = text; }, 2000);
+      }, function () {
+        var r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
+        var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      });
+    });
+  });
 
   // Suggest the visitor's system; every option stays visible.
   (function () {

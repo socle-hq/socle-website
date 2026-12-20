@@ -222,10 +222,10 @@ p{text-wrap:pretty}
 .dl-row .tag{display:none;margin-left:10px;font:500 11px var(--font-mono);letter-spacing:.06em;color:var(--primary-soft-foreground);vertical-align:middle}
 .dl-row.mine .tag{display:inline}
 .dl-row .btn-ghost{border:1px solid var(--border-strong)}
-.notes{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:14px;color:var(--muted-foreground)}
+.notes{margin-top:20px;font-size:14px;color:var(--muted-foreground)}
 .notes b{color:var(--foreground);font-weight:600}
 .notes a{color:var(--foreground);font-weight:500;text-underline-offset:3px}
-@media (max-width:760px){.dl-row{grid-template-columns:1fr;gap:6px;padding:20px}.dl-row h3{font-size:20px}.dl-row .btns{margin-top:12px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.dl-row .btn{justify-content:center}.notes{grid-template-columns:1fr}}
+@media (max-width:760px){.dl-row{grid-template-columns:1fr;gap:6px;padding:20px}.dl-row h3{font-size:20px}.dl-row .btns{margin-top:12px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.dl-row .btn{justify-content:center}}
 
 /* Socle */
 .socle{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;border-top:1px solid var(--border);padding-top:96px}
@@ -287,3 +287,57 @@ html:not([lang="en"]) .hero h1{max-width:14ch}
 /* Pink marks the visitor's own system: a "you are here" dot */
 .dl-row .tag::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:99px;background:var(--pink-500);vertical-align:1px}
 :root[data-theme="dark"] .dl-row .tag::before{background:var(--pink-400)}
+
+/* First launch: the steps for an unsigned app, right where people download it */
+.launch{margin-top:32px;padding:28px;border:1px solid var(--border);border-radius:18px}
+.launch h3{font-size:18px;letter-spacing:-.01em}
+.launch-intro{margin-top:6px;font-size:15px;color:var(--muted-foreground);max-width:72ch}
+.launch-os{margin-top:24px;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:28px}
+.launch-os h4{margin:0;font-size:14px;font-weight:600}
+.launch-os p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--muted-foreground)}
+.cmd{margin-top:12px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:500 12.5px/1.6 var(--font-mono);color:var(--foreground);scrollbar-width:none}
+.cmd code::-webkit-scrollbar{display:none}
+.copy{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--background);color:var(--foreground);font:500 13px var(--font-sans,inherit);cursor:pointer}
+.copy:hover{background:var(--accent)}
+.copy svg{width:14px;height:14px}
+.launch-os .cmd-note{margin-top:8px;font-size:13px}
+.launch .help-link{margin-top:24px;display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--foreground);text-underline-offset:3px}
+.launch .help-link svg{width:15px;height:15px}
+.launch-os>div{min-width:0}
+@media (max-width:860px){.launch{padding:22px}.launch-os{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* Phones: one Menu button holds the pages and the languages */
+.nav-menu{display:none}
+@media (max-width:640px){
+  .lang-menu{display:none}
+  .nav-menu{display:block;margin-left:auto}
+  .nav-menu summary{padding:0 8px 0 12px}
+  .nav-menu[open] summary{color:var(--foreground);background:var(--accent)}
+  .nav-menu[open] .chev{transform:rotate(180deg)}
+  .nav-sheet{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 64px);overflow-y:auto;padding:8px max(20px,env(safe-area-inset-left,0px)) 28px;background:var(--background);border-bottom:1px solid var(--border);box-shadow:0 24px 40px -24px rgba(4,29,27,.35);animation:sheet .22s cubic-bezier(.16,1,.3,1)}
+  .nav-sheet nav{display:flex;flex-direction:column}
+  .nav-sheet nav a{padding:14px 0;border-bottom:1px solid var(--border);font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--foreground);text-decoration:none}
+  .nav-langs{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .nav-langs a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:500;color:var(--muted-foreground);text-decoration:none}
+  .nav-langs a[aria-current]{background:var(--primary-soft);border-color:transparent;color:var(--primary-soft-foreground)}
+}
+@keyframes sheet{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nav-sheet{animation:none}}
+
+/* Text pages: the way back names where it goes */
+.doc .back{display:inline-flex;align-items:center;gap:8px;margin-bottom:28px;font-size:14.5px;font-weight:500;color:var(--muted-foreground);text-decoration:none}
+.doc .back:hover{color:var(--foreground)}
+.doc .back svg{width:16px;height:16px;transform:rotate(180deg)}
+
+/* The lanes stack their steps when the card is too narrow for both file names on one line */
+.lane{container-type:inline-size}
+@container (max-width:560px){
+  .lane .track{flex-direction:column;align-items:flex-start;gap:0}
+  .lane .path,.lane .path.solid{flex:none;width:0;min-width:0;height:22px;margin-left:22px;border-top:0;border-left:2px dashed color-mix(in srgb,var(--foreground) 22%,transparent)}
+  .lane .path.solid{border-left:2px solid var(--primary)}
+  .lane-here .path.solid{border-left-color:var(--pine-300)}
+  .lane .trip{display:none}
+  .lane .server{flex-direction:row;max-width:none;gap:10px;padding:4px 0 4px 8px;font-size:14px}
+  .lane .server svg{width:26px;height:26px}
+}
