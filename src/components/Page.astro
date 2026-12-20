@@ -230,7 +230,7 @@ const ui = {
           </div>
           <div class="launch-panel" id="launch-linux" role="tabpanel" aria-labelledby="tab-linux"><h4>Linux</h4><ol>{t.launchLinux.map((x) => <li>{x}</li>)}</ol></div>
         </div>
-        <Ext class="help-link" href={installHelp} lang={lang}>{t.help}<svg aria-hidden="true"><use href="#i-arrow"/></svg></Ext>
+        <Ext class="help-link" href={installHelp} lang={lang} arrow>{t.help}</Ext>
       </div>
     </div>
   </section>

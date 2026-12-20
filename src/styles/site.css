@@ -487,3 +487,11 @@ a:hover>svg.ext{transform:translate(1px,-1px);opacity:1}
 /* Text links with an arrow are underlined at rest; on hover the line darkens and the arrow steps forward */
 .link,.launch .help-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .2s}
 .link:hover,.launch .help-link:hover{text-decoration-color:currentColor}
+/* Install help leaves the site: up-right arrow, moving up and right on hover */
+.launch .help-link svg.ext{margin-left:0}
+.launch .help-link:hover svg.ext{transform:translate(2px,-2px)}
+@media (prefers-reduced-motion:reduce){.launch .help-link:hover svg.ext{transform:none}}
+/* The light theme still tells the browser the site has its own dark theme, so a browser's
+   forced dark mode (Samsung Internet, Chrome's auto dark, some in-app browsers) leaves the
+   page alone instead of inverting its colours around untouched screenshots. */
+:root[data-theme="light"]{color-scheme:light dark}
