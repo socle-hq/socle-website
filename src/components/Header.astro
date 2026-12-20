@@ -23,7 +23,7 @@ const onTools = page === 'tools/' ? 'page' : undefined;
       <a href={home + '#features'}>{t.navHow}</a>
       <a href={tools} aria-current={onTools}>{toolsPage[lang].nav}</a>
       <a href={home + '#free'}>{t.navOpen}</a>
-      <Ext href="https://github.com/socle-hq/socle-tools" lang={lang}>GitHub</Ext>
+      <Ext href="https://github.com/socle-hq/socle-tools" lang={lang} arrow>GitHub</Ext>
     </nav>
     <details class="theme lang-menu" id="lang-menu">
       <summary aria-label={t.language + ': ' + languages[lang].name} title={t.language + ': ' + languages[lang].name}><svg aria-hidden="true"><use href="#i-globe"/></svg><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
@@ -39,7 +39,7 @@ const onTools = page === 'tools/' ? 'page' : undefined;
           <a href={home + '#features'}>{t.navHow}</a>
           <a href={tools} aria-current={onTools}>{toolsPage[lang].nav}</a>
           <a href={home + '#free'}>{t.navOpen}</a>
-          <Ext href="https://github.com/socle-hq/socle-tools" lang={lang}>GitHub</Ext>
+          <Ext href="https://github.com/socle-hq/socle-tools" lang={lang} arrow>GitHub</Ext>
         </nav>
         <details class="nav-lang">
           <summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span>{t.language}</span><b>{languages[lang].name}</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>

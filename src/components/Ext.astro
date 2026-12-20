@@ -1,9 +1,9 @@
 ---
 // A link that leaves the site: opens in a new tab, says so to screen readers,
-// and shows the up-right arrow unless arrow={false} (download buttons).
+// and shows the up-right arrow only when asked (arrow defaults to false).
 import { strings, type Locale } from '../i18n';
 
 interface Props { href: string; lang: Locale; class?: string; arrow?: boolean }
-const { href, lang, class: cls, arrow = true } = Astro.props;
+const { href, lang, class: cls, arrow = false } = Astro.props;
 ---
 <a href={href} class={cls} target="_blank" rel="noopener"><slot />{arrow && <svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg>}<span class="vh"> {strings[lang].newTab}</span></a>

@@ -86,7 +86,7 @@ const ui = {
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <Ext class="pill" href={releases} lang={lang}><b>0.1</b>{t.pill}</Ext>
+        <Ext class="pill" href={releases} lang={lang}><b>0.1</b>{t.pill}<svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></Ext>
         <h1>{t.h1}</h1>
         <p class="sub">{t.sub}</p>
         <div class="cta">
@@ -203,17 +203,17 @@ const ui = {
         <div class="dl-row" data-os="windows">
           <h3>Windows<span class="tag">{t.yourSystem}</span></h3>
           <div><p class="req">{t.winReq}</p><p class="mono">{t.winFile}</p></div>
-          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang} arrow={false}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
+          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
         </div>
         <div class="dl-row" data-os="mac">
           <h3>Mac<span class="tag">{t.yourSystem}</span></h3>
           <div><p class="req">{t.macReq}</p><p class="mono">{t.macFile}</p></div>
-          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang} arrow={false}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</Ext><Ext class="btn btn-ghost" href={releases} lang={lang} arrow={false}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</Ext></div>
+          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</Ext><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</Ext></div>
         </div>
         <div class="dl-row" data-os="linux">
           <h3>Linux<span class="tag">{t.yourSystem}</span></h3>
           <div><p class="req">{t.linuxReq}</p><p class="mono">.AppImage · .deb</p></div>
-          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang} arrow={false}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
+          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
         </div>
       </div>
       <p class="notes"><b>{t.macQ}</b> {t.macA}</p>
@@ -231,7 +231,7 @@ const ui = {
           </div>
           <div class="launch-panel" id="launch-linux" role="tabpanel" aria-labelledby="tab-linux"><h4>Linux</h4><ol>{t.launchLinux.map((x) => <li>{x}</li>)}</ol></div>
         </div>
-        <Ext class="help-link" href={installHelp} lang={lang}>{t.help}</Ext>
+        <Ext class="help-link" href={installHelp} lang={lang}>{t.help}<svg aria-hidden="true"><use href="#i-arrow"/></svg></Ext>
       </div>
     </div>
   </section>
