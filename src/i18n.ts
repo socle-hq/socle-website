@@ -105,7 +105,7 @@ const en = {
   launchMacNote: 'It only removes the “downloaded from the internet” mark.',
   launchMac: ['Drag Socle Tools to Applications, then open it.', 'If macOS refuses to open it, go to System Settings > Privacy & Security and choose Open Anyway.', 'If macOS says the app is damaged, open Terminal (Applications > Utilities), paste this line and press Return:'],
   launchWin: ['Open the .exe file.', 'If Windows says it protected your PC, choose More info, then Run anyway.'],
-  backHome: 'Back to Socle Tools',
+  backHome: 'Back to home',
   menu: 'Menu',
 };
 
@@ -201,7 +201,7 @@ const fr: Strings = {
   launchMacNote: 'Elle retire seulement la marque « téléchargé depuis Internet ».',
   launchMac: ['Glissez Socle Tools dans Applications, puis ouvrez-le.', 'Si macOS refuse de l’ouvrir, allez dans Réglages Système > Confidentialité et sécurité et choisissez Ouvrir quand même.', 'Si macOS dit que l’app est endommagée, ouvrez Terminal (Applications > Utilitaires), collez cette ligne et appuyez sur Entrée :'],
   launchWin: ['Ouvrez le fichier .exe.', 'Si Windows indique avoir protégé votre ordinateur, choisissez Informations complémentaires, puis Exécuter quand même.'],
-  backHome: 'Retour à Socle Tools',
+  backHome: 'Retour à l’accueil',
   menu: 'Menu',
 };
 
@@ -295,7 +295,7 @@ const es: Strings = {
   launchMacNote: 'Solo quita la marca de “descargado de internet”.',
   launchMac: ['Arrastra Socle Tools a Aplicaciones y ábrelo.', 'Si macOS no lo abre, ve a Ajustes del Sistema > Privacidad y seguridad y elige Abrir igualmente.', 'Si macOS dice que la app está dañada, abre Terminal (Aplicaciones > Utilidades), pega esta línea y pulsa Retorno:'],
   launchWin: ['Abre el archivo .exe.', 'Si Windows dice que protegió tu PC, elige Más información y luego Ejecutar de todas formas.'],
-  backHome: 'Volver a Socle Tools',
+  backHome: 'Volver al inicio',
   menu: 'Menú',
 };
 
@@ -389,7 +389,7 @@ const ptBr: Strings = {
   launchMacNote: 'Ela só remove a marca de “baixado da internet”.',
   launchMac: ['Arraste o Socle Tools para Aplicativos e abra-o.', 'Se o macOS não abrir, vá em Ajustes do Sistema > Privacidade e Segurança e escolha Abrir Mesmo Assim.', 'Se o macOS disser que o app está danificado, abra o Terminal (Aplicativos > Utilitários), cole esta linha e pressione Return:'],
   launchWin: ['Abra o arquivo .exe.', 'Se o Windows disser que protegeu o seu PC, escolha Mais informações e depois Executar assim mesmo.'],
-  backHome: 'Voltar para o Socle Tools',
+  backHome: 'Voltar ao início',
   menu: 'Menu',
 };
 
@@ -483,7 +483,7 @@ const id: Strings = {
   launchMacNote: 'Perintah ini hanya menghapus tanda “diunduh dari internet”.',
   launchMac: ['Seret Socle Tools ke Aplikasi, lalu buka.', 'Jika macOS menolak membukanya, buka Pengaturan Sistem > Privasi & Keamanan, lalu pilih Tetap Buka.', 'Jika macOS bilang aplikasinya rusak, buka Terminal (Aplikasi > Utilitas), tempel baris ini, lalu tekan Return:'],
   launchWin: ['Buka file .exe.', 'Jika Windows bilang telah melindungi PC Anda, pilih Info selengkapnya, lalu Tetap jalankan.'],
-  backHome: 'Kembali ke Socle Tools',
+  backHome: 'Kembali ke beranda',
   menu: 'Menu',
 };
 
