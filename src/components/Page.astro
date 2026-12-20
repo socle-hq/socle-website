@@ -195,6 +195,7 @@ const ui = {
       <div class="sec-head">
         <h2>{t.dlH2}</h2>
       </div>
+      <p class="dl-phone" id="dl-phone" hidden><svg aria-hidden="true"><use href="#i-laptop"/></svg>{t.dlPhone}</p>
       <div class="dl">
         <div class="dl-row" data-os="windows">
           <h3>Windows<span class="tag">{t.yourSystem}</span></h3>
@@ -389,7 +390,12 @@ const ui = {
     // First launch opens on the visitor's system; a phone or tablet gets the Mac steps, the most asked.
     launch(os || (apple ? 'mac' : 'windows'));
     // On a phone there is no system to name, so the one button leads to the list of all three.
-    if (mobile) document.querySelector('.hero .cta .link').style.display = 'none';
+    if (mobile) {
+      document.querySelector('.hero .cta .link').style.display = 'none';
+      // The app runs on a computer: say so above the list, and give every system's button the same clear outline.
+      document.getElementById('dl-phone').hidden = false;
+      document.querySelector('.dl').classList.add('on-phone');
+    }
     if (!os) return;
     var row = document.querySelector('[data-os="' + os + '"]');
     row.classList.add('mine');

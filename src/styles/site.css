@@ -222,6 +222,10 @@ p{text-wrap:pretty}
 .dl-row .tag{display:none;margin-left:10px;font:500 11px var(--font-mono);letter-spacing:.06em;color:var(--primary-soft-foreground);vertical-align:middle}
 .dl-row.mine .tag{display:inline}
 .dl-row .btn-ghost{border:1px solid var(--border-strong)}
+.dl-phone{display:flex;align-items:center;gap:12px;margin:-8px 0 20px;padding:14px 16px;border-radius:14px;background:var(--primary-soft);color:var(--primary-soft-foreground);font-size:15px;line-height:1.45}
+.dl-phone svg{flex:none;width:22px;height:22px}
+.dl.on-phone .btn-ghost{border-color:var(--primary);color:var(--primary)}
+:root[data-theme="dark"] .dl.on-phone .btn-ghost{border-color:var(--pine-300);color:var(--pine-200)}
 .notes{margin-top:20px;font-size:14px;color:var(--muted-foreground)}
 .notes b{color:var(--foreground);font-weight:600}
 .notes a{color:var(--foreground);font-weight:500;text-underline-offset:3px}
