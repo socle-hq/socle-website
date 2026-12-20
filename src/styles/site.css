@@ -475,3 +475,7 @@ a:not(.btn):active{opacity:.6}
 svg.ext{width:.8em;height:.8em;margin-left:.2em;vertical-align:-.05em;opacity:.7;transition:transform .2s var(--ease-out),opacity .2s}
 a:hover>svg.ext{transform:translate(1px,-1px);opacity:1}
 @media (prefers-reduced-motion:reduce){svg.ext{transition:none}}
+/* Text links with a trailing arrow: the arrow steps forward on hover */
+.link svg,.launch .help-link svg{transition:transform .2s var(--ease-out)}
+.link:hover svg,.launch .help-link:hover svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.link svg,.launch .help-link svg{transition:none}.link:hover svg,.launch .help-link:hover svg{transform:none}}
