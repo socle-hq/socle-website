@@ -6,7 +6,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 - The public site of [Socle Tools](https://github.com/socle-hq/socle-tools), the first project of the Socle brand: an offline desktop app for files (PDF, images, video and audio), open source and free.
 - Address: https://socle.heyramzy.com (set in `public/CNAME` and `astro.config.mjs`).
-- Pages: home (hero, how it works in 3 steps, the promise, download, first launch help), tools (every tool of the current release, by category), what's new and privacy.
+- Pages: home (hero, how it works in 3 steps, the promise, download, first launch help, questions), tools (every tool of the current release, by category), what's new and privacy.
 - Five languages, the same as the app: English (`/`), Français (`/fr/`), Español (`/es/`), Português (`/pt-br/`), Bahasa Indonesia (`/id/`).
 
 ## Stack and commands
@@ -41,7 +41,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Logos are used as they are: never redrawn, recoloured or cropped. No logo of another brand.
 - Plain words: no internal tool names (FFmpeg, yt-dlp, qpdf) in the text.
 - Only real app screenshots. No drawn or invented screens of the app.
-- Never claim what is not true. The privacy text and the tools list must match the app's actual release.
+- Never claim what is not true. The privacy text, the tools list and the questions at the bottom of the home page must match the app's actual release (for example: every tool works offline except Download media).
 - The visitor's language is never forced: each language has its own address; a visitor whose browser prefers another language is offered it once.
 - Every language gets the same change: a string added or changed in one language is added or changed in all five.
 - It must work in every current browser (Safari on iPhone and Mac, Firefox, Chrome, Edge), not only Chromium.
