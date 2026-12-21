@@ -3,7 +3,7 @@ import { locales, whatsNew, type Locale } from './i18n';
 
 const REF = process.env.SOCLE_TOOLS_REF || 'dev';
 const RAW = `https://raw.githubusercontent.com/socle-hq/socle-tools/${REF}/`;
-const folder: Record<Locale, string> = { en: '', fr: 'fr', es: 'es', 'pt-br': 'pt-BR', id: 'id' };
+const folder: Record<Locale, string> = { en: '', fr: 'fr', de: 'de', es: 'es', 'pt-br': 'pt-BR', id: 'id' };
 
 export type Part = 'new' | 'improved' | 'fixed';
 export const parts: Part[] = ['new', 'improved', 'fixed'];

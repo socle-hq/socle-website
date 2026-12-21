@@ -11,7 +11,7 @@ How the site is set up for search engines, and what to do outside the site. A no
 - **Stay true.** "Offline" fits the app, but not every tool: Download media needs a connection. So the tools page says "free tools", not "offline tools".
 - **Nothing by hand.** The version comes from the changelog, the tool count from `src/tools.ts`.
 - **Structured data.** The home page describes the app to Google (`SoftwareApplication`), with its list of tools read from `src/tools.ts`.
-- **Languages.** Every page exists in five languages and links the others (hreflang). The sitemap (`/sitemap.xml`) lists them all. A new page goes into `src/pages/sitemap.xml.ts`.
+- **Languages.** Every page exists in every language of the app and links the others (hreflang). The sitemap (`/sitemap.xml`) lists them all. A new page goes into `src/pages/sitemap.xml.ts`.
 - **No questions section** on the home page: tried, removed, it repeated what the page already says. Worth it only for real questions the page doesn't answer.
 
 ## Google Search Console

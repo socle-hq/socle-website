@@ -1,14 +1,15 @@
-// Every word on the site, in the five languages of the app.
+// Every word on the site, in the languages of the app.
 // Terms follow the app's own translations (socle-tools/locales): level names, shortcut names, theme names.
 // File names stay in English: the app names its output files that way in every language.
 
-export const locales = ['en', 'fr', 'es', 'pt-br', 'id'] as const;
+export const locales = ['en', 'fr', 'de', 'es', 'pt-br', 'id'] as const;
 export type Locale = (typeof locales)[number];
 
 // The language attribute and the name of each language, written in that language.
 export const languages: Record<Locale, { tag: string; og: string; name: string; path: string }> = {
   en: { tag: 'en', og: 'en_US', name: 'English', path: '/' },
   fr: { tag: 'fr', og: 'fr_FR', name: 'Français', path: '/fr/' },
+  de: { tag: 'de', og: 'de_DE', name: 'Deutsch', path: '/de/' },
   es: { tag: 'es', og: 'es_ES', name: 'Español', path: '/es/' },
   'pt-br': { tag: 'pt-BR', og: 'pt_BR', name: 'Português', path: '/pt-br/' },
   id: { tag: 'id', og: 'id_ID', name: 'Bahasa Indonesia', path: '/id/' },
@@ -215,6 +216,106 @@ const fr: Strings = {
   launchWin: ['Ouvrez le fichier .exe.', 'Si Windows indique avoir protégé votre ordinateur, choisissez Informations complémentaires, puis Exécuter quand même.'],
   backHome: 'Retour à l’accueil',
   menu: 'Menu',
+};
+
+const de: Strings = {
+  title: 'Socle Tools — PDFs, Bilder und Videos offline komprimieren und konvertieren',
+  ogTitle: 'Socle Tools — kein Upload, niemand behält eine Kopie',
+  description: 'PDFs zusammenfügen und komprimieren, Bilder konvertieren, Videos komprimieren, Audio extrahieren. Kostenlose Open-Source-App für Windows, Mac und Linux. Nichts wird hochgeladen.',
+  ogDescription: 'Eine kostenlose Open-Source-App für PDFs, Bilder und Videos. Alles passiert auf Ihrem Computer.',
+  ogAlt: 'Kein Upload. Niemand behält eine Kopie.',
+  backToTop: 'Socle Tools, nach oben',
+  navMain: 'Hauptmenü',
+  navHow: 'So funktioniert’s',
+  navOpen: 'Open Source',
+  theme: 'Design',
+  themeSystem: 'System',
+  themeLight: 'Hell',
+  themeDark: 'Dunkel',
+  download: 'Herunterladen',
+  h1: 'Kein Upload. Niemand behält eine Kopie.',
+  sub: 'Socle Tools macht PDFs kleiner, konvertiert Fotos und verkleinert Videos, direkt auf Ihrem Computer. Die meisten Websites schicken Ihre Dateien auf ihre Server.',
+  cta: 'Kostenlos herunterladen',
+  ctaFor: 'Für {os} herunterladen',
+  other: 'Andere Systeme',
+  heroMeta: 'Windows, Mac und Linux. Kostenlos und Open Source.',
+  lanesAria: 'Auf den meisten Websites wird Ihre Datei auf den Server eines anderen hochgeladen und dann wieder heruntergeladen, und eine Kopie kann dort bleiben. Mit Socle Tools wird die Datei auf Ihrem Computer bearbeitet, und nichts wird verschickt.',
+  laneWeb: 'Auf einer Website',
+  server: 'Der Server eines anderen',
+  laneWebNote: 'Eine Kopie kann dort bleiben.',
+  laneHere: 'Mit Socle Tools',
+  laneHereNote: 'Nichts geht über das Internet.',
+  laneComputer: 'Ihr Computer',
+  dlPhone: 'Socle Tools wird auf einem Computer installiert.',
+  demoH2: 'Ablegen. Auswählen. Fertig.',
+  demoSub: 'Mehrere Dateien auf einmal. Während eine Aufgabe läuft, können Sie ein anderes Werkzeug öffnen: Die Warteschlange behält alle im Blick.',
+  step1: 'Legen Sie Ihre Dateien ab, oder tippen Sie ein, was Sie tun möchten.',
+  step1Before: 'Oder drücken Sie',
+  step1After: 'und tippen Sie es ein.',
+  step1Alt: 'Startseite von Socle Tools: ein Ablagebereich, ein Suchfeld und vier Verknüpfungen',
+  step2: 'Wählen Sie das Werkzeug, dann die Stufe.',
+  step2Desc: 'Zum Beispiel PDF komprimieren: Leicht, Empfohlen oder Stark.',
+  step2Alt: 'PDF komprimieren: drei Dateien und drei Stufen, von Leicht bis Stark',
+  step3: 'Die neuen Dateien landen neben den Originalen.',
+  step3Desc: 'Aus {from} wurden {to}. Die Originale bleiben, wie sie waren.',
+  folderAria: 'Ein Ordner mit jedem Original-PDF und seiner neuen, komprimierten Kopie daneben',
+  folder: 'Dokumente',
+  newFile: 'Neu',
+  mb: 'MB',
+  decimal: ',',
+  moreTitle: 'Außerdem in Socle Tools',
+  more1: 'iPhone-Fotos in JPG',
+  more1Desc: 'Ein ganzer Ordner auf einmal.',
+  more2: 'Ein Video für eine Nachricht',
+  more2Desc: 'Klein genug für eine Nachricht oder E-Mail.',
+  more3: 'Ein Video über einen Link speichern',
+  more3Desc: 'Das ganze Video oder nur den Ton.',
+  promiseH2: 'Kostenlos, ohne Anmeldung.',
+  promise1: 'Open Source',
+  promise1Desc: 'Der Code ist öffentlich. Jeder kann ihn prüfen.',
+  star: 'Auf GitHub einen Stern geben',
+  promise2: 'Kein Konto',
+  promise2Desc: 'Öffnen und loslegen. Keine Werbung, kein Tracking.',
+  promise3: 'Originale bleiben unberührt',
+  promise3Desc: 'Jedes Werkzeug erstellt eine neue Datei.',
+  langsH2: 'In Ihrer Sprache.',
+  langsNote: 'Sie folgt der Sprache Ihres Computers.',
+  dlH2: 'Socle Tools herunterladen.',
+  yourSystem: 'IHR SYSTEM',
+  winReq: 'Windows 10 oder 11',
+  winFile: '.exe-Installationsprogramm',
+  macReq: 'macOS 13 oder neuer',
+  macFile: '.dmg · Apple Silicon oder Intel',
+  linuxReq: 'Ubuntu, Debian, Fedora und andere',
+  otherFormats: 'Andere Formate',
+  macQ: 'Welchen Mac habe ich?',
+  macA: 'Apple-Menü, Über diesen Mac. „Chip Apple M…“ bedeutet Apple Silicon, „Prozessor Intel“ bedeutet Intel.',
+  launchQ: 'Erster Start',
+  launchA: 'Die App ist noch nicht signiert. Deshalb fragt Ihr Computer beim ersten Mal nach einer Bestätigung. Der Code ist öffentlich, jeder kann ihn prüfen.',
+  help: 'Installationshilfe, Schritt für Schritt',
+  socleProject: 'Ein Socle-Projekt',
+  newTab: '(öffnet in einem neuen Tab)',
+  legal: 'Freie Software, ausschließlich unter der GNU GPL v3.0. Socle und Socle Tools sind Marken.',
+  footerAria: 'Fußzeile',
+  privacy: 'Datenschutz',
+  source: 'Quellcode',
+  whatsNew: 'Neuigkeiten',
+  version: 'Version',
+  licence: 'Lizenz',
+  trademarks: 'Marken',
+  language: 'Sprache',
+  hint: 'Diese Website gibt es auch auf Deutsch.',
+  hintGo: 'Auf Deutsch ansehen',
+  close: 'Schließen',
+  copied: 'Kopiert',
+  copy: 'Kopieren',
+  launchLinux: ['Machen Sie das AppImage ausführbar (Eigenschaften > Zugriffsrechte) und öffnen Sie es dann.'],
+  launchLinuxNote: 'Unter Ubuntu oder Debian können Sie stattdessen das .deb-Paket unter Andere Formate nehmen.',
+  launchMacNote: 'Sie entfernt nur die Markierung „aus dem Internet geladen“. Updates, die Sie in der App installieren, brauchen diesen Schritt nicht mehr.',
+  launchMac: ['Öffnen Sie die .dmg-Datei und ziehen Sie Socle Tools in den Ordner Programme.', 'Öffnen Sie Terminal (Programme > Dienstprogramme), fügen Sie diese Zeile ein und drücken Sie die Eingabetaste:', 'Öffnen Sie Socle Tools. Wenn macOS meldet, die App sei beschädigt, und anbietet, sie in den Papierkorb zu legen, wählen Sie Abbrechen, führen Sie die Zeile oben aus und öffnen Sie die App erneut.'],
+  launchWin: ['Öffnen Sie die .exe-Datei.', 'Wenn Windows meldet, dass Ihr PC geschützt wurde, wählen Sie Weitere Informationen und dann Trotzdem ausführen.'],
+  backHome: 'Zurück zur Startseite',
+  menu: 'Menü',
 };
 
 const es: Strings = {
@@ -517,7 +618,7 @@ const id: Strings = {
   menu: 'Menu',
 };
 
-export const strings: Record<Locale, Strings> = { en, fr, es, 'pt-br': ptBr, id };
+export const strings: Record<Locale, Strings> = { en, fr, de, es, 'pt-br': ptBr, id };
 
 // Sizes as each language writes them: 18.4 MB, 18,4 Mo…
 export function size(t: Strings, value: number): string {
@@ -579,6 +680,30 @@ export const privacy: Record<Locale, Privacy> = {
     ],
     contactH: 'Contact',
     contact: 'Une question sur votre vie privée ? Écrivez à',
+  },
+  de: {
+    title: 'Datenschutz — Socle Tools',
+    description: 'Diese Website und die App Socle Tools erfassen nichts über Sie.',
+    h1: 'Datenschutz',
+    updated: 'Zuletzt aktualisiert: 19. Dezember 2026',
+    intro: 'Diese Website und die App Socle Tools erfassen nichts über Sie.',
+    siteH: 'Diese Website',
+    site: [
+      'Keine Cookies, keine Statistiken, keine Werbung, kein Tracking. Schriften und Skripte kommen nur von dieser Website.',
+      'Ihre Wahl von Design und Sprache wird in Ihrem Browser gespeichert, auf Ihrem Gerät. Sie wird nie an uns gesendet.',
+    ],
+    hostH: 'Hosting',
+    host: [
+      'Diese Website wird von GitHub Pages gehostet, und die Download-Schaltflächen führen zu GitHub. Wie jeder Webhoster kann GitHub technische Daten wie Ihre IP-Adresse speichern, um die Seiten auszuliefern und zu schützen.',
+    ],
+    hostLink: 'Datenschutzerklärung von GitHub',
+    appH: 'Die App',
+    app: [
+      'Socle Tools arbeitet auf Ihrem Computer: kein Konto, kein Upload, keine Werbung, kein Tracking.',
+      'Sie nutzt das Internet nur, um ein Video über einen Link zu laden, den Sie ihr geben, und um Updates oder die Zusatzkomponenten zu holen, nach denen sie Sie fragt.',
+    ],
+    contactH: 'Kontakt',
+    contact: 'Eine Frage zu Ihrem Datenschutz? Schreiben Sie an',
   },
   es: {
     title: 'Privacidad — Socle Tools',
@@ -674,6 +799,13 @@ export const whatsNew: Record<Locale, WhatsNew> = {
     h1: 'Nouveautés',
     intro: 'Ce qui a changé dans chaque version de Socle Tools, de la plus récente à la plus ancienne.',
     parts: { new: 'Nouveau', improved: 'Amélioré', fixed: 'Corrigé' },
+  },
+  de: {
+    title: 'Neuigkeiten — Socle Tools',
+    description: 'Was sich in jeder Version von Socle Tools geändert hat, die neueste zuerst.',
+    h1: 'Neuigkeiten',
+    intro: 'Was sich in jeder Version von Socle Tools geändert hat, die neueste zuerst.',
+    parts: { new: 'Neu', improved: 'Verbessert', fixed: 'Behoben' },
   },
   es: {
     title: 'Novedades — Socle Tools',
