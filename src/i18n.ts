@@ -17,7 +17,7 @@ export const languages: Record<Locale, { tag: string; og: string; name: string; 
 const en = {
   title: 'Socle Tools — compress and convert PDFs, images and videos offline',
   ogTitle: 'Socle Tools — no upload, nobody keeps a copy',
-  description: 'Merge and compress PDFs, convert and resize images, shrink videos, extract audio. Free and open source, on Windows, Mac and Linux. Nothing is uploaded.',
+  description: 'Merge and compress PDFs, convert and resize images, compress videos, extract audio. A free, open source app for Windows, Mac and Linux. Nothing is uploaded.',
   ogDescription: 'A free, open-source app for PDF, images and video. It does the job on your computer.',
   ogAlt: 'No upload. Nobody keeps a copy.',
   backToTop: 'Socle Tools, back to top',
@@ -120,7 +120,7 @@ export type Strings = typeof en;
 const fr: Strings = {
   title: 'Socle Tools — compresser et convertir PDF, images et vidéos, hors ligne',
   ogTitle: 'Socle Tools — rien n’est envoyé, personne ne garde de copie',
-  description: 'Fusionnez et compressez vos PDF, convertissez vos images, allégez vos vidéos, extrayez l’audio. Libre et gratuit sur Windows, Mac et Linux. Rien n’est envoyé.',
+  description: 'Fusionnez et compressez vos PDF, convertissez vos images, compressez vos vidéos, extrayez l’audio. Logiciel libre et gratuit pour Windows, Mac et Linux. Rien n’est envoyé.',
   ogDescription: 'Une app libre et gratuite pour les PDF, les images et la vidéo. Tout se fait sur votre ordinateur.',
   ogAlt: 'Rien n’est envoyé. Personne ne garde de copie.',
   backToTop: 'Socle Tools, retour en haut',
@@ -220,7 +220,7 @@ const fr: Strings = {
 const es: Strings = {
   title: 'Socle Tools — comprime y convierte PDF, imágenes y videos sin conexión',
   ogTitle: 'Socle Tools — sin subir nada, nadie guarda una copia',
-  description: 'Une y comprime PDF, convierte y redimensiona imágenes, reduce videos y extrae el audio. Gratis y de código abierto en Windows, Mac y Linux. No se sube nada.',
+  description: 'Une y comprime PDF, convierte imágenes, comprime videos y extrae audio. Una app gratis y de código abierto para Windows, Mac y Linux. No se sube nada.',
   ogDescription: 'Una app gratuita y de código abierto para PDF, imágenes y video. Hace el trabajo en tu equipo.',
   ogAlt: 'Sin subir nada. Nadie guarda una copia.',
   backToTop: 'Socle Tools, volver arriba',
@@ -320,7 +320,7 @@ const es: Strings = {
 const ptBr: Strings = {
   title: 'Socle Tools — comprima e converta PDFs, imagens e vídeos offline',
   ogTitle: 'Socle Tools — nada é enviado, ninguém guarda uma cópia',
-  description: 'Junte e comprima PDFs, converta e redimensione imagens, reduza vídeos e extraia o áudio. Grátis e de código aberto no Windows, Mac e Linux. Nada é enviado.',
+  description: 'Junte e comprima PDFs, converta imagens, comprima vídeos e extraia áudio. Um app grátis e de código aberto para Windows, Mac e Linux. Nada é enviado.',
   ogDescription: 'Um app gratuito e de código aberto para PDF, imagens e vídeo. Ele faz o trabalho no seu computador.',
   ogAlt: 'Nada é enviado. Ninguém guarda uma cópia.',
   backToTop: 'Socle Tools, voltar ao topo',
@@ -420,7 +420,7 @@ const ptBr: Strings = {
 const id: Strings = {
   title: 'Socle Tools — kompres dan konversi PDF, gambar, dan video secara offline',
   ogTitle: 'Socle Tools — tanpa unggah, tak ada yang menyimpan salinan',
-  description: 'Gabungkan dan kompres PDF, ubah gambar, kecilkan video, ambil audionya. Gratis dan sumber terbuka di Windows, Mac, dan Linux. Tidak ada yang diunggah.',
+  description: 'Gabungkan dan kompres PDF, ubah gambar, kompres video, ambil audio. Aplikasi gratis dan sumber terbuka untuk Windows, Mac, dan Linux. Tidak ada yang diunggah.',
   ogDescription: 'Aplikasi gratis dan sumber terbuka untuk PDF, gambar, dan video. Semuanya dikerjakan di komputer Anda.',
   ogAlt: 'Tanpa unggah. Tak ada yang menyimpan salinan.',
   backToTop: 'Socle Tools, kembali ke atas',
