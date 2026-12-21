@@ -16,6 +16,8 @@ const t = strings[lang];
 const site = 'https://socle.heyramzy.com';
 const url = site + languages[lang].path;
 const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
+// Fixed file names, published with every release by socle-tools' release.yml.
+const file = (name: string) => `${releases}/download/${name}`;
 // How to open the unsigned app. Points to `dev` until 0.1.0 is merged into `main`: then use
 // https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md
 const osName = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
@@ -204,17 +206,17 @@ const ui = {
         <div class="dl-row" data-os="windows">
           <h3>Windows<span class="tag">{t.yourSystem}</span></h3>
           <div><p class="req">{t.winReq}</p><p class="mono">{t.winFile}</p></div>
-          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
+          <div class="btns"><a class="btn btn-ghost" href={file('Socle-Tools-windows-x64-setup.exe')}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a></div>
         </div>
         <div class="dl-row" data-os="mac">
           <h3>Mac<span class="tag">{t.yourSystem}</span></h3>
           <div><p class="req">{t.macReq}</p><p class="mono">{t.macFile}</p></div>
-          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</Ext><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</Ext></div>
+          <div class="btns"><a class="btn btn-ghost" href={file('Socle-Tools-mac-apple-silicon.dmg')}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</a><a class="btn btn-ghost" href={file('Socle-Tools-mac-intel.dmg')}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</a></div>
         </div>
         <div class="dl-row" data-os="linux">
           <h3>Linux<span class="tag">{t.yourSystem}</span></h3>
           <div><p class="req">{t.linuxReq}</p><p class="mono">.AppImage · .deb</p></div>
-          <div class="btns"><Ext class="btn btn-ghost" href={releases} lang={lang}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</Ext></div>
+          <div class="btns"><a class="btn btn-ghost" href={file('Socle-Tools-linux-x86_64.AppImage')}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a><Ext class="btn btn-ghost" href={releases} lang={lang}>{t.otherFormats}</Ext></div>
         </div>
       </div>
       <p class="notes">{t.version} {version} · <a class="link" href={languages[lang].path + 'whats-new/'}>{t.whatsNew}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
