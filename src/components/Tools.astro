@@ -6,11 +6,14 @@ import HeadCommon from './HeadCommon.astro';
 import '../styles/socle.css';
 import '../styles/site.css';
 import { locales, languages, strings, type Locale } from '../i18n';
-import { toolsPage } from '../tools';
+import { toolsPage, fill } from '../tools';
+import { latestVersion } from '../changelog';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const p = toolsPage[lang];
+const version = await latestVersion();
+const description = fill(p.description, lang, version);
 const t = strings[lang];
 const site = 'https://socle.heyramzy.com';
 const url = site + languages[lang].path + 'tools/';
@@ -21,7 +24,7 @@ const url = site + languages[lang].path + 'tools/';
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p.title}</title>
-<meta name="description" content={p.description}>
+<meta name="description" content={description}>
 <link rel="canonical" href={url}>
 {locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + 'tools/'}>)}
 <link rel="alternate" hreflang="x-default" href={site + '/tools/'}>
@@ -30,7 +33,7 @@ const url = site + languages[lang].path + 'tools/';
 <meta property="og:locale" content={languages[lang].og}>
 <meta property="og:site_name" content="Socle Tools">
 <meta property="og:title" content={p.title}>
-<meta property="og:description" content={p.description}>
+<meta property="og:description" content={description}>
 <meta property="og:image" content={site + '/assets/og.png'}>
 <HeadCommon />
 </head>
@@ -42,7 +45,7 @@ const url = site + languages[lang].path + 'tools/';
   <div class="wrap">
     <a class="back" href={languages[lang].path}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{t.backHome}</a>
     <h1>{p.h1}</h1>
-    <p class="tools-intro">{p.intro}</p>
+    <p class="tools-intro">{fill(p.intro, lang, version)}</p>
 
     {p.categories.map((c) => (
       <section class="tool-cat" aria-labelledby={'cat-' + c.id}>
