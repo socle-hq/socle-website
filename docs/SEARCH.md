@@ -28,12 +28,11 @@ The property is the domain `heyramzy.com`.
 - **Bing Webmaster Tools** (bing.com/webmasters): import the Google Search Console setup. Also covers DuckDuckGo, Ecosia and Yahoo.
 - **GitHub, socle-tools:** the site address in "Website", topics (`pdf`, `offline`, `privacy`, `image-converter`, `video-compression`, `open-source`), a link to the site at the top of the README.
 - **AlternativeTo:** list Socle Tools as an alternative to the well-known online PDF and file tools.
-- **At 0.1.0:** Show HN on Hacker News, Reddit (r/opensource, r/privacy, r/linux, French communities), Product Hunt. Then the stores: winget, Homebrew, Flathub.
+- **Ideas, not decided:** Show HN on Hacker News, Reddit (r/opensource, r/privacy, r/linux, French communities), Product Hunt; the stores winget, Homebrew, Flathub.
 
-## Next on the site
+## Possible improvement
 
-- At 0.1.0: one page per tool (for example `/fr/tools/compresser-pdf/`), with names and texts from the app. The biggest next step for search.
-- A domain of Socle's own would help the brand in the long run; `socle.heyramzy.com` works meanwhile.
+- One page per tool (for example `/fr/tools/compresser-pdf/`), with names and texts from the app. Not planned for 0.1.
 
 ## What to expect
 
