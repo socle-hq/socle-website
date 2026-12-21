@@ -112,7 +112,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--ring);outline-offset:
   .path,.path.solid{flex:none;width:0;min-width:0;height:22px;margin-left:22px;border-top:0;border-left:2px dashed color-mix(in srgb,var(--foreground) 22%,transparent)}
   .path.solid{border-left:2px solid var(--primary)}.lane-here .path.solid{border-left-color:var(--pine-300)}
   .trip{display:none}
-  .server{flex-direction:row;max-width:none;gap:10px;padding:4px 0 4px 8px;font-size:14px}
+  .server{flex-direction:row;max-width:none;gap:10px;padding:4px 0 4px 10px;font-size:14px}
   .server svg{width:26px;height:26px}
   .chip{max-width:100%}
 }
@@ -411,7 +411,7 @@ html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
   .lane .path.solid{border-left:2px solid var(--primary)}
   .lane-here .path.solid{border-left-color:var(--pine-300)}
   .lane .trip{display:none}
-  .lane .server{flex-direction:row;max-width:none;gap:10px;padding:4px 0 4px 8px;font-size:14px}
+  .lane .server{flex-direction:row;max-width:none;gap:10px;padding:4px 0 4px 10px;font-size:14px}
   .lane .server svg{width:26px;height:26px}
 }
 /* The visitor's computer in the hero, the counterpart of the server */
