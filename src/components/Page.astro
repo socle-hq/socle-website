@@ -9,21 +9,24 @@ import { locales, languages, strings, size, type Locale } from '../i18n';
 import { toolsPage } from '../tools';
 import Ext from './Ext.astro';
 import { latestVersion } from '../changelog';
+import { releases, files as installers, fileUrl, sizes } from '../release';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = strings[lang];
 const site = 'https://socle.heyramzy.com';
 const url = site + languages[lang].path;
-const releases = 'https://github.com/socle-hq/socle-tools/releases/latest';
-// Fixed file names, published with every release by socle-tools' release.yml.
-const file = (name: string) => `${releases}/download/${name}`;
 // How to open the unsigned app. Points to `dev` until 0.1.0 is merged into `main`: then use
 // https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md
 const osName = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
 const macCmd = 'xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"';
 const installHelp = 'https://github.com/socle-hq/socle-tools/blob/dev/docs/INSTALL.md';
 const version = await latestVersion();
+const sz = await sizes();
+const mb = (bytes: number | null) => (bytes ? ' · ' + Math.round(bytes / 1048576) + '\u00a0' + t.mb : '');
+const macSize = sz.macArm && sz.macIntel && Math.round(sz.macArm / 1048576) !== Math.round(sz.macIntel / 1048576)
+  ? ` · ${Math.round(sz.macArm / 1048576)}–${Math.round(sz.macIntel / 1048576)}\u00a0${t.mb}`
+  : mb(sz.macArm ?? sz.macIntel);
 
 // The demo's figures, from the prototype's Compress PDF run.
 const files = [
@@ -174,7 +177,7 @@ const ui = {
     <div class="wrap">
       <h2>{t.promiseH2}</h2>
       <div class="promises">
-        <div><svg class="n" aria-hidden="true"><use href="#i-github"/></svg><b>{t.promise1}</b><p>{t.promise1Desc}</p></div>
+        <div><svg class="n" aria-hidden="true"><use href="#i-github"/></svg><b>{t.promise1}</b><p>{t.promise1Desc}</p><Ext class="link" href="https://github.com/socle-hq/socle-tools" lang={lang}>{t.star}<svg aria-hidden="true"><use href="#i-arrow"/></svg></Ext></div>
         <div><svg class="n" aria-hidden="true"><use href="#i-user-x"/></svg><b>{t.promise2}</b><p>{t.promise2Desc}</p></div>
         <div><svg class="n" aria-hidden="true"><use href="#i-copy"/></svg><b>{t.promise3}</b><p>{t.promise3Desc}</p></div>
       </div>
@@ -200,26 +203,26 @@ const ui = {
     <div class="wrap">
       <div class="sec-head">
         <h2>{t.dlH2}</h2>
+        <p>{t.version} {version} · <a class="link" href={languages[lang].path + 'whats-new/'}>{t.whatsNew}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
       <p class="dl-phone" id="dl-phone" hidden><svg aria-hidden="true"><use href="#i-laptop"/></svg>{t.dlPhone}</p>
       <div class="dl">
         <div class="dl-row" data-os="windows">
           <h3>Windows<span class="tag">{t.yourSystem}</span></h3>
-          <div><p class="req">{t.winReq}</p><p class="mono">{t.winFile}</p></div>
-          <div class="btns"><a class="btn btn-ghost" href={file('Socle-Tools-windows-x64-setup.exe')}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a></div>
+          <div><p class="req">{t.winReq}</p><p class="mono">{t.winFile}{mb(sz.windows)}</p></div>
+          <div class="btns"><a class="btn btn-ghost" href={fileUrl(installers.windows)}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a></div>
         </div>
         <div class="dl-row" data-os="mac">
           <h3>Mac<span class="tag">{t.yourSystem}</span></h3>
-          <div><p class="req">{t.macReq}</p><p class="mono">{t.macFile}</p></div>
-          <div class="btns"><a class="btn btn-ghost" href={file('Socle-Tools-mac-apple-silicon.dmg')}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</a><a class="btn btn-ghost" href={file('Socle-Tools-mac-intel.dmg')}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</a></div>
+          <div><p class="req">{t.macReq}</p><p class="mono">{t.macFile}{macSize}</p></div>
+          <div class="btns"><a class="btn btn-ghost" href={fileUrl(installers.macArm)}><svg aria-hidden="true"><use href="#i-download"/></svg>Apple Silicon</a><a class="btn btn-ghost" href={fileUrl(installers.macIntel)}><svg aria-hidden="true"><use href="#i-download"/></svg>Intel</a></div>
         </div>
         <div class="dl-row" data-os="linux">
           <h3>Linux<span class="tag">{t.yourSystem}</span></h3>
-          <div><p class="req">{t.linuxReq}</p><p class="mono">.AppImage · .deb</p></div>
-          <div class="btns"><a class="btn btn-ghost" href={file('Socle-Tools-linux-x86_64.AppImage')}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a><Ext class="btn btn-ghost" href={releases} lang={lang}>{t.otherFormats}</Ext></div>
+          <div><p class="req">{t.linuxReq}</p><p class="mono">{sz.linux ? '.AppImage' + mb(sz.linux) : '.AppImage · .deb'}</p></div>
+          <div class="btns"><a class="btn btn-ghost" href={fileUrl(installers.linux)}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.download}</a><Ext class="btn btn-ghost" href={releases} lang={lang}>{t.otherFormats}</Ext></div>
         </div>
       </div>
-      <p class="notes">{t.version} {version} · <a class="link" href={languages[lang].path + 'whats-new/'}>{t.whatsNew}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       <p class="notes"><b>{t.macQ}</b> {t.macA}</p>
       <div class="launch" id="first-launch">
         <h3>{t.launchQ}</h3>
