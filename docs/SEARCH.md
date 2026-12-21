@@ -7,6 +7,7 @@ How the site is set up for search engines, and what to do outside the site. A no
 - **Page title and hero do different jobs.** The hero speaks to people already on the site (the slogan). The page title (`<title>`) and description speak to people searching: they say what the app does, with the words people type (compress, convert, PDF, images, videos, offline), in every language.
 - **The share title** (`og:title`, what WhatsApp or LinkedIn show) keeps the slogan: people read it, nobody searches for it.
 - **Descriptions** stay at about 155 characters, the length Google shows, and cover every family of tools evenly (PDF, images, video, audio), not one favourite.
+- **The words people type, and the app's own.** "Compress videos", not "shrink"; say it is an app ("logiciel" in French) for Windows, Mac and Linux.
 - **Stay true.** "Offline" fits the app, but not every tool: Download media needs a connection. So the tools page says "free tools", not "offline tools".
 - **Nothing by hand.** The version comes from the changelog, the tool count from `src/tools.ts`.
 - **Structured data.** The home page describes the app to Google (`SoftwareApplication`), with its list of tools read from `src/tools.ts`.
