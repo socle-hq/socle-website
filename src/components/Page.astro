@@ -237,7 +237,9 @@ const ui = {
             </li>
             <li>{t.launchMac[2]}</li>
           </ol></div>
-          <div class="launch-panel" id="launch-linux" role="tabpanel" aria-labelledby="tab-linux"><h4>Linux</h4><ol>{t.launchLinux.map((x) => <li>{x}</li>)}</ol></div>
+          <div class="launch-panel" id="launch-linux" role="tabpanel" aria-labelledby="tab-linux"><h4>Linux</h4><ol>{t.launchLinux.map((x) => <li>{x}</li>)}</ol>
+            <p class="cmd-note">{t.launchLinuxNote}</p>
+          </div>
         </div>
         <Ext class="help-link" href={installHelp} lang={lang} arrow>{t.help}</Ext>
       </div>
