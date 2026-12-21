@@ -226,6 +226,7 @@ p{text-wrap:pretty}
 .promises .n{width:24px;height:24px;color:var(--pine-300)}
 .promises b{display:block;margin:14px 0 8px;font-size:20px;letter-spacing:-.02em}
 .promises p{color:var(--pine-100);font-size:15px;max-width:34ch}
+.promises .link{margin-top:14px;color:#fff;font-size:15px}
 @media (max-width:760px){.promises{grid-template-columns:1fr;gap:28px;margin-top:40px;border-top:0;padding-top:0}}
 
 /* Languages */
