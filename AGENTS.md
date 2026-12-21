@@ -56,6 +56,18 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Write each language as a native speaker would, not word for word from English, using the app's own terms.
 - Before keeping a text, read it aloud. If it sounds like an advert or a machine, write it again, more simply.
 
+## Search
+
+- The page title (`<title>`) and the hero heading do different jobs. The hero speaks to people already on the site (the slogan). The page title and description speak to people searching: they name what the app does, with the words people type (compress, convert, PDF, images, videos, offline), in every language.
+- The share title (`og:title`) keeps the slogan: it is read by people, not matched against a search.
+- A description stays at about 155 characters, the length Google shows, and covers every family of tools evenly (PDF, images, video, audio), not one favourite.
+- Every claim stays true: "offline" fits the app, but not every tool (Download media needs a connection), so the tools page says "free tools", not "offline tools".
+- Version and tool count are never written by hand: `{version}` comes from the changelog, `{count}` from `src/tools.ts`.
+- The home page's structured data (`SoftwareApplication`) lists the tools, read from `src/tools.ts`.
+- A new page goes into `src/pages/sitemap.xml.ts` with its five languages; each page links its other languages (hreflang), so search engines find all of them from one.
+- No questions section on the home page: it repeated what the page already says. Bring one back only for real questions the page doesn't answer.
+- Later, at 0.1.0: one page per tool (for example `/fr/tools/compresser-pdf/`), with names and texts from the app, is the next step for search.
+
 ## Design rules
 
 - Brand colours: Pine #0B4F4A and Pink #FF7AA2. Pink appears once per screen at most.
