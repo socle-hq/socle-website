@@ -236,10 +236,6 @@ p{text-wrap:pretty}
 .langs a[aria-current]{color:var(--foreground)}
 .langs i{font-style:normal;color:var(--border-strong);padding:0 .35em}
 .langs-note{margin-top:24px;color:var(--muted-foreground);font-size:15px}
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}
-.faq h3{font-size:17px;letter-spacing:-.01em}
-.faq p{margin-top:8px;color:var(--muted-foreground);font-size:15.5px;line-height:1.6;max-width:52ch}
-@media (max-width:760px){.faq{grid-template-columns:1fr;gap:24px}}
 
 /* Download */
 .dl{border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--surface)}

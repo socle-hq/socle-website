@@ -84,7 +84,6 @@ const ui = {
 <meta name="twitter:card" content="summary_large_image">
 <HeadCommon />
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) })} />
 </head>
 <body>
 <Sprite />
@@ -247,15 +246,6 @@ const ui = {
           </div>
         </div>
         <Ext class="help-link" href={installHelp} lang={lang} arrow>{t.help}</Ext>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <h2 class="langs-h">{t.faqH2}</h2>
-      <div class="faq">
-        {t.faq.map((x) => <div><h3>{x.q}</h3><p>{x.a}</p></div>)}
       </div>
     </div>
   </section>
