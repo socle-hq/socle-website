@@ -23,7 +23,7 @@ const url = site + languages[lang].path + 'tools/';
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{p.title}</title>
+<title>{fill(p.title, lang)}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={url}>
 {locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + 'tools/'}>)}
@@ -32,7 +32,7 @@ const url = site + languages[lang].path + 'tools/';
 <meta property="og:url" content={url}>
 <meta property="og:locale" content={languages[lang].og}>
 <meta property="og:site_name" content="Socle Tools">
-<meta property="og:title" content={p.title}>
+<meta property="og:title" content={fill(p.title, lang)}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content={site + '/assets/og.png'}>
 <HeadCommon />
