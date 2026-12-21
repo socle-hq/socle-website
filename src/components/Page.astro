@@ -178,7 +178,7 @@ const ui = {
     <div class="wrap">
       <h2>{t.promiseH2}</h2>
       <div class="promises">
-        <div><svg class="n" aria-hidden="true"><use href="#i-github"/></svg><b>{t.promise1}</b><p>{t.promise1Desc}</p><Ext class="link" href="https://github.com/socle-hq/socle-tools" lang={lang}>{t.star}<svg aria-hidden="true"><use href="#i-arrow"/></svg></Ext></div>
+        <div><svg class="n" aria-hidden="true"><use href="#i-github"/></svg><b>{t.promise1}</b><p>{t.promise1Desc}</p><Ext class="link" href="https://github.com/socle-hq/socle-tools" lang={lang}>{t.star.replace(/\S+$/, '')}<span class="nowrap">{t.star.match(/\S+$/)}<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></Ext></div>
         <div><svg class="n" aria-hidden="true"><use href="#i-user-x"/></svg><b>{t.promise2}</b><p>{t.promise2Desc}</p></div>
         <div><svg class="n" aria-hidden="true"><use href="#i-copy"/></svg><b>{t.promise3}</b><p>{t.promise3Desc}</p></div>
       </div>
