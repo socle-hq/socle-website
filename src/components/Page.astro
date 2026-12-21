@@ -6,7 +6,7 @@ import HeadCommon from './HeadCommon.astro';
 import '../styles/socle.css';
 import '../styles/site.css';
 import { locales, languages, strings, size, type Locale } from '../i18n';
-import { toolsPage } from '../tools';
+import { toolsPage, fill } from '../tools';
 import Ext from './Ext.astro';
 import { latestVersion } from '../changelog';
 import { releases, files as installers, fileUrl, sizes } from '../release';
@@ -168,7 +168,7 @@ const ui = {
           <li><span class="ic"><svg aria-hidden="true"><use href="#i-film"/></svg></span><b>{t.more2}</b><span>{t.more2Desc}</span></li>
           <li><span class="ic"><svg aria-hidden="true"><use href="#i-download"/></svg></span><b>{t.more3}</b><span>{t.more3Desc}</span></li>
         </ul>
-        <a class="link more-all" href={languages[lang].path + 'tools/'}>{toolsPage[lang].seeAll}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link more-all" href={languages[lang].path + 'tools/'}>{fill(toolsPage[lang].seeAll, lang)}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>

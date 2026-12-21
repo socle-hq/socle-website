@@ -72,7 +72,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 ## Follow-ups
 
-- At each app release, check `src/tools.ts` and the tool count in the strings ("See all 13 tools", page intro and description) against the release.
+- At each app release, check the tools in `src/tools.ts` against the release. The version and the tool count in its texts are filled in automatically (`{version}` from the changelog, `{count}` from the list).
 - When the tools list grows past about 25 to 30 tools, add a row of category links at the top of the tools page to jump to each category.
 - At 0.1.0, switch the install help link from `blob/dev/docs/INSTALL.md` to `blob/main/docs/INSTALL.md`, and What's new from branch `dev` to `main` (`REF` in `src/changelog.ts`).
 - The site is rebuilt only on a push to `main` (or a manual run of the Deploy workflow): a new version in the changelog shows on What's new after the next deploy.
