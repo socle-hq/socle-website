@@ -1,7 +1,6 @@
-// At 0.1.0, switch to 'main' (with the install help link in Page.astro).
 import { locales, whatsNew, type Locale } from './i18n';
 
-const REF = process.env.SOCLE_TOOLS_REF || 'dev';
+const REF = process.env.SOCLE_TOOLS_REF || 'main';
 const RAW = `https://raw.githubusercontent.com/socle-hq/socle-tools/${REF}/`;
 const folder: Record<Locale, string> = { en: '', fr: 'fr', de: 'de', es: 'es', 'pt-br': 'pt-BR', id: 'id' };
 

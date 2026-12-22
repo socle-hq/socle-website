@@ -22,7 +22,7 @@ const url = site + languages[lang].path;
 // https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md
 const osName = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
 const macCmd = 'xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"';
-const installHelp = 'https://github.com/socle-hq/socle-tools/blob/dev/docs/INSTALL.md';
+const installHelp = 'https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md';
 const version = await latestVersion();
 const sz = await sizes();
 const mb = (bytes: number | null) => (bytes ? ' · ' + Math.round(bytes / 1048576) + '\u00a0' + t.mb : '');
