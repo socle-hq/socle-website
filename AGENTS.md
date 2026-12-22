@@ -76,7 +76,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - When the tools list grows past about 25 to 30 tools, add a row of category links at the top of the tools page to jump to each category.
 - At 0.1.0, switch the install help link from `blob/dev/docs/INSTALL.md` to `blob/main/docs/INSTALL.md`, and What's new from branch `dev` to `main` (`REF` in `src/changelog.ts`).
 - The site is rebuilt only on a push to `main` (or a manual run of the Deploy workflow): a new version in the changelog shows on What's new after the next deploy.
-- Step 2 of "How it works" uses the Compress PDF screenshot. A real capture of the app's tool list could replace or join it later; never a drawn one.
+- The "How it works" screens come from the app's 0.1 prototype (`socle-tools/design/`), cropped at the same framing (the step 1 drop-zone overlay depends on it). Step 2 shows the tool choice screen (only the PDF part: three PDFs dropped), then Compress PDF. Replace them with captures of the real app when it matches; never a drawn screen.
 - The hero has no badge above the title. A badge may come back for a release with news that speaks to everyone, linking to the What's new page (`/whats-new/#<version>`), never to GitHub release notes. Reuse its design, kept in commit e839aae (`.pill` in `src/styles/site.css`, markup in `src/components/Page.astro`):
 
   ```css
