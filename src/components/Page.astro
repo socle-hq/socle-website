@@ -5,6 +5,8 @@ import Footer from './Footer.astro';
 import HeadCommon from './HeadCommon.astro';
 import '../styles/socle.css';
 import '../styles/site.css';
+import Screen from './Screen.astro';
+import screens from '../screens.json';
 import { locales, languages, strings, size, type Locale } from '../i18n';
 import { toolsPage, fill } from '../tools';
 import Ext from './Ext.astro';
@@ -28,6 +30,8 @@ const macSize = sz.macArm && sz.macIntel && Math.round(sz.macArm / 1048576) !== 
   ? ` · ${Math.round(sz.macArm / 1048576)}–${Math.round(sz.macIntel / 1048576)}\u00a0${t.mb}`
   : mb(sz.macArm ?? sz.macIntel);
 
+// Where the drop zone and its icon are in the step 1 screen, so the drag lands on them.
+const zones = Object.entries(screens[lang]).flatMap(([size, z]) => Object.entries(z).flatMap(([part, r]) => r.map((n, k) => `--${size}-${part}-${'xywh'[k]}:${n}${k % 2 ? '%' : 'cqw'}`))).join(';');
 // The demo's figures, from the prototype's Compress PDF run.
 const files = [
   { name: 'scan-contract', before: 18.4, after: 6.0 },
@@ -138,11 +142,11 @@ const ui = {
       <ol class="demo" id="demo">
         <li class="step is-on">
           <button type="button" class="step-head" aria-controls="v1" aria-expanded="true"><span class="num mono">1</span><span><b>{t.step1}</b><span class="desc">{t.step1Before} <span id="kbd-hint">Ctrl K</span> {t.step1After}</span></span><i class="run" aria-hidden="true"></i></button>
-          <figure class="view" id="v1"><img class="light-only" src="/assets/screens/crop-home-light.webp" alt={t.step1Alt} width="1789" height="1000" loading="lazy"><img class="dark-only" src="/assets/screens/crop-home-dark.webp" alt={t.step1Alt} width="1789" height="1000" loading="lazy"><span class="dz" aria-hidden="true"></span><span class="dz-ico" aria-hidden="true"><svg><use href="#i-upload"/></svg></span><span class="drag" aria-hidden="true"><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span></span></figure>
+          <figure class="view shot" id="v1" style={zones}><Screen lang={lang} name="home" alt={t.step1Alt} /><span class="dz" aria-hidden="true"></span><span class="dz-ico" aria-hidden="true"><svg><use href="#i-upload"/></svg></span><span class="drag" aria-hidden="true"><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span></span></figure>
         </li>
         <li class="step">
           <button type="button" class="step-head" aria-controls="v2" aria-expanded="false"><span class="num mono">2</span><span><b>{t.step2}</b><span class="desc">{t.step2Desc}</span></span><i class="run" aria-hidden="true"></i></button>
-          <figure class="view" id="v2"><img class="light-only" src="/assets/screens/crop-choose-light.webp" alt={t.step2ChooseAlt} width="1860" height="1040" loading="lazy"><img class="dark-only" src="/assets/screens/crop-choose-dark.webp" alt={t.step2ChooseAlt} width="1860" height="1040" loading="lazy"><img class="light-only then" src="/assets/screens/crop-compress-light.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"><img class="dark-only then" src="/assets/screens/crop-compress-dark.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"></figure>
+          <figure class="view shot" id="v2"><Screen lang={lang} name="choose" alt={t.step2ChooseAlt} /><Screen lang={lang} name="compress" alt={t.step2Alt} class="then" /></figure>
         </li>
         <li class="step">
           <button type="button" class="step-head" aria-controls="v3" aria-expanded="false"><span class="num mono">3</span><span><b>{t.step3}</b><span class="desc">{step3Desc}</span></span><i class="run" aria-hidden="true"></i></button>
