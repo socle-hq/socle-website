@@ -29,6 +29,7 @@ function parse(text: string, lang: Locale): Version[] {
   const out: Version[] = [];
   for (const block of text.split(/^## /m).slice(1)) {
     const [head, ...rest] = block.split(/\r?\n/);
+    if (/^\[?unreleased\b/i.test(head.trim())) continue;
     const version: Version = { version: head.trim(), lang, parts: [] };
     let current: { part: Part; items: string[] } | null = null;
     let known = true;
