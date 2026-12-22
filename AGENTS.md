@@ -24,7 +24,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - `src/release.ts` — the installers' fixed names and their sizes, read at build time from the latest release (first byte only). A size GitHub doesn't give is left out; the build goes on.
 - `src/tools.ts` — the tools page content per language: names and descriptions copied from the app's `locales/<lang>/main.ftl` in socle-tools.
 - `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
-- `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
+- `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/<language>/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
 
 ## Workflow
 
@@ -78,7 +78,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - When the tools list grows past about 25 to 30 tools, add a row of category links at the top of the tools page to jump to each category.
 - At 0.1.0, switch the install help link from `blob/dev/docs/INSTALL.md` to `blob/main/docs/INSTALL.md`, and What's new from branch `dev` to `main` (`REF` in `src/changelog.ts`).
 - The site is rebuilt only on a push to `main` (or a manual run of the Deploy workflow): a new version in the changelog shows on What's new after the next deploy.
-- The "How it works" screens come from the app's 0.1 prototype (`socle-tools/design/`), cropped at the same framing (the step 1 drop-zone overlay depends on it). Step 2 shows the tool choice screen (only the PDF part: three PDFs dropped), then Compress PDF. Replace them with captures of the real app when it matches; never a drawn screen.
+- The "How it works" screens are made by `scripts/screens.mjs` from the app's 0.1 prototype (`socle-tools/design/`) and the app's own translations, in every language, light and dark, with a closer view for phones. Never edit them by hand: run the script again. It stops if a text has no translation, and writes `src/screens.json`, where the step 1 drop-zone overlay reads its position. Step 2 shows the tool choice screen (only the PDF part: three PDFs dropped), then Compress PDF. Replace them with captures of the real app when it matches; never a drawn screen.
 - The hero has no badge above the title. A badge may come back for a release with news that speaks to everyone, linking to the What's new page (`/whats-new/#<version>`), never to GitHub release notes. Reuse its design, kept in commit e839aae (`.pill` in `src/styles/site.css`, markup in `src/components/Page.astro`):
 
   ```css

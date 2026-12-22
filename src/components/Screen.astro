@@ -1,0 +1,7 @@
+---
+import type { Locale } from '../i18n';
+interface Props { lang: Locale; name: 'home' | 'choose' | 'compress'; alt: string; class?: string }
+const { lang, name, alt, class: extra } = Astro.props;
+const src = (kind: string) => `/assets/screens/${lang}/${name}${kind}.webp`;
+---
+{['light', 'dark'].map((theme) => <picture class:list={[`${theme}-only`, extra]}><source media="(max-width:560px)" srcset={src(`-phone-${theme}`)} width="820" height="1000"><img src={src(`-${theme}`)} alt={alt} width="1488" height="832" loading="lazy"></picture>)}
