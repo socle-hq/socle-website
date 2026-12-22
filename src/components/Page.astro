@@ -142,7 +142,7 @@ const ui = {
         </li>
         <li class="step">
           <button type="button" class="step-head" aria-controls="v2" aria-expanded="false"><span class="num mono">2</span><span><b>{t.step2}</b><span class="desc">{t.step2Desc}</span></span><i class="run" aria-hidden="true"></i></button>
-          <figure class="view" id="v2"><img class="light-only" src="/assets/screens/crop-compress-light.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"><img class="dark-only" src="/assets/screens/crop-compress-dark.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"></figure>
+          <figure class="view" id="v2"><img class="light-only" src="/assets/screens/crop-choose-light.webp" alt={t.step2ChooseAlt} width="1860" height="1040" loading="lazy"><img class="dark-only" src="/assets/screens/crop-choose-dark.webp" alt={t.step2ChooseAlt} width="1860" height="1040" loading="lazy"><img class="light-only then" src="/assets/screens/crop-compress-light.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"><img class="dark-only then" src="/assets/screens/crop-compress-dark.webp" alt={t.step2Alt} width="1860" height="1040" loading="lazy"></figure>
         </li>
         <li class="step">
           <button type="button" class="step-head" aria-controls="v3" aria-expanded="false"><span class="num mono">3</span><span><b>{t.step3}</b><span class="desc">{step3Desc}</span></span><i class="run" aria-hidden="true"></i></button>
@@ -263,16 +263,17 @@ const ui = {
   // Demo: the three steps play in turn once, when the section is on screen, and rest on the last one.
   // Clicking a step shows it and plays its picture; the visitor then goes at their own pace.
   (function () {
-    var demo = document.getElementById('demo'), steps = [].slice.call(demo.querySelectorAll('.step')), v1 = document.getElementById('v1'), v3 = document.getElementById('v3');
+    var demo = document.getElementById('demo'), steps = [].slice.call(demo.querySelectorAll('.step')), v1 = document.getElementById('v1'), v2 = document.getElementById('v2'), v3 = document.getElementById('v3');
     var i = 0, timer = null, seen = false, done = false;
     var still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
-    var waits = [4300, 5500, 5500];
+    var waits = [4300, 6500, 5500];
     function play(v) { v.classList.remove('play'); void v.offsetWidth; v.classList.add('play'); }
     function show(n) {
       i = n;
       steps.forEach(function (s, k) { s.classList.toggle('is-on', k === n); s.querySelector('.step-head').setAttribute('aria-expanded', String(k === n)); });
       if (still.matches) return;
       if (n === 0) play(v1);
+      if (n === 1) play(v2);
       if (n === 2) play(v3);
     }
     function stop() { clearTimeout(timer); timer = null; demo.classList.remove('auto'); }
@@ -301,7 +302,7 @@ const ui = {
       e.forEach(function (x) {
         if (!x.isIntersecting || !narrow.matches || still.matches) return;
         x.target.closest('.step').classList.add('lit');
-        if (x.target === v1 || x.target === v3) play(x.target);
+        play(x.target);
       });
     }, { threshold: .6 });
     steps.forEach(function (s) { io.observe(s.querySelector('.view')); });
