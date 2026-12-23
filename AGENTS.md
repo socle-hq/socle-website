@@ -33,6 +33,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Before showing a change, look at every part it touched, up close, as the maintainer will: a screenshot of each changed element at phone, tablet and desktop sizes, light and dark. Check the details, not only that it renders: even margins on all sides, nothing stuck to an edge or cut by its frame, text and arrows that wrap cleanly, alignment with the elements around it. A picture placed in a frame (an app screen, an icon, a card) gets the same air on the left and on the right and never touches the frame. Fix what you find before showing it.
 - When app screens are made or replaced, check each one in its place on the page at four sizes: large screen (2560), desktop (1440), tablet (768) and phone (390), light and dark. It must be sharp, whole, centred in its frame, and its text readable or at least recognisable on a phone.
 - Open and merge a pull request `dev` → `main` only when the maintainer says so. Several changes are usually grouped before one merge.
+- `scripts/clean-branches.sh` deletes the merged branches on GitHub, except `main` and `dev`; the maintainer runs it. Leave GitHub's "Automatically delete head branches" setting off: it would delete `dev` too.
 - Commit messages and documentation in English.
 - Comments only where they are needed: a reason or a constraint the code can't show ("switch to main at 0.1.0"). No comment that repeats what the code says.
 
