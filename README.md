@@ -1,6 +1,6 @@
 # Socle Tools website
 
-The site of [Socle Tools](https://github.com/socle-hq/socle-tools), at https://socle.heyramzy.com, in the five languages of the app: English, Français, Español, Português and Bahasa Indonesia.
+The site of [Socle Tools](https://github.com/socle-hq/socle-tools), at https://socle.heyramzy.com, in the six languages of the app: English, Français, Deutsch, Español, Português and Bahasa Indonesia.
 
 Built with [Astro](https://astro.build) into static HTML, and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
