@@ -67,7 +67,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - A page other than home has a back link that names a fixed destination ("Back to home"), never "previous page".
 - Header: navigation shown above 900px; at 900px and below, a menu button with three uneven bars (20/14/8px) that become an X when open.
 - Section rhythm comes from `--gap` (`clamp(72px, calc(9vw + 36px), 136px)`); do not add ad-hoc section margins.
-- Hero title in languages other than English: capped at 14ch and a smaller size so it stays at about three lines on desktop.
+- Hero title: about three lines on desktop and phone, one sentence per line on tablet (600 to 960px). Languages other than English use a smaller size, and shrink with the screen under 375px.
 - On a phone, the download section shows a short note that the app installs on a computer, and the "Other systems" link is hidden.
 
 ## Follow-ups

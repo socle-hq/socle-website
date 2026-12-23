@@ -46,7 +46,8 @@ It opens each page at each width, reports the problems below and saves full-page
 - `alone`: one short word alone on the last line of a title, a button or a short text.
 - `hyphen`: a word cut at its hyphen ("e-" / "mail").
 - `tall`: a title on four lines or more.
-- `room`: a title on several lines although it would fit on one in the space it has.
+- `room`: a text on several lines although it would fit on one in the space it has.
+- `narrow`: a paragraph on short lines with empty space beside it.
 - `small`: a button or link that is small (under 24 px) and too close to another one for a finger.
 - `image`, `error`: an image that does not load, an error in the page.
 
@@ -59,37 +60,33 @@ Open the pictures. For a change, crop each touched part at phone, tablet and des
 - **Edges:** even margins on all sides, nothing stuck to an edge or cut by its frame.
 - **Alignment:** what should line up does: icons with their text, columns, buttons in a row.
 - **Text:** clean line breaks, comfortable length, readable size, enough contrast in both themes.
-- **Room for the text:** see section 5.
+- **Room for every text:** see section 5.
 - **Sizes:** titles of the same level have the same size, and a title is larger than what it introduces.
 - **Images:** sharp, whole, not stretched, readable or at least recognisable on a phone.
 - **Space:** the same rhythm between sections, no large hole, nothing squeezed.
 - **Longest language:** buttons, menus and labels hold in it.
 - **Both themes:** no text, border, logo or picture that disappears.
 
-## 5. Use the space well
+## 5. Let every text breathe
 
-**The page breathes on every screen, and the size of the text follows the space there really is.** A text has no reason to be squeezed when there is room around it. A size chosen for a desktop is not simply kept, or shrunk by the same amount, everywhere: each screen gets the size, width and margins that suit it.
+**The size and the width of a text follow the space there really is, on each screen.** This is true for every text: page title, section titles, paragraphs, the small lines in cards, steps, lists and buttons.
 
-Judge with your eyes, as a designer would. The numbers below are a help, not the goal: a page can respect them all and still feel tight. For each title, text and block, look at the empty space around it, and ask:
+A text is badly placed when:
 
-- Is it squeezed while there is free room beside it?
-- Is it lost in a space too large for it?
-- Is there enough air between the title, its text and the next block to see at once what goes together?
-- Would a larger or smaller title look more natural on this screen?
+- it is squeezed on many short lines while the space beside it is empty;
+- it is so large that it fills a small screen, or so small that it is lost on a large one;
+- its lines break in the middle of an idea when a better place exists: two short sentences read better one per line;
+- it touches its neighbours: what goes together should be close, and the rest clearly apart.
 
-When a text is squeezed, try in this order:
+Correct in this order, and stop as soon as it looks right:
 
-1. **Give it the room that exists:** widen its column or its maximum width, reduce a margin or a gap, let two columns become one earlier.
-2. **Change the size of the letters** at the widths where it is squeezed. Let titles grow with the screen (`clamp()` in the styles) rather than keep one size for all. Every title of the same level changes with it.
-3. **Find a shorter natural wording**, with the `write-content` skill, in the languages where it is too long.
+1. **Give it the space:** widen the text or its column, or change the layout at that width.
+2. **Adapt the size of the letters** to that screen, for all the texts of the same kind.
+3. **Shorten the wording**, with the `write-content` skill.
 
-When there is too much space:
+Limits to keep: a paragraph stays under about 75 characters a line, body text at 16 px or more on a phone, and a title larger than the text it introduces. Free space is not a fault in itself: a page needs some. Fill it only when the text needs it.
 
-- a title that looks small on a large screen can grow, and still stay larger than what it introduces and smaller than the page title;
-- a paragraph does not get wider than about 75 characters a line: place the blocks better instead;
-- a picture that is too small to read can take the free room.
-
-Good signs: a page title holds on one to three lines, on a phone too; body text is at least 16 px on a phone and small notes at least 13 px; a title takes about the same number of lines in every language. Settle the longest language first, then check that the shortest does not look empty.
+Start with the longest language, then look at the shortest. Judge with your eyes: a page can respect every number and still feel tight.
 
 ## 6. Use it, do not only look
 

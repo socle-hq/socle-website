@@ -81,7 +81,7 @@ If one answer is wrong, rewrite the text, then ask all six again. Leave alone wh
 - Cover each section in turn: if nothing is missed, it should not be there.
 - No sentence says again what another one said.
 - Texts that are not visible count too: page description, share text, texts for screen readers.
-- On screen, on phone and desktop: nothing cut, no word alone on the last line of a title or label. A shorter natural wording comes before a change of style.
+- On screen, on phone and desktop: nothing cut, no word alone on the last line of a title or label. The `review-screens` skill, if the project has it, says how to correct it.
 
 ## 6. When in doubt
 

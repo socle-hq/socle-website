@@ -21,7 +21,7 @@ p{margin:0}
 .tools-page .back:hover{color:var(--foreground)}
 .tools-page .back svg{width:16px;height:16px;transform:rotate(180deg)}
 .tools-page h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0}
-.tools-intro{margin-top:20px;max-width:52ch;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--muted-foreground)}
+.tools-intro{margin-top:20px;max-width:66ch;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--muted-foreground)}
 .tool-cat{padding:0;margin-top:clamp(48px,calc(4vw + 32px),72px)}
 .tool-cat h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.2vw,26px);letter-spacing:-.025em;padding-bottom:20px;border-bottom:1px solid var(--border)}
 .tool-cat h2 svg{width:22px;height:22px;color:var(--primary-soft-foreground)}
@@ -233,7 +233,7 @@ p,li{text-wrap:pretty}
 .promises{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid rgba(255,255,255,.16);padding-top:32px}
 .promises .n{width:24px;height:24px;color:var(--pine-300)}
 .promises b{display:block;margin:14px 0 8px;font-size:20px;letter-spacing:-.02em}
-.promises p{color:var(--pine-100);font-size:15px;max-width:34ch}
+.promises p{color:var(--pine-100);font-size:15px;max-width:46ch}
 .promises .link{display:inline-block;margin-top:14px;color:#fff;font-size:15px}.promises .link svg{margin-left:6px;vertical-align:-3px}.promises .nowrap{white-space:nowrap}
 @media (max-width:1023px){.promises{gap:24px}.promises .link{letter-spacing:-.01em}}
 @media (max-width:760px){.promises{grid-template-columns:1fr;gap:28px;margin-top:40px;border-top:0;padding-top:0}}
@@ -314,6 +314,13 @@ footer nav a:hover{color:var(--foreground)}
 @media (max-width:420px){.top .wrap{gap:12px}.top .logo img{height:22px}}
 /* Longer languages: a smaller cap, so the title keeps to about three lines like English */
 html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
+@media (max-width:374px){html:not([lang="en"]) .hero h1{font-size:11.2vw}}
+@media (min-width:600px) and (max-width:960px){
+  .hero h1,html:not([lang="en"]) .hero h1{max-width:none;font-size:clamp(38px,6.5vw,62px)}
+  .hero h1 span{display:block}
+  .hero .sub{max-width:60ch}
+  .step-head .desc{max-width:none}
+}
 .theme-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 @media (min-width:761px) and (max-width:1023px){.foot-end{gap:16px 20px}.foot-end nav{gap:8px 16px}}

@@ -81,7 +81,7 @@ function inspect() {
     }
     const short = e.matches('h1, h2, h3, h4, button, a') || (words.length > 2 && words.length < 14);
     const last = words.at(-1);
-    if (e.matches('h1, h2, h3, h4') && words.length > 1) {
+    if (words.length > 1 && getComputedStyle(e).display !== 'inline') {
       const lines = [];
       for (const w of words) {
         const line = lines.find((l) => Math.abs(l.bottom - w.bottom) < 6);
@@ -91,8 +91,13 @@ function inspect() {
       const inner = getComputedStyle(box);
       const free = box.clientWidth - parseFloat(inner.paddingLeft) - parseFloat(inner.paddingRight);
       const needed = lines.reduce((sum, l) => sum + l.right - l.left, 0) * 1.05;
-      if (lines.length > 3) found.push(`tall: ${lines.length} lines, ${name(e)}`);
-      if (lines.length > 1 && inner.display === 'block' && !e.querySelector('br') && needed < free) found.push('room: ' + name(e));
+      const letters = words.reduce((sum, w) => sum + w.text.length + 1, 0) / lines.length;
+      const title = e.matches('h1, h2, h3, h4');
+      if (title && lines.length > 3) found.push(`tall: ${lines.length} lines, ${name(e)}`);
+      if (lines.length > 1 && inner.display === 'block' && !e.querySelector('br')) {
+        if (needed < free) found.push('room: ' + name(e));
+        else if (!title && lines.length > 2 && letters < 50 && box.clientWidth > e.getBoundingClientRect().width * 1.35) found.push(`narrow: ${Math.round(letters)} letters a line, ${name(e)}`);
+      }
     }
     const above = words.filter((w) => w.bottom < (last?.bottom ?? 0) - 6);
     const isAlone = short && above.length > 1 && above.length === words.length - 1;

@@ -57,7 +57,7 @@ Page titles and descriptions for search engines, share texts, texts for screen r
 Open every language where the text appears, on phone, tablet and desktop, menus and tabs open:
 
 - nothing cut or overflowing, no word alone on the last line of a title or label, no word cut at its hyphen;
-- a title takes about the same number of lines in every language. If one is longer, find a shorter natural wording before changing the style.
+- a title takes about the same number of lines in every language. If one is longer, first give it the space there is, then look for a shorter natural wording. Never make a sentence odd to save a line.
 
 ## 8. Report
 
