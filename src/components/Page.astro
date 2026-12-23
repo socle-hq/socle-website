@@ -141,7 +141,7 @@ const ui = {
       </div>
       <ol class="demo" id="demo">
         <li class="step is-on">
-          <button type="button" class="step-head" aria-controls="v1" aria-expanded="true"><span class="num mono">1</span><span><b>{t.step1}</b><span class="desc"><span id="kbd-hint">Ctrl K</span> {t.step1Keys}</span></span><i class="run" aria-hidden="true"></i></button>
+          <button type="button" class="step-head" aria-controls="v1" aria-expanded="true"><span class="num mono">1</span><span><b>{t.step1}</b><span class="desc">{t.step1Desc}</span></span><i class="run" aria-hidden="true"></i></button>
           <figure class="view shot" id="v1" style={zones}><Screen lang={lang} name="home" alt={t.step1Alt} /><span class="dz" aria-hidden="true"></span><span class="dz-ico" aria-hidden="true"><svg><use href="#i-upload"/></svg></span><span class="drag" aria-hidden="true"><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span></span></figure>
         </li>
         <li class="step">
@@ -416,9 +416,7 @@ const ui = {
     var ua = navigator.userAgent;
     // Phones and tablets get no guess: the app runs on computers.
     var mobile = /Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
-    // The shortcut as the visitor's keyboard writes it: Apple devices (Mac, iPhone, iPad) show Command, the rest Ctrl.
     var apple = /Mac|iPhone|iPad|iPod/.test(ua);
-    document.getElementById('kbd-hint').textContent = apple ? '⌘ K' : (document.documentElement.lang === 'de' ? 'Strg K' : 'Ctrl K');
     var os = mobile ? null : /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
     // First launch opens on the visitor's system; a phone or tablet gets the Mac steps, the most asked.
     launch(os || (apple ? 'mac' : 'windows'));
