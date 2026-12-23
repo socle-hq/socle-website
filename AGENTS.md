@@ -25,6 +25,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - `src/tools.ts` — the tools page content per language: names and descriptions copied from the app's `locales/<lang>/main.ftl` in socle-tools.
 - `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
 - `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/<language>/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
+- `.agents/skills/translate/` — how texts are written and translated; `.claude/skills/translate` is a relative symlink to it.
 
 ## Workflow
 
@@ -57,13 +58,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - No marketing words: powerful, seamless, effortless, discover, unlock, elevate, revolutionary, and their equivalents in every language.
 - None of these habits: lists of three for rhythm, "not just X, but Y", rhetorical questions, dashes for effect, sentences that repeat what was just said.
 - Never promise what the app does not do. No invented figures, quotes or testimonials.
-- **Key rule: translate like a professional, never word for word.** English is the reference for the meaning, not for the wording. Before showing or merging any translated text:
-  - Read each sentence alone, without the English. If it sounds translated, rewrite it the way a native speaker would say it.
-  - Then ask what a reader who has never seen the English would understand. If it can mean something else, or nothing, change it. "Socle" is also a common word in French: "Un projet Socle" can read as "a base project", so write "Un projet de Socle".
-  - Names of menus, buttons and folders in macOS, Windows and Linux are never translated by hand: copy them from the maker's own help pages in that language (French: "menu Apple", not "menu Pomme"). Sources: support.apple.com for macOS, the GNOME Files translations (`po/<lang>.po` in GNOME/nautilus) for Linux. Microsoft's help pages are often machine-translated: check a Windows button against guides that show the real window too. Keys too: "Strg" in German, not "Ctrl". If one can't be checked, say so to the maintainer.
-  - Use the app's own words (`locales/<lang>/main.ftl` in socle-tools), and the same word for the same thing on every page.
-  - Keep one form of address and one regional variety per language on the whole site: "vous" in French, "Sie" in German, "tú" and neutral Spanish ("video", "equipo"), "você" in Brazilian Portuguese, "Anda" in Indonesian.
-  - Check every language, not only the one being discussed.
+- **Key rule: translate like a professional, never word for word.** Before writing, changing or reviewing any text, in English too, read `.agents/skills/translate/SKILL.md` and follow it. It holds the method, the words to use in each language and where to check the names of system menus. The same file is used in socle-tools: a change to it goes to both.
 - Before keeping a text, read it aloud. If it sounds like an advert or a machine, write it again, more simply.
 
 ## Design rules
