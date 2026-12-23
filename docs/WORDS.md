@@ -2,7 +2,7 @@
 
 The word list the `write-content` and `translate-content` skills ask for. It is for Socle only; the skills themselves fit any project. The same file is used in socle-website and socle-tools: a change to one goes to both.
 
-This list is a guide: a clear, natural sentence comes first.
+This list is a guide, not a rule. The website and the app do not have to use the same words, only words from the same family, so that people feel they are in the same place. A clear, natural sentence comes first. Only names people look for on the screen (tools, buttons, menus) are written exactly as in the app.
 
 Base language: English. Other languages: French, German, Spanish, Portuguese, Indonesian.
 Never translated: Socle, Socle Tools, file names, formats.
@@ -15,7 +15,7 @@ Never translated: Socle, Socle Tools, file names, formats.
 | Portuguese | você | Brazil | Fila | Ferramentas | Configurações | Leve, Recomendado, Forte |
 | Indonesian | Anda | standard | Antrean | Alat | Pengaturan | Ringan, Disarankan, Kuat |
 
-- Any other word: the app is the reference, `locales/<lang>/main.ftl` in socle-tools. If the app's word is wrong, tell the maintainer: it changes in the app first.
+- For any other word, see how the app says it, in `locales/<lang>/main.ftl` in socle-tools, and stay close to it. If a name in the app is wrong, tell the maintainer: it changes in the app first.
 - English: "open source", never with a hyphen.
 - Decimals take a comma in all five other languages: "1,5".
 - French: "menu Apple", never "menu Pomme".
