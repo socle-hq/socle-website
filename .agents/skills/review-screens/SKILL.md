@@ -61,7 +61,7 @@ Open the pictures. For a change, crop each touched part at phone, tablet and des
 - **Alignment:** what should line up does: icons with their text, columns, buttons in a row.
 - **Text:** clean line breaks, comfortable length, readable size, enough contrast in both themes.
 - **Room for every text:** see section 5.
-- **Sizes:** titles of the same level have the same size, and a title is larger than what it introduces.
+- **Order of importance:** what matters most is seen first. The page title is the largest title, titles of the same level have the same size, and a title is larger than what it introduces. A very large text elsewhere (a name in the footer, a figure, a short statement) is fine when it is a clear design choice: it is far from the page title, it does not look like a section title, and there is only one or two of them.
 - **Images:** sharp, whole, not stretched, readable or at least recognisable on a phone.
 - **Space:** the same rhythm between sections, no large hole, nothing squeezed.
 - **Longest language:** buttons, menus and labels hold in it.
