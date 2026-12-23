@@ -234,6 +234,7 @@ p{text-wrap:pretty}
 .promises b{display:block;margin:14px 0 8px;font-size:20px;letter-spacing:-.02em}
 .promises p{color:var(--pine-100);font-size:15px;max-width:34ch}
 .promises .link{display:inline-block;margin-top:14px;color:#fff;font-size:15px}.promises .link svg{margin-left:6px;vertical-align:-3px}.promises .nowrap{white-space:nowrap}
+@media (max-width:1023px){.promises{gap:24px}.promises .link{letter-spacing:-.01em}}
 @media (max-width:760px){.promises{grid-template-columns:1fr;gap:28px;margin-top:40px;border-top:0;padding-top:0}}
 
 /* Languages */
@@ -314,6 +315,7 @@ footer nav a:hover{color:var(--foreground)}
 html:not([lang="en"]) .hero h1{max-width:14ch;font-size:clamp(44px,5vw,64px)}
 .theme-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px}
 .foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+@media (min-width:761px) and (max-width:1023px){.foot-end{gap:16px 20px}.foot-end nav{gap:8px 16px}}
 
 /* Text pages (privacy): one readable column */
 .doc .wrap{max-width:720px;padding-top:72px}
