@@ -72,7 +72,7 @@ const en = {
   promise1Desc: 'The code is public. Anyone can check it.',
   star: 'Star it on GitHub',
   promise2: 'No account',
-  promise2Desc: 'Open the app and start. There are no ads, and nothing is tracked.',
+  promise2Desc: 'Open the app and start. No ads, no tracking.',
   promise3: 'Originals never touched',
   promise3Desc: 'Every tool creates a new file.',
   langsH2: 'In {count} languages.',
