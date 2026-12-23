@@ -35,6 +35,7 @@ function inspect() {
   const name = (e) => `<${e.tagName.toLowerCase()}> "${(e.innerText || e.alt || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 50)}"`;
   const clipped = (e) => {
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') return true;
+    for (let p = e; p; p = p.parentElement) if (getComputedStyle(p).clipPath !== 'none') return true;
     return false;
   };
   const width = document.documentElement.clientWidth;
