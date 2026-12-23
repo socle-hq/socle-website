@@ -22,7 +22,7 @@ The base language gives the meaning, not the wording. In Socle it is English. An
 
 ## 3. Reread, without the English
 
-Review each language as if it were the only one, with sections 3 and 4 of the `write` skill. A sentence that sounds translated is written again, even if it is correct.
+Review each language as if it were the only one, with the two reviews of the `write` skill (each text alone, then the whole page). A sentence that sounds translated is written again, even if it is correct.
 
 Then read all the languages side by side: same meaning, same facts, same promise, nothing added.
 

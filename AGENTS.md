@@ -53,7 +53,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 ## Writing the text
 
-- **Key rule: every text goes through the `write` skill.** Before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write/SKILL.md` and follow it, its review included, before showing the result.
+- **Key rule: every text goes through the `write` skill.** Before creating a page or a section, and before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write/SKILL.md` and follow it, its review included, before showing the result.
 - **Then the `translate` skill, never word for word.** The base language is English. Put the text into the other five with `.agents/skills/translate/SKILL.md`: words to use, form of address, names of system menus.
 - Both files are used in socle-tools too: a change to one goes to both repositories.
 - Never promise what the app does not do. No invented figures, quotes or testimonials.

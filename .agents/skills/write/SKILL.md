@@ -1,37 +1,55 @@
 ---
 name: write
-description: Write or review any text people will see in a site or an app (titles, buttons, labels, paragraphs, error messages, help, share texts, changelogs), in any language, even when the project has only one. Use it before a text is first written, whenever one is changed, and when a page is built or redesigned.
+description: Write or review all the content of a site or an app, in any language, even when the project has only one. Covers whole pages and sections (what each one says and in which order), paragraphs, articles, titles, buttons, labels, error messages, help and share texts. Use it when a page or a section is created or redesigned, before its first text is written, and whenever a text is changed.
 ---
 
 # Writing text people understand at once
 
 The reader must understand each text the first time, without help, and find nothing odd in it. The maintainer should not have to correct wording afterwards: the review below is part of writing, not an extra step.
 
-This skill works for any project and any language. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md`, and they win. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
+It covers everything people read: a whole page, one section, a paragraph, a button. It works for any project and any language. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md`, and they win. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
 
 ## 1. Before writing
 
 Know these four things. Look for them in the project first; ask only if a wrong guess would change the text.
 
 - **Who reads it**, and what they already know.
-- **Where it appears:** title, button, label under an icon, sentence, error. How much room there is, and what is next to it.
-- **What the reader must understand or do.** One thing per text.
+- **Where it appears:** section, paragraph, title, button, label under an icon, sentence, error. How much room there is, and what is next to it.
+- **What the reader must understand or do.** One main thing per section, one per text.
 - **What is true.** Check facts in the product, not in memory. Never invent a figure, a quote, a feature or a promise.
 
-## 2. Write
+## 2. Build the page and its sections
+
+Decide what the page says before the layout. Words made to fill a finished design are where empty sentences come from.
+
+- List the questions the reader has, in the order they come up: what is it, is it for me, how does it work, can I trust it, what do I do now. Keep only those this page must answer.
+- **One section answers one question.** If you cannot say in one sentence what the reader knows after it, remove it or merge it. No section exists because sites usually have one.
+- **The title gives the answer**, not the subject: "Free, with nothing to sign up for" says more than "Pricing".
+- The text under the title adds something the title did not say: how, for whom, an example, a limit. If it only says the title again, leave it out.
+- Use real content from the project: what it does, a true example, a true number. If something is missing, ask for it or leave the place out. No filler text and no invented example shown as real.
+- Cards or list items side by side are of the same kind, written in the same form, about the same length. Two real points are better than three with one made up.
+- A longer text starts with what matters most. One idea per paragraph, and each paragraph follows from the one before.
+- Length follows need: a short section may stay short next to a long one.
+
+## 3. Write
 
 - **Use the expression people really use.** A sentence can be correct and still be one nobody says. Think of how a person would say it to a friend in that language, then write that.
 - Short sentences, one idea each. Say what it does, not how the reader should feel.
 - Everyday words. A technical word stays only if the readers use it themselves; otherwise say what it means for them.
 - Write in the language directly. Do not think in English and convert: it leaves odd sentences even in a site with one language.
+- Say the thing directly. Do not announce it first ("Here is what you need to know", "The good news?").
+- Do not answer an objection nobody has made.
+- Say how sure you are once: "may" is enough, "could potentially" is too much.
+- Say who does the action when it matters: "We charged you twice", not "An error occurred".
+- Vary how sentences begin and how long they are. Several in a row built the same way sound like a machine.
 - A button says what happens when it is pressed. An error says what happened and what to do next.
 - Leave out what the reader already knows or can work out alone.
 - No advert words (powerful, seamless, effortless, discover, unlock, elevate, revolutionary, and their equivalents in every language).
 - No machine habits: three items for rhythm, "not just X, but Y", rhetorical questions, dashes for effect, a last sentence that repeats the others.
 
-## 3. Review every text alone
+## 4. Review every text alone
 
-Take each text out of the page, titles and small labels included, and read it as someone who has never heard of the project. Ask:
+Take each text out of the page, from the paragraph to the smallest label, and read it as someone who has never heard of the project. Ask:
 
 1. **Would someone say this?** Read it aloud. If you would not say it, write it again.
 2. **Who or what?** "It", "they", "the", "this" must point to one thing only.
@@ -40,24 +58,25 @@ Take each text out of the page, titles and small labels included, and read it as
 5. **Would a neighbour know every word?**
 6. **Does it say something?** If removing it loses nothing, remove it.
 
-One "no" is enough: rewrite the text, then ask all six again.
+If one answer is wrong, rewrite the text, then ask all six again. Leave alone what already works: changing a good sentence only to change it makes it worse. After a correction, compare with the text before: same meaning, same facts, same limits. Quotes and names are never touched.
 
-## 4. Review the whole page
+## 5. Review the whole page
 
 - The same thing has the same name everywhere, and one name is used for one thing.
 - The reader is addressed in the same way from start to end.
 - Read only the titles, in order: they tell the story of the page.
+- Cover each section in turn: if nothing is missed, it should not be there.
 - No sentence says again what another one said.
 - Texts that are not visible count too: page description, share text, texts for screen readers.
 - On screen, on phone and desktop: nothing cut, no word alone on the last line of a title or label. A shorter natural wording comes before a change of style.
 
-## 5. When in doubt
+## 6. When in doubt
 
 Do not let a weak sentence through in silence. Show the maintainer the text, say in a few words what bothers you, and give two wordings with the one you recommend.
 
 When handing over a page, list the texts that are new or changed, so they can be read in one go.
 
-## 6. Real corrections
+## 7. Real corrections
 
 Each of these was written, looked fine, and had to be corrected. Learn the kind of mistake, not the sentence.
 
