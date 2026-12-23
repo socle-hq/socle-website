@@ -194,10 +194,7 @@ const ui = {
       <h2 class="langs-h">{t.langsH2}</h2>
       <p class="langs">
         {locales.map((l, k) => (
-          <>
-            {k > 0 && <i>/</i>}
-            <a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>
-          </>
+          <span><a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>{k < locales.length - 1 && <i>/</i>}</span>
         ))}
       </p>
       <p class="langs-note">{t.langsNote}</p>
