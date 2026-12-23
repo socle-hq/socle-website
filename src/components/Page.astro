@@ -418,7 +418,7 @@ const ui = {
     var mobile = /Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
     // The shortcut as the visitor's keyboard writes it: Apple devices (Mac, iPhone, iPad) show Command, the rest Ctrl.
     var apple = /Mac|iPhone|iPad|iPod/.test(ua);
-    document.getElementById('kbd-hint').textContent = apple ? '⌘ K' : 'Ctrl K';
+    document.getElementById('kbd-hint').textContent = apple ? '⌘ K' : (document.documentElement.lang === 'de' ? 'Strg K' : 'Ctrl K');
     var os = mobile ? null : /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : null;
     // First launch opens on the visitor's system; a phone or tablet gets the Mac steps, the most asked.
     launch(os || (apple ? 'mac' : 'windows'));
