@@ -26,13 +26,13 @@ Read this before changing anything in this repository. Every agent follows it; `
 - `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
 - `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/<language>/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
 - `docs/WORDS.md` — the words, form of address and text files of Socle, read by both writing skills.
-- `.agents/skills/` — `write` (how texts are written and reviewed), `translate` (how they are put into the other languages), and `check-screens` (how a page is checked on every screen), written for any project; `.claude/skills/` holds relative symlinks to them.
+- `.agents/skills/` — `write-content` (how texts are written and reviewed), `translate-content` (how they are put into the other languages), and `review-screens` (how a page is checked on every screen), written for any project; `.claude/skills/` holds relative symlinks to them.
 
 ## Workflow
 
 - Work on `dev` (or a branch from it). Only `main` deploys: `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`.
 - After a change: build, check (see above), commit and push to `dev`, then show the maintainer a preview.
-- **Every visible change goes through the `check-screens` skill** (`.agents/skills/check-screens/SKILL.md`): its script finds overflows, cut texts and lone words at every width, then look at the pictures.
+- **Every visible change goes through the `review-screens` skill** (`.agents/skills/review-screens/SKILL.md`): its script finds overflows, cut texts and lone words at every width, then look at the pictures.
 - Before showing a change, look at every part it touched, up close, as the maintainer will: a screenshot of each changed element at phone, tablet and desktop sizes, light and dark. Check the details, not only that it renders: even margins on all sides, nothing stuck to an edge or cut by its frame, text and arrows that wrap cleanly, alignment with the elements around it. A picture placed in a frame (an app screen, an icon, a card) gets the same air on the left and on the right and never touches the frame. Fix what you find before showing it.
 - Then look at the whole page, not only the change: titles of the same level have the same size, the page title is the largest, a title is always larger than what it introduces, and labels and buttons hold in the longest language.
 - When app screens are made or replaced, check each one in its place on the page at four sizes: large screen (2560), desktop (1440), tablet (768) and phone (390), light and dark. It must be sharp, whole, centred in its frame, and its text readable or at least recognisable on a phone.
@@ -55,10 +55,10 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 ## Writing the text
 
-- **Key rule: every text goes through the `write` skill.** Before creating a page or a section, and before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write/SKILL.md` and follow it, its review included, before showing the result.
-- **Then the `translate` skill, never word for word.** The base language is English. Put the text into the other five with `.agents/skills/translate/SKILL.md`.
+- **Key rule: every text goes through the `write-content` skill.** Before creating a page or a section, and before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write-content/SKILL.md` and follow it, its review included, before showing the result.
+- **Then the `translate-content` skill, never word for word.** The base language is English. Put the text into the other five with `.agents/skills/translate-content/SKILL.md`.
 - **The word list is `docs/WORDS.md`.** What is true only for Socle goes there, never in the skills: they are reused in other projects.
-- `write`, `translate` and the word list are used in socle-tools too: a change to one goes to both repositories.
+- `write-content`, `translate-content` and the word list are used in socle-tools too: a change to one goes to both repositories.
 - Never promise what the app does not do. No invented figures, quotes or testimonials.
 
 ## Design rules

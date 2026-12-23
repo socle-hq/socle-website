@@ -1,6 +1,6 @@
 # Words of Socle
 
-The word list the `write` and `translate` skills ask for. It is for Socle only; the skills themselves fit any project. The same file is used in socle-website and socle-tools: a change to one goes to both.
+The word list the `write-content` and `translate-content` skills ask for. It is for Socle only; the skills themselves fit any project. The same file is used in socle-website and socle-tools: a change to one goes to both.
 
 Base language: English. Other languages: French, German, Spanish, Portuguese, Indonesian.
 Never translated: Socle, Socle Tools, file names, formats.

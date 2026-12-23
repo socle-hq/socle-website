@@ -1,19 +1,19 @@
 ---
-name: translate
-description: Put a text of a site or an app into its other languages, or check a translation, for any project. Use it whenever a text that exists in several languages is added or changed, when a language is added, and when translations are reviewed. The base text is written first with the write skill.
+name: translate-content
+description: Put a text of a site or an app into its other languages, or check a translation, for any project. Use it whenever a text that exists in several languages is added or changed, when a language is added, and when translations are reviewed. The base text is written first with the write-content skill.
 ---
 
 # Translating so that nobody notices
 
 The result must read as if a professional had written it in that language, never as a translation.
 
-This skill is steps 3 and 4 of the process described in the `write` skill: write, review, translate, review each language. When the maintainer asks to review texts that exist, read every language, give one list and wait for an answer before changing anything.
+This skill is steps 3 and 4 of the process described in the `write-content` skill: write, review, translate, review each language. When the maintainer asks to review texts that exist, read every language, give one list and wait for an answer before changing anything.
 
 It works for any project. What belongs to one project is in its **word list**, a file named in its `AGENTS.md`: base language, other languages, "tu" or "vous", chosen words, names never translated, where the texts are. Read it first. If there is none, propose one with the model in section 9.
 
 ## 1. Start from a good base text
 
-The base language gives the meaning, not the wording. An unclear base gives an unclear text in every language, so first write or review it with the `write` skill. If you find a problem in it while translating, correct the base, then every language.
+The base language gives the meaning, not the wording. An unclear base gives an unclear text in every language, so first write or review it with the `write-content` skill. If you find a problem in it while translating, correct the base, then every language.
 
 ## 2. Write each language
 
@@ -25,7 +25,7 @@ The base language gives the meaning, not the wording. An unclear base gives an u
 
 ## 3. Review each language, without the base text
 
-Read each language as if it were the only one, with the two reviews of the `write` skill (each text alone, then the whole page). A sentence that sounds translated is written again, even if it is correct.
+Read each language as if it were the only one, with the two reviews of the `write-content` skill (each text alone, then the whole page). A sentence that sounds translated is written again, even if it is correct.
 
 Then read all the languages side by side: same meaning, same facts, same promise, nothing added.
 

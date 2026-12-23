@@ -1,5 +1,5 @@
 ---
-name: write
+name: write-content
 description: Write or review all the content of a site or an app, in any language, even when the project has only one. Covers whole pages and sections (what each one says and in which order), paragraphs, articles, titles, buttons, labels, error messages, help and share texts. Use it when a page or a section is created or redesigned, before its first text is written, and whenever a text is changed.
 ---
 
@@ -7,14 +7,14 @@ description: Write or review all the content of a site or an app, in any languag
 
 The reader must understand each text the first time, without help, and find nothing odd in it. The maintainer should not have to correct wording afterwards: the review below is part of writing, not an extra step.
 
-It covers everything people read: a whole page, one section, a paragraph, a button. It works in any language and for any kind of site: a shop, a restaurant, an association, a portfolio, an event, a product, with or without an app behind it. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md` and in the word list it names, and they win. Nothing about one project is written in this file. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
+It covers everything people read: a whole page, one section, a paragraph, a button. It works in any language and for any kind of site: a shop, a restaurant, an association, a portfolio, an event, a product, with or without an app behind it. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md` and in the word list it names, and they win. Nothing about one project is written in this file. If the text exists in several languages, write the base language with this skill, then use the `translate-content` skill.
 
 ## The process
 
 1. **Write** the text in the base language (sections 1 to 3).
 2. **Review** it and correct it at once (sections 4 and 5).
-3. **Translate**, only if the project has other languages and once the base text is good: a mistake left in it is copied into every language. Use the `translate` skill.
-4. **Review each language**, also with `translate`. If a sentence is hard to translate because the base is unclear, correct the base, then every language.
+3. **Translate**, only if the project has other languages and once the base text is good: a mistake left in it is copied into every language. Use the `translate-content` skill.
+4. **Review each language**, also with `translate-content`. If a sentence is hard to translate because the base is unclear, correct the base, then every language.
 
 Which steps, depending on the request:
 

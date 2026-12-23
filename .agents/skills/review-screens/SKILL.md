@@ -1,5 +1,5 @@
 ---
-name: check-screens
+name: review-screens
 description: Check how a website looks and works on every screen, phone, tablet, laptop and large screen, in light and dark and in every language, before showing it or putting it online. Use it after any visible change (page, section, text, image, style), when a page is created, when a language is added, and when the maintainer asks for a review of the screens.
 ---
 
@@ -7,7 +7,7 @@ description: Check how a website looks and works on every screen, phone, tablet,
 
 The maintainer should never be the one who finds a cut word or a badly placed picture. Look before you show.
 
-It works for any site. The rules of one project (themes, languages, pages, design choices) are in its `AGENTS.md`, and they win. The wording is not judged here: use the `write` and `translate` skills.
+It works for any site. The rules of one project (themes, languages, pages, design choices) are in its `AGENTS.md`, and they win. The wording is not judged here: use the `write-content` and `translate-content` skills.
 
 ## 1. Know what to check
 
@@ -36,7 +36,7 @@ Check also just under and just over each width where the layout changes (the `@m
 The site must be served locally or online, and Playwright installed.
 
 ```bash
-node .agents/skills/check-screens/scripts/check.mjs http://localhost:8080 --pages /,/about/ --out /tmp/screens
+node .agents/skills/review-screens/scripts/check.mjs http://localhost:8080 --pages /,/about/ --out /tmp/screens
 ```
 
 It opens each page at each width, reports the problems below and saves full-page pictures in light and dark.
