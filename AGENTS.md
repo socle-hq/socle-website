@@ -59,7 +59,8 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Never promise what the app does not do. No invented figures, quotes or testimonials.
 - **Key rule: translate like a professional, never word for word.** English is the reference for the meaning, not for the wording. Before showing or merging any translated text:
   - Read each sentence alone, without the English. If it sounds translated, rewrite it the way a native speaker would say it.
-  - Names of menus, buttons and folders in macOS, Windows and Linux are never translated by hand: copy them from the maker's own help pages in that language (French: "menu Apple", not "menu Pomme"). If one can't be checked, say so to the maintainer.
+  - Then ask what a reader who has never seen the English would understand. If it can mean something else, or nothing, change it. "Socle" is also a common word in French: "Un projet Socle" can read as "a base project", so write "Un projet de Socle".
+  - Names of menus, buttons and folders in macOS, Windows and Linux are never translated by hand: copy them from the maker's own help pages in that language (French: "menu Apple", not "menu Pomme"). Sources: support.apple.com for macOS, the GNOME Files translations (`po/<lang>.po` in GNOME/nautilus) for Linux. Microsoft's help pages are often machine-translated: check a Windows button against guides that show the real window too. Keys too: "Strg" in German, not "Ctrl". If one can't be checked, say so to the maintainer.
   - Use the app's own words (`locales/<lang>/main.ftl` in socle-tools), and the same word for the same thing on every page.
   - Keep one form of address and one regional variety per language on the whole site: "vous" in French, "Sie" in German, "tú" and neutral Spanish ("video", "equipo"), "você" in Brazilian Portuguese, "Anda" in Indonesian.
   - Check every language, not only the one being discussed.
