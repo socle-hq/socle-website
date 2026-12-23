@@ -7,7 +7,7 @@ description: Write or review all the content of a site or an app, in any languag
 
 The reader must understand each text the first time, without help, and find nothing odd in it. The maintainer should not have to correct wording afterwards: the review below is part of writing, not an extra step.
 
-It covers everything people read: a whole page, one section, a paragraph, a button. It works in any language and for any kind of site: a shop, a restaurant, an association, a portfolio, an event, a product, with or without an app behind it. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md`, and they win. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
+It covers everything people read: a whole page, one section, a paragraph, a button. It works in any language and for any kind of site: a shop, a restaurant, an association, a portfolio, an event, a product, with or without an app behind it. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md` and in the word list it names, and they win. Nothing about one project is written in this file. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
 
 ## The process
 
@@ -19,7 +19,7 @@ It covers everything people read: a whole page, one section, a paragraph, a butt
 Which steps, depending on the request:
 
 - **A text is new or changed:** all the steps, then show the result.
-- **The maintainer asks to review texts that exist:** review the base language and every other language before answering. Give one list (current text, problem, proposed text) and wait for an answer before changing anything. Say which languages and pages were read, and which were not.
+- **The maintainer asks to review texts that exist:** review the base language and every other language before answering. Give one list (current text, problem, proposed text, and what both mean in the language the maintainer speaks with you) and wait for an answer before changing anything. Say which languages and pages were read, and which were not.
 - **The site has one language:** steps 1 and 2 only.
 
 ## 1. Before writing
@@ -89,22 +89,23 @@ Do not let a weak sentence through in silence. Show the maintainer the text, say
 
 When handing over a page, list the texts that are new or changed, so they can be read in one go.
 
-## 7. Real corrections
+## 7. Mistakes to learn from
 
-Each of these was written, looked fine, and had to be corrected. They come from the site of one app; the same mistakes happen on any site. Learn the kind of mistake, not the sentence.
+Each of these looked fine when it was written. Learn the kind of mistake, not the sentence.
 
 | Before | Problem | After |
 |---|---|---|
 | Someone else's server | Whose? Reads oddly as a label | A website's server |
-| The website's server | "The" makes it one known site | A website's server |
-| Most websites send your files to their servers | Not true: most websites do not | Most online tools send your files to their servers |
+| Visit the clinic | "The" makes it one the reader should know | Visit our clinic in Lyon |
+| Most shops close on Sunday | Is it true? Nobody checked | We are open on Sunday |
+| A whole folder at once | Not possible: only files are accepted | Several photos at a time |
 | The app isn't signed yet | Technical word: signed by whom? | The app doesn't have an Apple or Microsoft certificate yet |
-| It only removes the mark | What is "it"? | This line only removes the mark |
-| Lancez la ligne, puis ouvrez-la | Opens the line or the app? | Exécutez la ligne, puis rouvrez l'app |
-| A video for a message | The idea does not come across | A video that's easy to send |
+| It is included | What is "it"? | Breakfast is included |
 | Type what you want | Want what? | Type what you want to do |
-| Un projet Socle | "Socle" is a common word: "a base project" | Un projet de Socle |
-| Ne collectent rien sur vous | Vague | Ne collectent aucune donnée sur vous |
+| A video for a message | The idea does not come across | A video that's easy to send |
+| In your language | Not true for a reader whose language is missing | In 6 languages |
+| An Orange project, for a company named Orange | The name is also a common word | A project by Orange |
+| We value your privacy | Vague: says nothing | We collect no data about you |
 | Installs on a computer. Open this page on a computer to download it | The second sentence is obvious | Installs on a computer |
 
-When the maintainer corrects a text, fix every other text with the same mistake. If the mistake is of a new kind, propose a line for this table.
+When the maintainer corrects a text, fix every other text with the same mistake and add the correction to the project's word list. If the kind of mistake is new and could happen on any site, propose a line for this table.
