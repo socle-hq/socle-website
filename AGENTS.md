@@ -57,7 +57,12 @@ Read this before changing anything in this repository. Every agent follows it; `
 - No marketing words: powerful, seamless, effortless, discover, unlock, elevate, revolutionary, and their equivalents in every language.
 - None of these habits: lists of three for rhythm, "not just X, but Y", rhetorical questions, dashes for effect, sentences that repeat what was just said.
 - Never promise what the app does not do. No invented figures, quotes or testimonials.
-- Write each language as a native speaker would, not word for word from English, using the app's own terms.
+- **Key rule: translate like a professional, never word for word.** English is the reference for the meaning, not for the wording. Before showing or merging any translated text:
+  - Read each sentence alone, without the English. If it sounds translated, rewrite it the way a native speaker would say it.
+  - Names of menus, buttons and folders in macOS, Windows and Linux are never translated by hand: copy them from the maker's own help pages in that language (French: "menu Apple", not "menu Pomme"). If one can't be checked, say so to the maintainer.
+  - Use the app's own words (`locales/<lang>/main.ftl` in socle-tools), and the same word for the same thing on every page.
+  - Keep one form of address and one regional variety per language on the whole site: "vous" in French, "Sie" in German, "tú" and neutral Spanish ("video", "equipo"), "você" in Brazilian Portuguese, "Anda" in Indonesian.
+  - Check every language, not only the one being discussed.
 - Before keeping a text, read it aloud. If it sounds like an advert or a machine, write it again, more simply.
 
 ## Design rules
