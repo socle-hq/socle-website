@@ -45,7 +45,7 @@ const en = {
   laneComputer: 'Your computer',
   dlPhone: 'Socle Tools installs on a computer.',
   demoH2: 'Drop it. Choose. Done.',
-  demoSub: 'Several files at a time. You don’t have to wait for a job to finish before you use another tool.',
+  demoSub: 'Several files at a time. You don’t have to wait for a job to finish before using another tool.',
   step1: 'Drop your files, or type what you want to do.',
   step1Keys: 'opens search from anywhere in the app.',
   step1Alt: 'Socle Tools home: a drop zone, a search field and four shortcuts',
