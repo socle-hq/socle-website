@@ -238,20 +238,29 @@ p,li{text-wrap:pretty}
 @media (max-width:1023px){.promises{gap:24px}.promises .link{letter-spacing:-.01em}}
 @media (max-width:760px){.promises{grid-template-columns:1fr;gap:28px;margin-top:40px;border-top:0;padding-top:0}}
 
-/* Languages */
-.langs{display:flex;flex-wrap:wrap;gap:4px 0;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
-.langs span{display:inline-block;white-space:nowrap}
+/* Languages: no line ends with a bar */
+.langs{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.langs span{white-space:nowrap}
 .langs a{color:var(--muted-foreground);text-decoration:none;transition:color .2s}
 .langs a:hover{color:var(--foreground)}
 .langs a[aria-current]{color:var(--foreground)}
 .langs i{font-style:normal;color:var(--border-strong);padding:0 .35em}
-/* Tablets and larger: three names a line, with no bar at the end of a line */
-@media (min-width:600px){
-  .langs-h{margin-bottom:36px}
-  .langs{display:block;font-size:clamp(28px,3.6vw,44px);line-height:1.25}
-  .langs span{display:inline}
+/* Phones: the lines break where they need to; the bar comes before each name and is clipped at the start of a line */
+@media (max-width:419px){
+  .langs{display:flex;flex-wrap:wrap;gap:4px 0;max-width:16.5em;margin-left:-20px;clip-path:inset(-8px -8px -8px 16px)}
+  .langs a{outline-offset:2px}
+  .langs i{display:none}
+  .langs span::before{content:"/";display:inline-block;width:20px;text-align:center;color:var(--border-strong)}
+}
+/* Larger: three names a line */
+@media (min-width:420px){
+  .langs{line-height:1.45}
   .langs span:nth-child(3n) i{display:none}
   .langs span:nth-child(3n)::after{content:"\A";white-space:pre}
+}
+@media (min-width:600px){
+  .langs-h{margin-bottom:36px}
+  .langs{font-size:clamp(28px,3.6vw,44px);line-height:1.25}
 }
 .langs-note{margin-top:24px;color:var(--muted-foreground);font-size:15px}
 
