@@ -24,7 +24,7 @@ const versions = (await changelog())[lang];
 <title>{p.title}</title>
 <meta name="description" content={p.description}>
 <link rel="canonical" href={url}>
-{locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + 'privacy/'}>)}
+{locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + 'whats-new/'}>)}
 <link rel="alternate" hreflang="x-default" href={site + '/whats-new/'}>
 <meta property="og:type" content="website">
 <meta property="og:url" content={url}>

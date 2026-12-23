@@ -98,7 +98,7 @@ const ui = {
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>{t.h1}</h1>
+        <h1>{t.h1.split(/(?<=\.) /).map((x) => <><span>{x}</span>{' '}</>)}</h1>
         <p class="sub">{t.sub}</p>
         <div class="cta">
           <a class="btn btn-primary" href="#download" id="hero-dl"><svg aria-hidden="true"><use href="#i-download"/></svg><span>{t.cta}</span></a>
@@ -141,7 +141,7 @@ const ui = {
       </div>
       <ol class="demo" id="demo">
         <li class="step is-on">
-          <button type="button" class="step-head" aria-controls="v1" aria-expanded="true"><span class="num mono">1</span><span><b>{t.step1}</b><span class="desc">{t.step1Before} <span id="kbd-hint">Ctrl K</span> {t.step1After}</span></span><i class="run" aria-hidden="true"></i></button>
+          <button type="button" class="step-head" aria-controls="v1" aria-expanded="true"><span class="num mono">1</span><span><b>{t.step1}</b><span class="desc"><span id="kbd-hint">Ctrl K</span> {t.step1Keys}</span></span><i class="run" aria-hidden="true"></i></button>
           <figure class="view shot" id="v1" style={zones}><Screen lang={lang} name="home" alt={t.step1Alt} /><span class="dz" aria-hidden="true"></span><span class="dz-ico" aria-hidden="true"><svg><use href="#i-upload"/></svg></span><span class="drag" aria-hidden="true"><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card back"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span><span class="card"><svg><use href="#i-file"/></svg>scan-contract.pdf<span class="count">3</span></span></span></figure>
         </li>
         <li class="step">
@@ -191,7 +191,7 @@ const ui = {
 
   <section>
     <div class="wrap">
-      <h2 class="langs-h">{t.langsH2}</h2>
+      <h2 class="langs-h">{t.langsH2.replace('{count}', String(locales.length))}</h2>
       <p class="langs">
         {locales.map((l, k) => (
           <span><a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>{k < locales.length - 1 && <i>/</i>}</span>

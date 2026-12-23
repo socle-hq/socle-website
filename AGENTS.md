@@ -25,15 +25,14 @@ Read this before changing anything in this repository. Every agent follows it; `
 - `src/tools.ts` — the tools page content per language: names and descriptions copied from the app's `locales/<lang>/main.ftl` in socle-tools.
 - `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
 - `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/<language>/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
-- `.agents/skills/` — `write` (how texts are written and reviewed) and `translate` (how they are put into the other languages); `.claude/skills/` holds relative symlinks to them.
+- `docs/WORDS.md` — the words, form of address and text files of Socle, read by both writing skills.
+- `.agents/skills/` — `write-content` (how texts are written and reviewed), `translate-content` (how they are put into the other languages), and `review-screens` (how a page is checked on every screen), written for any project; `.claude/skills/` holds relative symlinks to them.
 
 ## Workflow
 
 - Work on `dev` (or a branch from it). Only `main` deploys: `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`.
-- After a change: build, check (see above), commit and push to `dev`, then show the maintainer a preview.
-- Before showing a change, look at every part it touched, up close, as the maintainer will: a screenshot of each changed element at phone, tablet and desktop sizes, light and dark. Check the details, not only that it renders: even margins on all sides, nothing stuck to an edge or cut by its frame, text and arrows that wrap cleanly, alignment with the elements around it. A picture placed in a frame (an app screen, an icon, a card) gets the same air on the left and on the right and never touches the frame. Fix what you find before showing it.
-- Then look at the whole page, not only the change: titles of the same level have the same size, the page title is the largest, a title is always larger than what it introduces, and labels and buttons hold in the longest language.
-- When app screens are made or replaced, check each one in its place on the page at four sizes: large screen (2560), desktop (1440), tablet (768) and phone (390), light and dark. It must be sharp, whole, centred in its frame, and its text readable or at least recognisable on a phone.
+- After a change: build, review with the skills, commit and push to `dev`, then show the maintainer a preview.
+- **Every visible change goes through the `review-screens` skill** (`.agents/skills/review-screens/SKILL.md`) before it is shown. Here: six languages, light and dark, home, tools, what's new and privacy pages.
 - Open and merge a pull request `dev` → `main` only when the maintainer says so. Several changes are usually grouped before one merge.
 - `scripts/clean-branches.sh` deletes the merged branches on GitHub, except `main` and `dev`; the maintainer runs it. Leave GitHub's "Automatically delete head branches" setting off: it would delete `dev` too.
 - Commit messages and documentation in English.
@@ -48,15 +47,14 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Only real app screenshots. No drawn or invented screens of the app.
 - Never claim what is not true. The privacy text and the tools list must match the app's actual release.
 - The visitor's language is never forced: each language has its own address; a visitor whose browser prefers another language is offered it once.
-- Every language gets the same change: a string added or changed in one language is added or changed in all of them.
 - It must work in every current browser (Safari on iPhone and Mac, Firefox, Chrome, Edge), not only Chromium.
 
 ## Writing the text
 
-- **Key rule: every text goes through the `write` skill.** Before creating a page or a section, and before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write/SKILL.md` and follow it, its review included, before showing the result.
-- **Then the `translate` skill, never word for word.** The base language is English. Put the text into the other five with `.agents/skills/translate/SKILL.md`: words to use, form of address, names of system menus.
-- Both files are used in socle-tools too: a change to one goes to both repositories.
-- Never promise what the app does not do. No invented figures, quotes or testimonials.
+- **Every page, section and text goes through the `write-content` skill** (`.agents/skills/write-content/SKILL.md`), in any language, before it is shown.
+- **Then the `translate-content` skill** (`.agents/skills/translate-content/SKILL.md`) for the other five languages. The base language is English.
+- **The word list is `docs/WORDS.md`.** What is true only for Socle goes there, never in the skills: they are reused in other projects.
+- `write-content`, `translate-content` and the word list are used in socle-tools too: a change to one goes to both repositories.
 
 ## Design rules
 
@@ -69,7 +67,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - A page other than home has a back link that names a fixed destination ("Back to home"), never "previous page".
 - Header: navigation shown above 900px; at 900px and below, a menu button with three uneven bars (20/14/8px) that become an X when open.
 - Section rhythm comes from `--gap` (`clamp(72px, calc(9vw + 36px), 136px)`); do not add ad-hoc section margins.
-- Hero title in languages other than English: capped at 14ch and a smaller size so it stays at about three lines on desktop.
+- Hero title: about three lines on desktop and phone, one sentence per line on tablet (600 to 960px). Languages other than English use a smaller size, and shrink with the screen under 375px.
 - On a phone, the download section shows a short note that the app installs on a computer, and the "Other systems" link is hidden.
 
 ## Follow-ups
