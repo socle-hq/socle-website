@@ -81,6 +81,19 @@ function inspect() {
     }
     const short = e.matches('h1, h2, h3, h4, button, a') || (words.length > 2 && words.length < 14);
     const last = words.at(-1);
+    if (e.matches('h1, h2, h3, h4') && words.length > 1) {
+      const lines = [];
+      for (const w of words) {
+        const line = lines.find((l) => Math.abs(l.bottom - w.bottom) < 6);
+        if (line) { line.left = Math.min(line.left, w.left); line.right = Math.max(line.right, w.right); } else lines.push({ ...w });
+      }
+      const box = e.parentElement;
+      const inner = getComputedStyle(box);
+      const free = box.clientWidth - parseFloat(inner.paddingLeft) - parseFloat(inner.paddingRight);
+      const needed = lines.reduce((sum, l) => sum + l.right - l.left, 0) * 1.05;
+      if (lines.length > 3) found.push(`tall: ${lines.length} lines, ${name(e)}`);
+      if (lines.length > 1 && inner.display === 'block' && !e.querySelector('br') && needed < free) found.push('room: ' + name(e));
+    }
     const above = words.filter((w) => w.bottom < (last?.bottom ?? 0) - 6);
     const isAlone = short && above.length > 1 && above.length === words.length - 1;
     // A long word that fills a good part of the line does not look lost.

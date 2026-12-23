@@ -31,11 +31,8 @@ Read this before changing anything in this repository. Every agent follows it; `
 ## Workflow
 
 - Work on `dev` (or a branch from it). Only `main` deploys: `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`.
-- After a change: build, check (see above), commit and push to `dev`, then show the maintainer a preview.
-- **Every visible change goes through the `review-screens` skill** (`.agents/skills/review-screens/SKILL.md`): its script finds overflows, cut texts and lone words at every width, then look at the pictures.
-- Before showing a change, look at every part it touched, up close, as the maintainer will: a screenshot of each changed element at phone, tablet and desktop sizes, light and dark. Check the details, not only that it renders: even margins on all sides, nothing stuck to an edge or cut by its frame, text and arrows that wrap cleanly, alignment with the elements around it. A picture placed in a frame (an app screen, an icon, a card) gets the same air on the left and on the right and never touches the frame. Fix what you find before showing it.
-- Then look at the whole page, not only the change: titles of the same level have the same size, the page title is the largest, a title is always larger than what it introduces, and labels and buttons hold in the longest language.
-- When app screens are made or replaced, check each one in its place on the page at four sizes: large screen (2560), desktop (1440), tablet (768) and phone (390), light and dark. It must be sharp, whole, centred in its frame, and its text readable or at least recognisable on a phone.
+- After a change: build, review with the skills, commit and push to `dev`, then show the maintainer a preview.
+- **Every visible change goes through the `review-screens` skill** (`.agents/skills/review-screens/SKILL.md`) before it is shown. Here: six languages, light and dark, home, tools, what's new and privacy pages.
 - Open and merge a pull request `dev` → `main` only when the maintainer says so. Several changes are usually grouped before one merge.
 - `scripts/clean-branches.sh` deletes the merged branches on GitHub, except `main` and `dev`; the maintainer runs it. Leave GitHub's "Automatically delete head branches" setting off: it would delete `dev` too.
 - Commit messages and documentation in English.
@@ -50,16 +47,14 @@ Read this before changing anything in this repository. Every agent follows it; `
 - Only real app screenshots. No drawn or invented screens of the app.
 - Never claim what is not true. The privacy text and the tools list must match the app's actual release.
 - The visitor's language is never forced: each language has its own address; a visitor whose browser prefers another language is offered it once.
-- Every language gets the same change: a string added or changed in one language is added or changed in all of them.
 - It must work in every current browser (Safari on iPhone and Mac, Firefox, Chrome, Edge), not only Chromium.
 
 ## Writing the text
 
-- **Key rule: every text goes through the `write-content` skill.** Before creating a page or a section, and before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write-content/SKILL.md` and follow it, its review included, before showing the result.
-- **Then the `translate-content` skill, never word for word.** The base language is English. Put the text into the other five with `.agents/skills/translate-content/SKILL.md`.
+- **Every page, section and text goes through the `write-content` skill** (`.agents/skills/write-content/SKILL.md`), in any language, before it is shown.
+- **Then the `translate-content` skill** (`.agents/skills/translate-content/SKILL.md`) for the other five languages. The base language is English.
 - **The word list is `docs/WORDS.md`.** What is true only for Socle goes there, never in the skills: they are reused in other projects.
 - `write-content`, `translate-content` and the word list are used in socle-tools too: a change to one goes to both repositories.
-- Never promise what the app does not do. No invented figures, quotes or testimonials.
 
 ## Design rules
 

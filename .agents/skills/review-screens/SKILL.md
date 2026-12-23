@@ -45,10 +45,12 @@ It opens each page at each width, reports the problems below and saves full-page
 - `cut`: a text is larger than its box.
 - `alone`: one short word alone on the last line of a title, a button or a short text.
 - `hyphen`: a word cut at its hyphen ("e-" / "mail").
+- `tall`: a title on four lines or more.
+- `room`: a title on several lines although it would fit on one in the space it has.
 - `small`: a button or link that is small (under 24 px) and too close to another one for a finger.
 - `image`, `error`: an image that does not load, an error in the page.
 
-Options: `--widths 390,768,1440`, `--themes light`, `--no-pictures`. A report with nothing in it is not a finished check: it does not see whether something is ugly, badly aligned or unclear.
+Options: `--widths 390,768,1440`, `--themes light`, `--no-pictures`. Each line is something to look at, not always a mistake: a title may be on two lines on purpose. A report with nothing in it is not a finished check: it does not see whether something is ugly, badly aligned or unclear.
 
 ## 4. Look at the pictures, close up
 
@@ -57,13 +59,32 @@ Open the pictures. For a change, crop each touched part at phone, tablet and des
 - **Edges:** even margins on all sides, nothing stuck to an edge or cut by its frame.
 - **Alignment:** what should line up does: icons with their text, columns, buttons in a row.
 - **Text:** clean line breaks, comfortable length, readable size, enough contrast in both themes.
+- **Room for the text:** see section 5.
 - **Sizes:** titles of the same level have the same size, and a title is larger than what it introduces.
 - **Images:** sharp, whole, not stretched, readable or at least recognisable on a phone.
 - **Space:** the same rhythm between sections, no large hole, nothing squeezed.
 - **Longest language:** buttons, menus and labels hold in it.
 - **Both themes:** no text, border, logo or picture that disappears.
 
-## 5. Use it, do not only look
+## 5. Use the space well
+
+Look at each title, text and block, and at the empty space around it. At every size, ask whether the text is squeezed while there is free room beside it, or lost in a space too large for it.
+
+When a text is squeezed, try in this order:
+
+1. **Give it the room that exists:** widen its column or its maximum width, reduce a margin or a gap, let two columns become one earlier.
+2. **Change the size of the letters** at the widths where it is squeezed. Let titles grow with the screen (`clamp()` in the styles) rather than keep one size for all. Every title of the same level changes with it.
+3. **Find a shorter natural wording**, with the `write-content` skill, in the languages where it is too long.
+
+When there is too much space:
+
+- a title that looks small on a large screen can grow, and still stay larger than what it introduces and smaller than the page title;
+- a paragraph does not get wider than about 75 characters a line: place the blocks better instead;
+- a picture that is too small to read can take the free room.
+
+Good signs: a page title holds on one to three lines, on a phone too; body text is at least 16 px on a phone and small notes at least 13 px; a title takes about the same number of lines in every language. Settle the longest language first, then check that the shortest does not look empty.
+
+## 6. Use it, do not only look
 
 A closed menu hides its mistakes. On a phone and on a desktop:
 
@@ -76,11 +97,11 @@ A closed menu hides its mistakes. On a phone and on a desktop:
 
 Check in Safari and Firefox too when they are available. If only one browser could be used, say it.
 
-## 6. Correct, then check again
+## 7. Correct, then check again
 
-Correct the cause, not the one screen where it was seen: the same problem is often at other widths and in other languages. A shorter natural wording comes before a change of style. After each correction, run the script again and look again at what it touched: a correction often moves something else.
+Correct the cause, not the one screen where it was seen: the same problem is often at other widths and in other languages. After each correction, run the script again and look again at what it touched: a correction often moves something else.
 
-## 7. Report
+## 8. Report
 
 Say in a few lines:
 
