@@ -8,6 +8,8 @@ description: Put a text of a Socle project (website, app, changelog) into its ot
 The result must read as if a professional had written it in that language, never as a translation.
 The same file is used in every Socle repository, like the `write` skill: change it in one, copy it to the others.
 
+This skill is steps 3 and 4 of the process described in the `write` skill: write, review, translate, review each language. When the maintainer asks to review texts that exist, read every language, give one list and wait for an answer before changing anything.
+
 ## 1. Start from a good base text
 
 The base language gives the meaning, not the wording. In Socle it is English. An unclear base gives six unclear texts, so first write or review it with the `write` skill (`.agents/skills/write/SKILL.md`). If you find a problem in it while translating, correct the base, then every language.

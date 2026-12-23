@@ -9,6 +9,19 @@ The reader must understand each text the first time, without help, and find noth
 
 It covers everything people read: a whole page, one section, a paragraph, a button. It works in any language and for any kind of site: a shop, a restaurant, an association, a portfolio, an event, a product, with or without an app behind it. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md`, and they win. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
 
+## The process
+
+1. **Write** the text in the base language (sections 1 to 3).
+2. **Review** it and correct it at once (sections 4 and 5).
+3. **Translate**, only if the project has other languages and once the base text is good: a mistake left in it is copied into every language. Use the `translate` skill.
+4. **Review each language**, also with `translate`. If a sentence is hard to translate because the base is unclear, correct the base, then every language.
+
+Which steps, depending on the request:
+
+- **A text is new or changed:** all the steps, then show the result.
+- **The maintainer asks to review texts that exist:** review the base language and every other language before answering. Give one list (current text, problem, proposed text) and wait for an answer before changing anything. Say which languages and pages were read, and which were not.
+- **The site has one language:** steps 1 and 2 only.
+
 ## 1. Before writing
 
 Know these four things. Look for them in the project first; ask only if a wrong guess would change the text.
