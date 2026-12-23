@@ -7,7 +7,7 @@ description: Write or review all the content of a site or an app, in any languag
 
 The reader must understand each text the first time, without help, and find nothing odd in it. The maintainer should not have to correct wording afterwards: the review below is part of writing, not an extra step.
 
-It covers everything people read: a whole page, one section, a paragraph, a button. It works for any project and any language. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md`, and they win. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
+It covers everything people read: a whole page, one section, a paragraph, a button. It works in any language and for any kind of site: a shop, a restaurant, an association, a portfolio, an event, a product, with or without an app behind it. Rules of one project (tone, "tu" or "vous", chosen words) are in its `AGENTS.md`, and they win. If the text exists in several languages, write the base language with this skill, then use the `translate` skill.
 
 ## 1. Before writing
 
@@ -16,17 +16,17 @@ Know these four things. Look for them in the project first; ask only if a wrong 
 - **Who reads it**, and what they already know.
 - **Where it appears:** section, paragraph, title, button, label under an icon, sentence, error. How much room there is, and what is next to it.
 - **What the reader must understand or do.** One main thing per section, one per text.
-- **What is true.** Check facts in the product, not in memory. Never invent a figure, a quote, a feature or a promise.
+- **What is true.** Take facts from what the project gives you: the maintainer's words, their documents, the current site, the product itself if there is one. If a fact is missing, ask. Never invent a figure, a price, a date, a quote, a service or a promise.
 
 ## 2. Build the page and its sections
 
 Decide what the page says before the layout. Words made to fill a finished design are where empty sentences come from.
 
-- List the questions the reader has, in the order they come up: what is it, is it for me, how does it work, can I trust it, what do I do now. Keep only those this page must answer.
+- List the questions the reader has, in the order they come up: what is it, is it for me, how does it work, can I trust it, what do I do now. They change with the site: for a restaurant, what do you serve, how much, where, when are you open. Keep only those this page must answer.
 - **One section answers one question.** If you cannot say in one sentence what the reader knows after it, remove it or merge it. No section exists because sites usually have one.
 - **The title gives the answer**, not the subject: "Free, with nothing to sign up for" says more than "Pricing".
 - The text under the title adds something the title did not say: how, for whom, an example, a limit. If it only says the title again, leave it out.
-- Use real content from the project: what it does, a true example, a true number. If something is missing, ask for it or leave the place out. No filler text and no invented example shown as real.
+- Use real content from the project: what it offers, a true example, a true number, a real name or place. If something is missing, ask for it or leave the place out. No filler text and no invented example shown as real.
 - Cards or list items side by side are of the same kind, written in the same form, about the same length. Two real points are better than three with one made up.
 - A longer text starts with what matters most. One idea per paragraph, and each paragraph follows from the one before.
 - Length follows need: a short section may stay short next to a long one.
@@ -34,7 +34,7 @@ Decide what the page says before the layout. Words made to fill a finished desig
 ## 3. Write
 
 - **Use the expression people really use.** A sentence can be correct and still be one nobody says. Think of how a person would say it to a friend in that language, then write that.
-- Short sentences, one idea each. Say what it does, not how the reader should feel.
+- Short sentences, one idea each. Say what is offered or what happens, not how the reader should feel.
 - Everyday words. A technical word stays only if the readers use it themselves; otherwise say what it means for them.
 - Write in the language directly. Do not think in English and convert: it leaves odd sentences even in a site with one language.
 - Say the thing directly. Do not announce it first ("Here is what you need to know", "The good news?").
@@ -78,7 +78,7 @@ When handing over a page, list the texts that are new or changed, so they can be
 
 ## 7. Real corrections
 
-Each of these was written, looked fine, and had to be corrected. Learn the kind of mistake, not the sentence.
+Each of these was written, looked fine, and had to be corrected. They come from the site of one app; the same mistakes happen on any site. Learn the kind of mistake, not the sentence.
 
 | Before | Problem | After |
 |---|---|---|
