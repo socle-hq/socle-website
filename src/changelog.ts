@@ -1,17 +1,27 @@
 import { locales, whatsNew, type Locale } from './i18n';
+import { fileUrl, files } from './release';
 
-const REF = process.env.SOCLE_TOOLS_REF || 'main';
-const RAW = `https://raw.githubusercontent.com/socle-hq/socle-tools/${REF}/`;
+const RAW = 'https://raw.githubusercontent.com/socle-hq/socle-tools/';
+
+// The tag of the latest published release, read from the redirect of a download link, so the
+// version shown is always the one people download. Reading main could give an old copy for 5 minutes.
+async function latestTag(): Promise<string> {
+  const res = await fetch(fileUrl(files.windows), { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(20000) });
+  const tag = res.headers.get('location')?.match(/\/releases\/download\/([^/]+)\//)?.[1];
+  if (!tag) throw new Error(`What's new: could not find the latest release of socle-tools (${res.status}).`);
+  return tag;
+}
 const folder: Record<Locale, string> = { en: '', fr: 'fr', de: 'de', es: 'es', 'pt-br': 'pt-BR', id: 'id' };
 
 export type Part = 'new' | 'improved' | 'fixed';
 export const parts: Part[] = ['new', 'improved', 'fixed'];
 export type Version = { version: string; lang: Locale; parts: { part: Part; items: string[] }[] };
 
-async function get(path: string): Promise<string | null> {
-  const res = await fetch(RAW + path);
+async function get(ref: string, path: string): Promise<string | null> {
+  const url = `${RAW}${ref}/${path}`;
+  const res = await fetch(url);
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`What's new: could not read ${RAW + path} (${res.status}).`);
+  if (!res.ok) throw new Error(`What's new: could not read ${url} (${res.status}).`);
   return res.text();
 }
 
@@ -51,13 +61,14 @@ function parse(text: string, lang: Locale): Version[] {
 }
 
 async function load(): Promise<Record<Locale, Version[]>> {
-  const english = await get('CHANGELOG.md');
-  if (english === null) throw new Error(`What's new: ${RAW}CHANGELOG.md was not found.`);
+  const ref = process.env.SOCLE_TOOLS_REF || (await latestTag());
+  const english = await get(ref, 'CHANGELOG.md');
+  if (english === null) throw new Error(`What's new: CHANGELOG.md was not found at ${ref}.`);
   const reference = parse(english, 'en');
-  if (!reference.length) throw new Error(`What's new: ${RAW}CHANGELOG.md has no version section.`);
+  if (!reference.length) throw new Error(`What's new: CHANGELOG.md has no version section at ${ref}.`);
   const result = {} as Record<Locale, Version[]>;
   for (const lang of locales) {
-    const text = lang === 'en' ? null : await get(`locales/${folder[lang]}/CHANGELOG.md`);
+    const text = lang === 'en' ? null : await get(ref, `locales/${folder[lang]}/CHANGELOG.md`);
     const translated = new Map(text ? parse(text, lang).map((v) => [v.version, v]) : []);
     result[lang] = reference.map((v) => translated.get(v.version) ?? v);
   }
