@@ -193,8 +193,8 @@ const ui = {
     <div class="wrap">
       <h2 class="langs-h">{t.langsH2.replace('{count}', String(locales.length))}</h2>
       <p class="langs">
-        {locales.map((l, k) => (
-          <span><a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a>{k < locales.length - 1 && <i>/</i>}</span>
+        {locales.map((l) => (
+          <span><a href={languages[l].path} lang={languages[l].tag} hreflang={languages[l].tag} data-lang={l} aria-current={l === lang ? 'page' : undefined}>{languages[l].name}</a></span>
         ))}
       </p>
       <p class="langs-note">{t.langsNote}</p>
