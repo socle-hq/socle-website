@@ -68,7 +68,14 @@ Open the pictures. For a change, crop each touched part at phone, tablet and des
 
 ## 5. Use the space well
 
-Look at each title, text and block, and at the empty space around it. At every size, ask whether the text is squeezed while there is free room beside it, or lost in a space too large for it.
+**The page breathes on every screen, and the size of the text follows the space there really is.** A text has no reason to be squeezed when there is room around it. A size chosen for a desktop is not simply kept, or shrunk by the same amount, everywhere: each screen gets the size, width and margins that suit it.
+
+Judge with your eyes, as a designer would. The numbers below are a help, not the goal: a page can respect them all and still feel tight. For each title, text and block, look at the empty space around it, and ask:
+
+- Is it squeezed while there is free room beside it?
+- Is it lost in a space too large for it?
+- Is there enough air between the title, its text and the next block to see at once what goes together?
+- Would a larger or smaller title look more natural on this screen?
 
 When a text is squeezed, try in this order:
 
