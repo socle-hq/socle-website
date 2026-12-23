@@ -25,7 +25,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - `src/tools.ts` — the tools page content per language: names and descriptions copied from the app's `locales/<lang>/main.ftl` in socle-tools.
 - `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
 - `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/<language>/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
-- `.agents/skills/translate/` — how texts are written and translated; `.claude/skills/translate` is a relative symlink to it.
+- `.agents/skills/` — `write` (how texts are written and reviewed) and `translate` (how they are put into the other languages); `.claude/skills/` holds relative symlinks to them.
 
 ## Workflow
 
@@ -53,13 +53,10 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 ## Writing the text
 
-- Write the way a person talks to another person: short sentences, one idea each. Say what the app does, not how the visitor should feel.
-- Do not tell visitors what they already know or can work out alone. Example: the phone note says "Socle Tools installs on a computer." and nothing more; the visitor knows how to open the page on a computer.
-- No marketing words: powerful, seamless, effortless, discover, unlock, elevate, revolutionary, and their equivalents in every language.
-- None of these habits: lists of three for rhythm, "not just X, but Y", rhetorical questions, dashes for effect, sentences that repeat what was just said.
+- **Key rule: every text goes through the `write` skill.** Before writing, changing or reviewing any text people will see, in any language, read `.agents/skills/write/SKILL.md` and follow it, its review included, before showing the result.
+- **Then the `translate` skill, never word for word.** The base language is English. Put the text into the other five with `.agents/skills/translate/SKILL.md`: words to use, form of address, names of system menus.
+- Both files are used in socle-tools too: a change to one goes to both repositories.
 - Never promise what the app does not do. No invented figures, quotes or testimonials.
-- **Key rule: translate like a professional, never word for word.** Before writing, changing or reviewing any text, in English too, read `.agents/skills/translate/SKILL.md` and follow it. It holds the method, the words to use in each language and where to check the names of system menus. The same file is used in socle-tools: a change to it goes to both.
-- Before keeping a text, read it aloud. If it sounds like an advert or a machine, write it again, more simply.
 
 ## Design rules
 
