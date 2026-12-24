@@ -44,6 +44,8 @@ p{margin:0}
 .tool-cta p{font-size:14px;color:var(--muted-foreground)}
 .tool-shot{margin:clamp(40px,5vw,64px) 0 0;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border),var(--shadow-lg)}
 .tool-shot img{display:block;width:100%;height:auto}
+@media (max-width:900px){.tool-shot{background:#fafbfb}:root[data-theme="dark"] .tool-shot{background:#0d1110}.tool-shot img{max-width:420px;margin:0 auto}}
+@media (min-width:561px) and (max-width:900px){.tool-shot{padding:32px 0}}
 .tool-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
 .tool-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;align-content:start}
 .tool-steps .num{grid-row:span 2;width:28px;height:28px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:12.5px;border:1px solid var(--border-strong);color:var(--muted-foreground)}
@@ -54,7 +56,7 @@ p{margin:0}
 .tool-others{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tool-all{margin-top:32px}
 @media (max-width:374px){.tool-page h1{font-size:32px}}
-@media (max-width:760px){.tool-steps,.tool-facts{grid-template-columns:1fr;gap:22px}}
+@media (max-width:900px){.tool-steps,.tool-facts{grid-template-columns:1fr;gap:22px}}
 @media (max-width:900px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tool-grid{grid-template-columns:1fr;gap:22px}.tools-page .wrap{padding-top:40px}}
 

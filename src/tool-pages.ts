@@ -6,13 +6,13 @@ export interface ToolPage { title: string; description: string; h1: string; intr
 export const toolPageIds = ['convert-images', 'compress-video', 'extract-audio', 'compress-pdf', 'merge-pdf'] as const;
 export type ToolPageId = (typeof toolPageIds)[number];
 
-// Heights of the captures in public/assets/screens (1488 px wide, 820 px on phones).
+// Heights of the captures in public/assets/screens (1488 px wide, 700 px on phones and tablets).
 export const toolScreens: Record<ToolPageId, { wide: number; phone: number }> = {
-  'convert-images': { wide: 953, phone: 1036 },
-  'compress-video': { wide: 885, phone: 944 },
-  'extract-audio': { wide: 593, phone: 1024 },
-  'compress-pdf': { wide: 851, phone: 898 },
-  'merge-pdf': { wide: 671, phone: 1098 },
+  'convert-images': { wide: 928, phone: 868 },
+  'compress-video': { wide: 972, phone: 1038 },
+  'extract-audio': { wide: 593, phone: 1000 },
+  'compress-pdf': { wide: 851, phone: 874 },
+  'merge-pdf': { wide: 671, phone: 1110 },
 };
 
 export const toolLabels: Record<Locale, { back: string; facts: string; others: string }> = {
@@ -32,7 +32,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Convert your images without uploading them.',
       intro: 'A photo won’t open, or a site refuses it? Turn it into a JPG, right on your computer.',
       steps: [['Add your images.', 'Several at a time if you like.'], ['Choose a format.', 'JPG opens everywhere.'], ['The new images appear next to the originals.', 'The originals stay as they were.']],
-      facts: [['Why your photos won’t open', 'iPhones save photos as HEIC, a format that many websites and some computers can’t read. JPG works everywhere.'], ['Your photos don’t say where you live', 'Phones often note the place inside the photo. The new one leaves it out, unless you choose to keep it.'], ['Images from the web too', 'Some images saved from the web won’t open in every app. They turn into JPG or PNG the same way.']],
+      facts: [['Why your photos won’t open', 'iPhones save photos in a format called HEIC. Many websites and some computers can’t open it. JPG works everywhere.'], ['The location stays private', 'Phones often save the place where a photo was taken. The new photo leaves it out, unless you choose to keep it.'], ['Images from the web too', 'Some images saved from the web won’t open everywhere either. You can turn them into JPG or PNG too.']],
     },
     'compress-video': {
       title: 'Compress a video for WhatsApp, Discord or email — Socle Tools',
@@ -40,7 +40,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Make a video small enough to send.',
       intro: 'Say what the video is for, and the app takes care of the settings. It all happens on your computer, with no upload and no watermark.',
       steps: [['Add your video.', 'Or several at a time.'], ['Say what it’s for.', 'WhatsApp, an email, Discord…'], ['The smaller video appears next to the original.', 'The original stays as it was.']],
-      facts: [['Why your video is refused', 'One minute filmed on a phone can weigh more than 100 MB. An email often stops at 25.'], ['No settings to learn', 'You say where the video is going, not which resolution you need. If a site gives you a limit, just type it.'], ['When the video is long', 'A very long video can’t be tiny and still look good. For an email, count about 9 minutes at most.']],
+      facts: [['Why your video is refused', 'One minute filmed on a phone can weigh more than 100 MB. Many email services refuse anything over 25 MB.'], ['No settings to learn', 'You say where the video is going, not which resolution you need. If a site gives you a limit, just type it.'], ['When the video is long', 'A very long video can’t be tiny and still look good. For an email, the limit is about 9 minutes.']],
     },
     'extract-audio': {
       title: 'Extract audio from a video offline, free — Socle Tools',
@@ -55,7 +55,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Make a PDF smaller for an email or an online form without sending it to a website. Three levels, several files at a time. Free for Windows, Mac and Linux.',
       h1: 'Make a PDF smaller without uploading it.',
       intro: 'For the PDF that an email or an online form refuses because it’s too big.',
-      steps: [['Add your PDFs.', 'One or several at a time.'], ['Choose how small.', 'Recommended suits most PDFs.'], ['The smaller PDFs appear next to the originals.', 'The originals stay as they were.']],
+      steps: [['Add your PDFs.', 'One or several at a time.'], ['Choose how small.', 'Recommended works for most PDFs.'], ['The smaller PDFs appear next to the originals.', 'The originals stay as they were.']],
       facts: [['Scans shrink the most', 'A scan is really a set of photos, and that’s why it’s so heavy. A PDF with only text is already light.'], ['Still easy to read', 'Typed text stays sharp. Only the pictures get lighter, and you choose how much.'], ['Why not use a website?', 'A contract or a payslip says a lot about you. Here, it never leaves your computer.']],
     },
     'merge-pdf': {
@@ -74,15 +74,15 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Convertissez vos images sans les envoyer sur un site.',
       intro: 'Une photo ne s’ouvre pas, ou un site la refuse ? Passez-la en JPG, directement sur votre ordinateur.',
       steps: [['Ajoutez vos images.', 'Plusieurs à la fois si vous voulez.'], ['Choisissez un format.', 'Le JPG s’ouvre partout.'], ['Les nouvelles images arrivent à côté des originaux.', 'Les originaux restent tels quels.']],
-      facts: [['Pourquoi vos photos ne s’ouvrent pas', 'L’iPhone enregistre en HEIC, un format que beaucoup de sites et certains ordinateurs ne lisent pas. Le JPG passe partout.'], ['Vos photos ne disent pas où vous habitez', 'Le téléphone note souvent le lieu dans la photo. La nouvelle ne le contient plus, sauf si vous voulez le garder.'], ['Les images du web aussi', 'Certaines images enregistrées sur le web ne s’ouvrent pas partout. Elles passent en JPG ou en PNG de la même façon.']],
+      facts: [['Pourquoi vos photos ne s’ouvrent pas', 'L’iPhone enregistre les photos dans un format appelé HEIC. Beaucoup de sites et certains ordinateurs ne l’ouvrent pas. Le JPG passe partout.'], ['Le lieu reste privé', 'Le téléphone enregistre souvent l’endroit où la photo a été prise. La nouvelle photo ne l’indique plus, sauf si vous voulez le garder.'], ['Les images du web aussi', 'Certaines images enregistrées sur le web ne s’ouvrent pas partout. Vous pouvez aussi les convertir en JPG ou en PNG.']],
     },
     'compress-video': {
       title: 'Compresser une vidéo pour WhatsApp, Discord ou un e-mail — Socle Tools',
       description: 'Réduisez une vidéo pour WhatsApp, Discord ou un e-mail, directement sur votre ordinateur. Logiciel gratuit pour Windows, Mac et Linux. Sans filigrane.',
       h1: 'Une vidéo assez légère pour être envoyée.',
-      intro: 'Dites à quoi elle va servir, l’application s’occupe des réglages. Tout se passe sur votre ordinateur, sans filigrane.',
+      intro: 'Dites à quoi va servir la vidéo, l’application s’occupe des réglages. Tout se passe sur votre ordinateur, sans filigrane.',
       steps: [['Ajoutez votre vidéo.', 'Ou plusieurs à la fois.'], ['Dites à quoi elle va servir.', 'WhatsApp, un e-mail, Discord…'], ['La vidéo allégée arrive à côté de l’originale.', 'L’originale reste telle quelle.']],
-      facts: [['Pourquoi votre vidéo est refusée', 'Une minute filmée au téléphone peut peser plus de 100 Mo. Un e-mail s’arrête souvent à 25.'], ['Aucun réglage à connaître', 'Vous dites où va la vidéo, pas quelle résolution il faut. Si un site impose une limite, indiquez-la.'], ['Quand la vidéo est longue', 'Une très longue vidéo ne peut pas être minuscule et rester belle. Pour un e-mail, comptez 9 minutes environ au plus.']],
+      facts: [['Pourquoi votre vidéo est refusée', 'Une minute filmée au téléphone peut peser plus de 100 Mo. Beaucoup de messageries refusent les pièces jointes de plus de 25 Mo.'], ['Aucun réglage à connaître', 'Vous dites où va la vidéo, pas quelle résolution il faut. Si un site impose une limite, indiquez-la.'], ['Quand la vidéo est longue', 'Une très longue vidéo ne peut pas être minuscule et rester belle. Pour un e-mail, la limite est d’environ 9 minutes.']],
     },
     'extract-audio': {
       title: 'Extraire l’audio d’une vidéo, gratuit et hors ligne — Socle Tools',
@@ -98,7 +98,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Allégez un PDF sans l’envoyer sur un site.',
       intro: 'Pour le PDF qu’un e-mail ou un formulaire refuse parce qu’il est trop lourd.',
       steps: [['Ajoutez vos PDF.', 'Un seul ou plusieurs à la fois.'], ['Choisissez un niveau.', 'Recommandé convient à la plupart des PDF.'], ['Les PDF allégés arrivent à côté des originaux.', 'Les originaux restent tels quels.']],
-      facts: [['Les scans s’allègent le plus', 'Un scan est en fait une suite de photos, c’est pour ça qu’il est si lourd. Un PDF avec seulement du texte est déjà léger.'], ['Toujours facile à lire', 'Le texte tapé reste net. Seules les images sont allégées, et vous choisissez à quel point.'], ['Pourquoi pas un site ?', 'Un contrat ou une fiche de paie en dit long sur vous. Ici, il ne quitte pas votre ordinateur.']],
+      facts: [['Les scans y gagnent le plus', 'Un scan est en fait une suite de photos, c’est pour ça qu’il est si lourd. Un PDF avec seulement du texte est déjà léger.'], ['Toujours facile à lire', 'Le texte tapé reste net. Seules les images sont allégées, et vous choisissez à quel point.'], ['Pourquoi pas un site ?', 'Un contrat ou une fiche de paie en dit long sur vous. Ici, il ne quitte pas votre ordinateur.']],
     },
     'merge-pdf': {
       title: 'Fusionner des PDF gratuitement, hors ligne — Socle Tools',
@@ -116,7 +116,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Bilder umwandeln, ohne sie hochzuladen.',
       intro: 'Ein Foto lässt sich nicht öffnen oder eine Website lehnt es ab? Wandeln Sie es in JPG um, direkt auf Ihrem Computer.',
       steps: [['Fügen Sie Ihre Bilder hinzu.', 'Gern auch mehrere auf einmal.'], ['Wählen Sie ein Format.', 'JPG lässt sich überall öffnen.'], ['Die neuen Bilder landen neben den Originalen.', 'Die Originale bleiben, wie sie waren.']],
-      facts: [['Warum sich Ihre Fotos nicht öffnen lassen', 'iPhones speichern Fotos als HEIC. Viele Websites und manche Computer können das nicht lesen. JPG geht überall.'], ['Ihre Fotos verraten nicht, wo Sie wohnen', 'Handys speichern oft den Ort im Foto. Im neuen Bild fehlt er, außer Sie möchten ihn behalten.'], ['Auch für Bilder aus dem Internet', 'Manche gespeicherten Bilder lassen sich nicht überall öffnen. Auch daraus wird ein JPG oder PNG.']],
+      facts: [['Warum sich Ihre Fotos nicht öffnen lassen', 'iPhones speichern Fotos in einem Format namens HEIC. Viele Websites und manche Computer können es nicht öffnen. JPG geht überall.'], ['Der Aufnahmeort bleibt privat', 'Handys speichern oft, wo ein Foto entstanden ist. Im neuen Bild fehlt diese Angabe, außer Sie möchten sie behalten.'], ['Auch für Bilder aus dem Internet', 'Manche gespeicherten Bilder lassen sich nicht überall öffnen. Auch sie können Sie in JPG oder PNG umwandeln.']],
     },
     'compress-video': {
       title: 'Video verkleinern für WhatsApp, Discord oder E-Mail — Socle Tools',
@@ -124,7 +124,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Videos klein genug zum Verschicken.',
       intro: 'Sagen Sie, wofür das Video gedacht ist, um die Einstellungen kümmert sich die App. Alles auf Ihrem Computer, ohne Wasserzeichen.',
       steps: [['Fügen Sie Ihr Video hinzu.', 'Oder mehrere auf einmal.'], ['Sagen Sie, wofür es ist.', 'WhatsApp, eine E-Mail, Discord …'], ['Das kleinere Video landet neben dem Original.', 'Das Original bleibt, wie es war.']],
-      facts: [['Warum Ihr Video abgelehnt wird', 'Eine Minute Handyvideo kann über 100 MB groß sein. Bei E-Mails ist oft schon bei 25 Schluss.'], ['Keine Einstellungen nötig', 'Sie sagen, wohin das Video soll, nicht welche Auflösung es braucht. Nennt eine Website ein Limit, geben Sie es einfach ein.'], ['Wenn das Video lang ist', 'Ein sehr langes Video kann nicht winzig sein und trotzdem gut aussehen. Für eine E-Mail sind etwa 9 Minuten das Maximum.']],
+      facts: [['Warum Ihr Video abgelehnt wird', 'Eine Minute Handyvideo kann über 100 MB groß sein. Viele E-Mail-Anbieter lassen höchstens 25 MB zu.'], ['Keine Einstellungen nötig', 'Sie sagen, wohin das Video soll, nicht welche Auflösung es braucht. Nennt eine Website ein Limit, geben Sie es einfach ein.'], ['Wenn das Video lang ist', 'Ein sehr langes Video kann nicht winzig sein und trotzdem gut aussehen. Für eine E-Mail sind etwa 9 Minuten das Maximum.']],
     },
     'extract-audio': {
       title: 'Audio aus Video extrahieren, kostenlos und offline — Socle Tools',
@@ -140,7 +140,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'PDFs verkleinern, ohne sie hochzuladen.',
       intro: 'Für das PDF, das für eine E-Mail oder ein Onlineformular zu groß ist.',
       steps: [['Fügen Sie Ihre PDFs hinzu.', 'Eines oder mehrere auf einmal.'], ['Wählen Sie eine Stufe.', 'Empfohlen passt für die meisten PDFs.'], ['Die kleineren PDFs landen neben den Originalen.', 'Die Originale bleiben, wie sie waren.']],
-      facts: [['Scans werden am meisten kleiner', 'Ein Scan besteht eigentlich aus Fotos, deshalb ist er so groß. Ein PDF nur mit Text ist schon klein.'], ['Weiterhin gut lesbar', 'Getippter Text bleibt scharf. Nur die Bilder werden kleiner, und Sie bestimmen, wie stark.'], ['Warum keine Website?', 'Ein Vertrag oder eine Gehaltsabrechnung verrät viel über Sie. Hier bleibt beides auf Ihrem Computer.']],
+      facts: [['Bei Scans bringt es am meisten', 'Ein Scan besteht eigentlich aus Fotos, deshalb ist er so groß. Ein PDF nur mit Text ist schon klein.'], ['Weiterhin gut lesbar', 'Getippter Text bleibt scharf. Nur die Bilder werden kleiner, und Sie bestimmen, wie stark.'], ['Warum nicht einfach eine Website?', 'Ein Vertrag oder eine Gehaltsabrechnung verrät viel über Sie. Hier bleibt beides auf Ihrem Computer.']],
     },
     'merge-pdf': {
       title: 'PDF zusammenfügen, kostenlos und offline — Socle Tools',
@@ -148,7 +148,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'PDFs zusammenfügen, ohne sie hochzuladen.',
       intro: 'Bringen Sie Ihre Dokumente in eine Datei, in der Reihenfolge, die Sie möchten. Sie bleiben auf Ihrem Computer.',
       steps: [['Fügen Sie Ihre PDFs hinzu.', 'Zwei oder mehr.'], ['Bringen Sie sie in die richtige Reihenfolge.', 'Ziehen Sie eine Datei nach oben oder unten.'], ['Das fertige PDF landet neben den Originalen.', 'Die Originale bleiben, wie sie waren.']],
-      facts: [['Eine Datei statt fünf', 'Ob Bewerbung, Wohnung oder Kredit: Ein einziges PDF ist leichter zu öffnen, und nichts geht verloren.'], ['Die Seiten ändern sich nicht', 'Die Qualität bleibt gleich, Links funktionieren weiter und Formulare lassen sich noch ausfüllen.'], ['Wenn ein PDF geschützt ist', 'Entfernen Sie zuerst das Passwort und fügen Sie es dann hinzu.']],
+      facts: [['Eine Datei statt fünf', 'Ob Bewerbung, Wohnung oder Kredit: Ein einziges PDF ist leichter zu öffnen, und nichts geht verloren.'], ['Die Seiten ändern sich nicht', 'Die Qualität bleibt gleich, Links funktionieren weiter und Formulare lassen sich noch ausfüllen.'], ['Wenn ein PDF geschützt ist', 'Entfernen Sie zuerst das Passwort. Dann lässt sich die Datei wie die anderen hinzufügen.']],
     },
   },
   es: {
@@ -158,7 +158,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Convierte tus imágenes sin subirlas a internet.',
       intro: '¿Una foto no se abre o un sitio la rechaza? Pásala a JPG, directamente en tu equipo.',
       steps: [['Agrega tus imágenes.', 'Varias a la vez, si quieres.'], ['Elige un formato.', 'JPG se abre en todas partes.'], ['Las imágenes nuevas quedan junto a los originales.', 'Los originales quedan como estaban.']],
-      facts: [['Por qué no se abren tus fotos', 'El iPhone guarda las fotos en HEIC, un formato que muchos sitios y algunos equipos no leen. JPG funciona en todas partes.'], ['Tus fotos no dicen dónde vives', 'El teléfono suele guardar el lugar dentro de la foto. La nueva ya no lo lleva, salvo que quieras conservarlo.'], ['También las imágenes de internet', 'Algunas imágenes guardadas de internet no se abren en todas partes. Pasan a JPG o PNG de la misma forma.']],
+      facts: [['Por qué no se abren tus fotos', 'El iPhone guarda las fotos en un formato llamado HEIC. Muchos sitios y algunas computadoras no lo abren. JPG funciona en todas partes.'], ['El lugar queda en privado', 'El teléfono suele guardar dónde tomaste la foto. La nueva ya no lo indica, salvo que quieras conservarlo.'], ['También las imágenes de internet', 'Algunas imágenes guardadas de internet no se abren en todas partes. También puedes pasarlas a JPG o PNG.']],
     },
     'compress-video': {
       title: 'Comprimir un video para WhatsApp, Discord o correo — Socle Tools',
@@ -166,7 +166,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Un video ligero, listo para enviar.',
       intro: 'Di para qué es el video y la app se encarga de los ajustes. Todo ocurre en tu equipo, sin marca de agua.',
       steps: [['Agrega tu video.', 'O varios a la vez.'], ['Di para qué es.', 'WhatsApp, un correo, Discord…'], ['El video más ligero queda junto al original.', 'El original queda como estaba.']],
-      facts: [['Por qué rechazan tu video', 'Un minuto grabado con el teléfono puede pesar más de 100 MB. Un correo suele admitir hasta 25.'], ['Sin ajustes que aprender', 'Dices adónde va el video, no qué resolución necesita. Si un sitio pone un límite, solo escríbelo.'], ['Si el video es largo', 'Un video muy largo no puede ser diminuto y verse bien. Para un correo, calcula unos 9 minutos como máximo.']],
+      facts: [['Por qué rechazan tu video', 'Un minuto grabado con el teléfono puede pesar más de 100 MB. Muchos servicios de correo no aceptan más de 25 MB.'], ['Sin ajustes que aprender', 'Dices adónde va el video, no qué resolución necesita. Si un sitio pone un límite, solo escríbelo.'], ['Si el video es largo', 'Un video muy largo no puede ser diminuto y verse bien. Para un correo, el límite es de unos 9 minutos.']],
     },
     'extract-audio': {
       title: 'Extraer el audio de un video gratis, sin conexión — Socle Tools',
@@ -182,7 +182,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Reduce un PDF sin subirlo a internet.',
       intro: 'Para ese PDF que un correo o un formulario rechaza porque pesa demasiado.',
       steps: [['Agrega tus PDF.', 'Uno o varios a la vez.'], ['Elige un nivel.', 'Recomendado va bien para la mayoría de los PDF.'], ['Los PDF más ligeros quedan junto a los originales.', 'Los originales quedan como estaban.']],
-      facts: [['Los escaneados se reducen más', 'Un documento escaneado es en realidad una serie de fotos, por eso pesa tanto. Un PDF solo con texto ya es ligero.'], ['Se sigue leyendo bien', 'El texto escrito sigue nítido. Solo se aligeran las imágenes, y tú decides cuánto.'], ['¿Por qué no usar un sitio web?', 'Un contrato o una nómina dice mucho de ti. Aquí no sale de tu equipo.']],
+      facts: [['Los documentos escaneados se reducen más', 'En realidad son una serie de fotos, por eso pesan tanto. Un PDF solo con texto ya es ligero.'], ['Se sigue leyendo bien', 'El texto escrito sigue nítido. Solo se aligeran las imágenes, y tú decides cuánto.'], ['¿Por qué no usar un sitio web?', 'Un contrato o una nómina dice mucho de ti. Aquí no sale de tu equipo.']],
     },
     'merge-pdf': {
       title: 'Unir PDF gratis y sin conexión — Socle Tools',
@@ -198,9 +198,9 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       title: 'Converter HEIC para JPG grátis e offline — Socle Tools',
       description: 'Converta fotos do iPhone de HEIC para JPG no Windows, Mac ou Linux, várias de uma vez. Também PNG, WEBP, AVIF, TIFF e BMP. Grátis, sem enviar nada.',
       h1: 'Converta suas imagens direto no computador.',
-      intro: 'Uma foto não abre ou um site recusa? Passe para JPG, direto no seu computador.',
+      intro: 'Uma foto não abre ou um site não aceita? Converta para JPG, direto no seu computador.',
       steps: [['Adicione suas imagens.', 'Várias de uma vez, se quiser.'], ['Escolha um formato.', 'JPG abre em qualquer lugar.'], ['As imagens novas ficam ao lado dos originais.', 'Os originais continuam como estavam.']],
-      facts: [['Por que suas fotos não abrem', 'O iPhone salva as fotos em HEIC, um formato que muitos sites e alguns computadores não leem. JPG funciona em todo lugar.'], ['Suas fotos não dizem onde você mora', 'O celular costuma guardar o local dentro da foto. A nova não leva essa informação, a não ser que você queira manter.'], ['Imagens da internet também', 'Algumas imagens salvas da internet não abrem em qualquer programa. Elas viram JPG ou PNG do mesmo jeito.']],
+      facts: [['Por que suas fotos não abrem', 'O iPhone salva as fotos em um formato chamado HEIC. Muitos sites e alguns computadores não conseguem abrir. JPG funciona em todo lugar.'], ['O local da foto fica só com você', 'O celular costuma guardar onde a foto foi tirada. A nova não leva essa informação, a não ser que você queira manter.'], ['Imagens da internet também', 'Algumas imagens salvas da internet não abrem em qualquer programa. Você também pode converter essas imagens para JPG ou PNG.']],
     },
     'compress-video': {
       title: 'Comprimir vídeo para WhatsApp, Discord ou e-mail — Socle Tools',
@@ -208,7 +208,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Um vídeo leve, pronto para enviar.',
       intro: 'Diga para que serve o vídeo e o app cuida dos ajustes. Tudo acontece no seu computador, sem marca-d’água.',
       steps: [['Adicione seu vídeo.', 'Ou vários de uma vez.'], ['Diga para que ele serve.', 'WhatsApp, um e-mail, Discord…'], ['O vídeo mais leve fica ao lado do original.', 'O original continua como estava.']],
-      facts: [['Por que seu vídeo é recusado', 'Um minuto filmado no celular pode passar de 100 MB. Um e-mail costuma aceitar até 25.'], ['Nenhum ajuste para aprender', 'Você diz para onde vai o vídeo, não qual resolução ele precisa ter. Se um site tiver um limite, é só digitar.'], ['Quando o vídeo é longo', 'Um vídeo muito longo não pode ser minúsculo e continuar bonito. Para um e-mail, conte com uns 9 minutos no máximo.']],
+      facts: [['Por que seu vídeo é recusado', 'Um minuto filmado no celular pode passar de 100 MB. Muitos serviços de e-mail não aceitam mais de 25 MB.'], ['Nenhum ajuste para aprender', 'Você diz para onde vai o vídeo, não qual resolução ele precisa ter. Se um site tiver um limite, é só digitar.'], ['Quando o vídeo é longo', 'Um vídeo muito longo não pode ser minúsculo e continuar bonito. Para um e-mail, o limite é de uns 9 minutos.']],
     },
     'extract-audio': {
       title: 'Extrair áudio de vídeo grátis e offline — Socle Tools',
@@ -224,7 +224,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Diminua um PDF direto no computador.',
       intro: 'Para aquele PDF que o e-mail ou o formulário recusa por ser pesado demais.',
       steps: [['Adicione seus PDFs.', 'Um ou vários de uma vez.'], ['Escolha um nível.', 'Recomendado serve para a maioria dos PDFs.'], ['Os PDFs menores ficam ao lado dos originais.', 'Os originais continuam como estavam.']],
-      facts: [['Os digitalizados diminuem mais', 'Um documento digitalizado é, na verdade, uma série de fotos, por isso pesa tanto. Um PDF só com texto já é leve.'], ['Continua fácil de ler', 'O texto digitado continua nítido. Só as imagens ficam mais leves, e você decide quanto.'], ['Por que não usar um site?', 'Um contrato ou um holerite diz muito sobre você. Aqui, ele não sai do seu computador.']],
+      facts: [['Os documentos digitalizados diminuem mais', 'Na verdade, eles são uma série de fotos, por isso pesam tanto. Um PDF só com texto já é leve.'], ['Continua fácil de ler', 'O texto digitado continua nítido. Só as imagens ficam mais leves, e você decide quanto.'], ['Por que não usar um site?', 'Um contrato ou um holerite diz muito sobre você. Aqui, ele não sai do seu computador.']],
     },
     'merge-pdf': {
       title: 'Juntar PDF grátis e offline — Socle Tools',
@@ -242,7 +242,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Ubah format gambar tanpa mengunggahnya.',
       intro: 'Foto tidak bisa dibuka, atau ditolak situs web? Ubah ke JPG, langsung di komputer Anda.',
       steps: [['Tambahkan gambar Anda.', 'Bisa beberapa sekaligus.'], ['Pilih format.', 'JPG bisa dibuka di mana saja.'], ['Gambar baru muncul di samping file asli.', 'File asli tetap seperti semula.']],
-      facts: [['Mengapa foto Anda tidak bisa dibuka', 'iPhone menyimpan foto sebagai HEIC, format yang tidak bisa dibaca banyak situs dan sebagian komputer. JPG bisa dipakai di mana saja.'], ['Foto Anda tidak membocorkan alamat rumah', 'Ponsel sering mencatat lokasi di dalam foto. Foto yang baru tidak memuatnya, kecuali Anda ingin menyimpannya.'], ['Gambar dari internet juga', 'Sebagian gambar yang disimpan dari internet tidak bisa dibuka di semua aplikasi. Ubah ke JPG atau PNG dengan cara yang sama.']],
+      facts: [['Mengapa foto Anda tidak bisa dibuka', 'iPhone menyimpan foto dalam format bernama HEIC. Banyak situs dan sebagian komputer tidak bisa membukanya. JPG bisa dipakai di mana saja.'], ['Lokasi foto tetap pribadi', 'Ponsel sering mencatat tempat foto diambil. Foto yang baru tidak memuatnya, kecuali Anda memilih untuk menyimpannya.'], ['Gambar dari internet juga', 'Sebagian gambar yang disimpan dari internet tidak bisa dibuka di semua aplikasi. Anda juga bisa mengubahnya ke JPG atau PNG.']],
     },
     'compress-video': {
       title: 'Kompres video untuk WhatsApp, Discord, atau email — Socle Tools',
@@ -250,7 +250,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Kecilkan video agar mudah dikirim.',
       intro: 'Pilih untuk apa videonya, aplikasi yang mengurus pengaturannya. Semuanya berjalan di komputer Anda, tanpa watermark.',
       steps: [['Tambahkan video Anda.', 'Atau beberapa sekaligus.'], ['Pilih untuk apa videonya.', 'WhatsApp, email, Discord…'], ['Video yang lebih kecil muncul di samping file asli.', 'File asli tetap seperti semula.']],
-      facts: [['Mengapa video Anda ditolak', 'Satu menit rekaman ponsel bisa lebih dari 100 MB. Email sering kali hanya menerima sampai 25.'], ['Tidak perlu paham pengaturan', 'Cukup pilih ke mana videonya dikirim, bukan resolusinya. Jika ada batas ukuran, tinggal ketik angkanya.'], ['Jika videonya panjang', 'Video yang sangat panjang tidak bisa sangat kecil dan tetap bagus. Untuk email, paling lama sekitar 9 menit.']],
+      facts: [['Mengapa video Anda ditolak', 'Satu menit rekaman ponsel bisa lebih dari 100 MB. Banyak layanan email menolak file di atas 25 MB.'], ['Tidak perlu paham pengaturan', 'Cukup pilih ke mana videonya dikirim, bukan resolusinya. Jika ada batas ukuran, tinggal ketik angkanya.'], ['Jika videonya panjang', 'Video yang sangat panjang sulit dibuat kecil tanpa menurunkan kualitasnya. Untuk email, batasnya sekitar 9 menit.']],
     },
     'extract-audio': {
       title: 'Ekstrak audio dari video gratis dan offline — Socle Tools',
@@ -258,7 +258,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Simpan suara dari video.',
       intro: 'Ambil suaranya saja, tanpa gambar. Video Anda tidak pernah keluar dari komputer.',
       steps: [['Tambahkan video Anda.', 'Satu atau beberapa sekaligus.'], ['Pilih MP3, M4A, atau WAV.', 'Ragu? Pilih MP3.'], ['File audio muncul di samping video.', 'Video tetap seperti semula.']],
-      facts: [['Untuk apa saja', 'Mendengarkan ulang kuliah di perjalanan, mengirim wawancaranya saja, atau menyimpan suara konser.'], ['Untuk diedit lagi nanti', 'Pilih WAV. Filenya lebih besar, tetapi tidak ada yang hilang.'], ['Beberapa video', 'Tambahkan semuanya sekaligus. Anda mendapat satu file audio untuk setiap video.']],
+      facts: [['Untuk apa saja', 'Mendengarkan ulang kuliah di perjalanan, mengirim wawancaranya saja, atau menyimpan suara konser.'], ['Untuk diedit lagi nanti', 'Pilih WAV. Filenya lebih besar, tetapi kualitas suaranya tetap utuh.'], ['Beberapa video', 'Tambahkan semuanya sekaligus. Anda mendapat satu file audio untuk setiap video.']],
     },
     'compress-pdf': {
       title: 'Kompres PDF gratis tanpa unggah — Socle Tools',

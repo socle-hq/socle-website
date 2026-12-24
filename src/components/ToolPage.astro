@@ -56,7 +56,7 @@ const url = site + languages[lang].path + page;
     </div>
 
     <figure class="tool-shot">
-      {['light', 'dark'].map((theme) => <picture class={`${theme}-only`}><source media="(max-width:560px)" srcset={screen(`-phone-${theme}`)} width="820" height={toolScreens[id].phone}><img src={screen(`-${theme}`)} alt={`Socle Tools: ${tool.name}`} width="1488" height={toolScreens[id].wide}></picture>)}
+      {['light', 'dark'].map((theme) => <picture class={`${theme}-only`}><source media="(max-width:900px)" srcset={screen(`-phone-${theme}`)} width="700" height={toolScreens[id].phone}><img src={screen(`-${theme}`)} alt={`Socle Tools: ${tool.name}`} width="1488" height={toolScreens[id].wide}></picture>)}
     </figure>
 
     <section class="tool-cat" aria-labelledby="how">
