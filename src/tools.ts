@@ -1,6 +1,6 @@
-// The tools page. Category and tool names are the app's own (socle-tools, locales/<lang>/main.ftl):
-// check them again against each release. A description can be reworded here first; the same change
-// then goes to socle-tools. {count} and {version} are filled in from the list below and the changelog.
+// The tools page. Category and tool names match the app, so people find them there; the
+// descriptions are the site's own. {count} and {version} are filled in from the list below and
+// the changelog.
 import type { Locale } from './i18n';
 
 export interface Tool { id: string; icon: string; name: string; desc: string }
