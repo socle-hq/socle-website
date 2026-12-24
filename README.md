@@ -13,7 +13,7 @@ pnpm build    # writes dist/
 ```
 
 - `src/components/Page.astro` is the home page, `Tools.astro` the tools page and `Privacy.astro` the privacy page, each shared by every language. `Header.astro`, `Footer.astro` and `HeadCommon.astro` are used by all three.
-- `src/tools.ts` lists the app's tools, with their names and descriptions copied from the app's own translations (`locales/<lang>/main.ftl` in socle-tools). Check it against each release: the page must list exactly what that release does.
+- `src/tools.ts` lists the app's tools, with the names used in the app and descriptions written for the site. Check it against each release: the page must list exactly what that release does.
 - `src/i18n.ts` holds every word, per language. Terms follow the app's own translations. The privacy text must stay true: check the app's README before changing it.
 - `src/styles/` holds the design tokens (`socle.css`) and the page styles (`site.css`).
 - `public/` is copied as it is: brand files, fonts, screens, the share image, `CNAME` and `robots.txt`.
