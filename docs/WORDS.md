@@ -46,5 +46,5 @@ Never translated: Socle, Socle Tools, file names, formats.
 | While a job runs, open another tool: the Queue keeps track of them all | "The Queue" was never mentioned or shown, and "them all" follows one job | You don't have to wait for a job to finish before you use another tool |
 | Choose the tool, then the level | Neither was mentioned before | Choose a tool, then a level |
 | Windows and macOS ask you to confirm | macOS does not ask: it says the app is damaged | Windows and macOS show a warning |
-| The new files appear next to the originals | Next to them where? Translated word for word, it made no sense | The new files are in the same folder |
+| The new files appear next to the originals | Next to them where? Translated word for word, it made no sense | Your new files are ready, in the same folder as the originals |
 | If you see Apple M1, M2 or later | Leaves out Apple chips with another name | If the chip's name starts with Apple, like Apple M1 |

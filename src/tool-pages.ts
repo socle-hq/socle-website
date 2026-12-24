@@ -24,7 +24,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Convert your HEIC photos to JPG.',
       intro: 'A photo won’t open, or a site refuses it? Turn it into a JPG, right on your computer.',
       steps: [['Add your images.', 'One or several.'], ['Choose a format.', 'JPG opens everywhere.'], ['Your new images are ready.', 'They’re in the same folder as the originals.']],
-      facts: [['Why your photos won’t open', 'iPhones save photos as HEIC, a format many websites and some computers can’t open.'], ['The location stays private', 'The new photo doesn’t say where it was taken, unless you want it to.'], ['WEBP and AVIF too', 'Images saved from a website can become JPG or PNG as well.']],
+      facts: [['Why your photos won’t open', 'iPhones save photos as HEIC, a format many websites and some computers can’t open.'], ['The location stays private', 'The new photo doesn’t say where it was taken, unless you want it to.'], ['WEBP and AVIF too', 'Images saved from the web often use these formats. You can turn them into JPG or PNG too.']],
     },
     'compress-video': {
       title: 'Compress a video for WhatsApp, Discord or email — Socle Tools',
@@ -32,7 +32,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Compress a video so it’s easy to send.',
       intro: 'Reduce the size of your video without uploading it.',
       steps: [['Add your video.', 'Or several at a time.'], ['Say where you’ll send it.', 'WhatsApp, an email, Discord…'], ['Your smaller video is ready.', 'It’s in the same folder as the original.']],
-      facts: [['Why your video is refused', 'One minute filmed on a phone can be over 100 MB. Many email services stop at 25 MB.'], ['If a site sets a limit', 'Type the size it asks for, for example 10 MB.'], ['If the video is long', 'The longer it is, the more quality it loses. For an email, stay under 9 minutes.']],
+      facts: [['Why your video is refused', 'One minute filmed on a phone can be over 100 MB. Many email services don’t accept more than 25 MB.'], ['If a site sets a limit', 'Type the size it asks for, for example 10 MB.'], ['If the video is long', 'The longer it is, the more quality it loses. For an email, stay under 9 minutes.']],
     },
     'extract-audio': {
       title: 'Extract audio from a video, MP4 to MP3 — Socle Tools',
@@ -66,7 +66,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Convertir des photos HEIC en JPG.',
       intro: 'Une photo ne s’ouvre pas, ou un site la refuse ? Convertissez-la en JPG, directement sur votre ordinateur.',
       steps: [['Ajoutez vos images.', 'Une ou plusieurs.'], ['Choisissez un format.', 'Le JPG s’ouvre partout.'], ['Vos nouvelles images sont prêtes.', 'Elles sont dans le même dossier que les originaux.']],
-      facts: [['Pourquoi vos photos ne s’ouvrent pas', 'L’iPhone enregistre les photos en HEIC, un format que beaucoup de sites et certains ordinateurs n’ouvrent pas.'], ['Le lieu reste privé', 'La nouvelle photo n’indique pas où elle a été prise, sauf si vous le souhaitez.'], ['WEBP et AVIF aussi', 'Les images enregistrées depuis un site se convertissent aussi en JPG ou en PNG.']],
+      facts: [['Pourquoi vos photos ne s’ouvrent pas', 'L’iPhone enregistre les photos en HEIC, un format que beaucoup de sites et certains ordinateurs n’ouvrent pas.'], ['Le lieu reste privé', 'La nouvelle photo n’indique pas où elle a été prise, sauf si vous le souhaitez.'], ['WEBP et AVIF aussi', 'Les images enregistrées depuis le web sont souvent dans ces formats. Vous pouvez aussi les convertir en JPG ou en PNG.']],
     },
     'compress-video': {
       title: 'Compresser une vidéo pour WhatsApp, Discord ou un e-mail — Socle Tools',
@@ -74,7 +74,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Compresser une vidéo trop lourde.',
       intro: 'Réduisez la taille de votre vidéo sans l’envoyer sur un site.',
       steps: [['Ajoutez votre vidéo.', 'Ou plusieurs à la fois.'], ['Indiquez où vous voulez l’envoyer.', 'WhatsApp, un e-mail, Discord…'], ['Votre vidéo allégée est prête.', 'Elle est dans le même dossier que l’originale.']],
-      facts: [['Pourquoi votre vidéo est refusée', 'Une minute filmée au téléphone peut dépasser 100 Mo. Beaucoup de messageries s’arrêtent à 25 Mo.'], ['Si un site impose une limite', 'Tapez la taille demandée, par exemple 10 Mo.'], ['Si la vidéo est longue', 'Plus elle est longue, plus elle perd en qualité. Pour un e-mail, ne dépassez pas 9 minutes.']],
+      facts: [['Pourquoi votre vidéo est refusée', 'Une minute filmée au téléphone peut dépasser 100 Mo. Beaucoup de messageries limitent les pièces jointes à 25 Mo.'], ['Si un site impose une limite', 'Tapez la taille demandée, par exemple 10 Mo.'], ['Si la vidéo est longue', 'Plus elle est longue, plus elle perd en qualité. Pour un e-mail, ne dépassez pas 9 minutes.']],
     },
     'extract-audio': {
       title: 'Extraire l’audio d’une vidéo, MP4 en MP3 — Socle Tools',
@@ -108,7 +108,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'HEIC-Fotos in JPG umwandeln.',
       intro: 'Ein Foto lässt sich nicht öffnen oder eine Website lehnt es ab? Wandeln Sie es in JPG um, direkt auf Ihrem Computer.',
       steps: [['Fügen Sie Ihre Bilder hinzu.', 'Eines oder mehrere.'], ['Wählen Sie ein Format.', 'JPG lässt sich überall öffnen.'], ['Ihre neuen Bilder sind fertig.', 'Sie liegen im selben Ordner wie die Originale.']],
-      facts: [['Warum sich Ihre Fotos nicht öffnen lassen', 'iPhones speichern Fotos als HEIC. Viele Websites und manche Computer können das nicht öffnen.'], ['Der Aufnahmeort bleibt privat', 'Das neue Foto verrät nicht, wo es entstanden ist, außer Sie möchten das.'], ['Auch WEBP und AVIF', 'Bilder, die Sie von einer Website gespeichert haben, lassen sich ebenso in JPG oder PNG umwandeln.']],
+      facts: [['Warum sich Ihre Fotos nicht öffnen lassen', 'iPhones speichern Fotos als HEIC. Viele Websites und manche Computer können das nicht öffnen.'], ['Der Aufnahmeort bleibt privat', 'Das neue Foto verrät nicht, wo es entstanden ist, außer Sie möchten das.'], ['Auch WEBP und AVIF', 'Bilder aus dem Internet haben oft diese Formate. Auch sie lassen sich in JPG oder PNG umwandeln.']],
     },
     'compress-video': {
       title: 'Video verkleinern für WhatsApp, Discord oder E-Mail — Socle Tools',
@@ -116,7 +116,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Videos komprimieren und einfach verschicken.',
       intro: 'Machen Sie Ihr Video kleiner, ohne es hochzuladen.',
       steps: [['Fügen Sie Ihr Video hinzu.', 'Oder mehrere auf einmal.'], ['Sagen Sie, wohin Sie es schicken.', 'WhatsApp, eine E-Mail, Discord …'], ['Ihr kleineres Video ist fertig.', 'Es liegt im selben Ordner wie das Original.']],
-      facts: [['Warum Ihr Video abgelehnt wird', 'Eine Minute Handyvideo kann über 100 MB groß sein. Bei vielen E-Mail-Anbietern ist bei 25 MB Schluss.'], ['Wenn eine Website ein Limit hat', 'Geben Sie die gewünschte Größe ein, zum Beispiel 10 MB.'], ['Wenn das Video lang ist', 'Je länger es ist, desto mehr leidet die Qualität. Für eine E-Mail sollten es höchstens 9 Minuten sein.']],
+      facts: [['Warum Ihr Video abgelehnt wird', 'Eine Minute Handyvideo kann über 100 MB groß sein. Viele E-Mail-Anbieter lassen höchstens 25 MB zu.'], ['Wenn eine Website ein Limit hat', 'Geben Sie die gewünschte Größe ein, zum Beispiel 10 MB.'], ['Wenn das Video lang ist', 'Je länger es ist, desto mehr leidet die Qualität. Für eine E-Mail sollten es höchstens 9 Minuten sein.']],
     },
     'extract-audio': {
       title: 'Audio aus Video extrahieren, MP4 in MP3 — Socle Tools',
@@ -150,7 +150,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Convierte tus fotos HEIC a JPG.',
       intro: '¿Una foto no se abre o un sitio la rechaza? Pásala a JPG, directamente en tu equipo.',
       steps: [['Agrega tus imágenes.', 'Una o varias.'], ['Elige un formato.', 'JPG se abre en todas partes.'], ['Tus imágenes nuevas están listas.', 'Están en la misma carpeta que los originales.']],
-      facts: [['Por qué no se abren tus fotos', 'El iPhone guarda las fotos en HEIC, un formato que muchos sitios y algunas computadoras no abren.'], ['Tu ubicación no se comparte', 'La foto nueva no indica dónde la tomaste, a menos que tú quieras.'], ['También WEBP y AVIF', 'Las imágenes que guardas de un sitio también se pueden pasar a JPG o PNG.']],
+      facts: [['Por qué no se abren tus fotos', 'El iPhone guarda las fotos en HEIC, un formato que muchos sitios y algunas computadoras no abren.'], ['Tu ubicación no se comparte', 'La foto nueva no indica dónde la tomaste, a menos que tú quieras.'], ['También WEBP y AVIF', 'Las imágenes guardadas de internet suelen tener estos formatos. También puedes pasarlas a JPG o PNG.']],
     },
     'compress-video': {
       title: 'Comprimir un video para WhatsApp, Discord o correo — Socle Tools',
@@ -158,7 +158,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Comprime un video para enviarlo fácilmente.',
       intro: 'Reduce el tamaño de tu video sin subirlo a internet.',
       steps: [['Agrega tu video.', 'O varios a la vez.'], ['Di por dónde lo vas a enviar.', 'WhatsApp, correo, Discord…'], ['Tu video más ligero está listo.', 'Está en la misma carpeta que el original.']],
-      facts: [['Por qué rechazan tu video', 'Un minuto grabado con el teléfono puede pasar de 100 MB. Muchos correos no aceptan más de 25 MB.'], ['Si un sitio pone un límite', 'Escribe el tamaño que te pide, por ejemplo 10 MB.'], ['Si el video es largo', 'Cuanto más largo es, más calidad pierde. Para un correo, no pases de 9 minutos.']],
+      facts: [['Por qué rechazan tu video', 'Un minuto grabado con el teléfono puede pasar de 100 MB. Muchos servicios de correo no aceptan más de 25 MB.'], ['Si un sitio pone un límite', 'Escribe el tamaño que te pide, por ejemplo 10 MB.'], ['Si el video es largo', 'Cuanto más largo es, más calidad pierde. Para un correo, no pases de 9 minutos.']],
     },
     'extract-audio': {
       title: 'Extraer audio de un video, MP4 a MP3 — Socle Tools',
@@ -192,7 +192,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Converta suas fotos HEIC para JPG.',
       intro: 'Uma foto não abre ou um site não aceita? Converta para JPG, direto no seu computador.',
       steps: [['Adicione suas imagens.', 'Uma ou várias.'], ['Escolha um formato.', 'JPG abre em qualquer lugar.'], ['Suas novas imagens estão prontas.', 'Elas ficam na mesma pasta dos originais.']],
-      facts: [['Por que suas fotos não abrem', 'O iPhone salva as fotos em HEIC, um formato que muitos sites e alguns computadores não abrem.'], ['O local da foto fica só com você', 'A nova foto não mostra onde foi tirada, a não ser que você queira.'], ['WEBP e AVIF também', 'As imagens que você salva de um site também podem virar JPG ou PNG.']],
+      facts: [['Por que suas fotos não abrem', 'O iPhone salva as fotos em HEIC, um formato que muitos sites e alguns computadores não abrem.'], ['O local da foto fica só com você', 'A nova foto não mostra onde foi tirada, a não ser que você queira.'], ['WEBP e AVIF também', 'As imagens salvas da internet costumam ter esses formatos. Você também pode convertê-las para JPG ou PNG.']],
     },
     'compress-video': {
       title: 'Comprimir vídeo para WhatsApp, Discord ou e-mail — Socle Tools',
@@ -200,7 +200,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Comprima um vídeo pesado demais.',
       intro: 'Diminua o tamanho do seu vídeo sem enviá-lo a um site.',
       steps: [['Adicione seu vídeo.', 'Ou vários de uma vez.'], ['Diga por onde vai enviar.', 'WhatsApp, e-mail, Discord…'], ['Seu vídeo mais leve está pronto.', 'Ele fica na mesma pasta do original.']],
-      facts: [['Por que seu vídeo é recusado', 'Um minuto filmado no celular pode passar de 100 MB. Muitos e-mails não aceitam mais de 25 MB.'], ['Se um site tiver um limite', 'Digite o tamanho pedido, por exemplo 10 MB.'], ['Se o vídeo for longo', 'Quanto mais longo, mais ele perde qualidade. Para um e-mail, não passe de 9 minutos.']],
+      facts: [['Por que seu vídeo é recusado', 'Um minuto filmado no celular pode passar de 100 MB. Muitos serviços de e-mail não aceitam mais de 25 MB.'], ['Se um site tiver um limite', 'Digite o tamanho pedido, por exemplo 10 MB.'], ['Se o vídeo for longo', 'Quanto mais longo, mais ele perde qualidade. Para um e-mail, não passe de 9 minutos.']],
     },
     'extract-audio': {
       title: 'Extrair áudio de vídeo, MP4 para MP3 — Socle Tools',
@@ -234,7 +234,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       h1: 'Ubah foto HEIC ke JPG.',
       intro: 'Foto tidak bisa dibuka, atau ditolak situs web? Ubah ke JPG, langsung di komputer Anda.',
       steps: [['Tambahkan gambar Anda.', 'Satu atau beberapa.'], ['Pilih format.', 'JPG bisa dibuka di mana saja.'], ['Gambar baru Anda siap.', 'Ada di folder yang sama dengan file asli.']],
-      facts: [['Mengapa foto Anda tidak bisa dibuka', 'iPhone menyimpan foto dalam format HEIC, yang tidak bisa dibuka di banyak situs dan sebagian komputer.'], ['Lokasi foto tetap pribadi', 'Foto yang baru tidak menunjukkan tempat foto diambil, kecuali Anda menginginkannya.'], ['WEBP dan AVIF juga', 'Gambar yang disimpan dari situs web juga bisa diubah ke JPG atau PNG.']],
+      facts: [['Mengapa foto Anda tidak bisa dibuka', 'iPhone menyimpan foto dalam format HEIC, yang tidak bisa dibuka di banyak situs dan sebagian komputer.'], ['Lokasi foto tetap pribadi', 'Foto yang baru tidak menunjukkan tempat foto diambil, kecuali Anda menginginkannya.'], ['WEBP dan AVIF juga', 'Gambar dari internet sering memakai format ini. Anda juga bisa mengubahnya ke JPG atau PNG.']],
     },
     'compress-video': {
       title: 'Kompres video untuk WhatsApp, Discord, atau email — Socle Tools',
