@@ -1,14 +1,13 @@
 ---
 import Sprite from './Sprite.astro';
 import Header from './Header.astro';
-import ToolArt from './ToolArt.astro';
 import Footer from './Footer.astro';
 import HeadCommon from './HeadCommon.astro';
 import '../styles/socle.css';
 import '../styles/site.css';
 import { locales, languages, strings, type Locale } from '../i18n';
 import { toolsPage, fill } from '../tools';
-import { toolPages, toolLabels, toolScreens, toolResults, toolArt, toolPageIds, type ToolPageId } from '../tool-pages';
+import { toolPages, toolLabels, toolPageIds, type ToolPageId } from '../tool-pages';
 
 interface Props { lang: Locale; id: ToolPageId }
 const { lang, id } = Astro.props;
@@ -18,10 +17,6 @@ const t = strings[lang];
 const tools = toolsPage[lang].categories.flatMap((c) => c.tools);
 const tool = tools.find((x) => x.id === id)!;
 const others = toolPageIds.filter((x) => x !== id).map((x) => tools.find((y) => y.id === x)!);
-const size = toolResults[id];
-// These languages write the plural of PDF with an s.
-const art = toolArt[id] && { ...toolArt[id]!, from: toolArt[id]!.from.replace(/PDF$/, ['en', 'de', 'pt-br'].includes(lang) ? 'PDFs' : 'PDF') };
-const screen = (kind: string) => `/assets/screens/${lang}/${id}-tool${kind}.webp`;
 const site = 'https://socle.heyramzy.com';
 const page = `tools/${id}/`;
 const url = site + languages[lang].path + page;
@@ -49,38 +44,22 @@ const url = site + languages[lang].path + page;
 <Sprite />
 <Header lang={lang} page={page} />
 
-<main class:list={['tools-page', 'tool-page', { 'with-result': p.result || art }]}>
+<main class="tools-page tool-page">
   <div class="wrap">
     <a class="back" href={languages[lang].path + 'tools/'}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{labels.back}</a>
-    <div class="tool-head">
-      <div>
-        <h1>{p.h1}</h1>
-        <p class="tools-intro">{p.intro}</p>
-      </div>
-      <div class="tool-cta">
-        <a class="btn btn-primary" href={languages[lang].path + '#download'}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.cta}</a>
-        <p>{t.heroMeta}</p>
-      </div>
+    <h1>{p.h1}</h1>
+    <p class="tools-intro">{p.intro}</p>
+    <div class="tool-cta">
+      <a class="btn btn-primary" href={languages[lang].path + '#download'}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.cta}</a>
+      <p>{t.heroMeta}</p>
     </div>
 
-    {p.result && size ? <div class="tool-result">
-      <video src={`/assets/examples/${id}.mp4`} poster={`/assets/examples/${id}.webp`} width="1280" height="720" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="result-text">
-        <p>{p.result.file}</p>
-        <p class="result-size"><s>{size.before}&nbsp;{p.result.unit}</s> <b><span data-from={size.before} data-to={size.after}>{size.after}</span>&nbsp;{p.result.unit}</b></p>
-        <i class="bar" aria-hidden="true"><i style={`--w:${size.after / size.before}`}></i></i>
-        <p>{p.result.source}</p>
-      </div>
-    </div> : art ? <ToolArt id={id} lang={lang} from={art.from} to={art.to} /> : <figure class="tool-shot">
-      {['light', 'dark'].map((theme) => <picture class={`${theme}-only`}><source media="(max-width:900px)" srcset={screen(`-phone-${theme}`)} width="700" height={toolScreens[id].phone}><img src={screen(`-${theme}`)} alt={`Socle Tools: ${tool.name}`} width="1488" height={toolScreens[id].wide}></picture>)}
-    </figure>}
-
-    {p.steps && !art && <section class="tool-cat" aria-labelledby="how">
+    <section class="tool-cat" aria-labelledby="how">
       <h2 id="how">{t.navHow}</h2>
       <ol class="tool-steps">
         {p.steps.map(([title, text], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><b>{title}</b><span>{text}</span></li>)}
       </ol>
-    </section>}
+    </section>
 
     <section class="tool-cat" aria-labelledby="facts">
       <h2 id="facts">{labels.facts}</h2>
@@ -100,29 +79,5 @@ const url = site + languages[lang].path + page;
 </main>
 
 <Footer lang={lang} />
-{p.result && <script is:inline>
-  // Once, when the size comes into view: the video plays for five seconds and its size goes down.
-  (function () {
-    var box = document.querySelector('.tool-result'), video = box.querySelector('video');
-    var n = box.querySelector('[data-from]'), bar = box.querySelector('.bar i');
-    var from = +n.dataset.from, to = +n.dataset.to;
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function show(v) { n.textContent = Math.round(v); bar.style.setProperty('--w', v / from); }
-    show(from); box.classList.add('waiting');
-    var io = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return;
-      io.disconnect();
-      var playing = video.play(); if (playing) playing.catch(function () {});
-      var start;
-      requestAnimationFrame(function step(now) {
-        start = start || now;
-        var k = Math.min(1, Math.max(0, (now - start - 900) / 2000));
-        show(to + (from - to) * Math.pow(1 - k, 3));
-        if (k < 1) requestAnimationFrame(step); else { show(to); box.classList.remove('waiting'); }
-      });
-    }, { threshold: 1 });
-    io.observe(box.querySelector('.result-size'));
-  })();
-</script>}
 </body>
 </html>
