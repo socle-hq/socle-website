@@ -18,22 +18,37 @@ const sound = [9, 29, 27, 40, 51, 43, 33, 40, 37, 50, 45, 42, 35, 30, 35, 45, 42
       <svg class="clip" viewBox="0 0 44 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 46v46a9 9 0 0 0 18 0V19a13 13 0 0 0-26 0v7"/></svg>
     </div>}
     {id === 'extract-audio' && <div class="film">
-      <img src="/assets/examples/turntable.svg" alt="" width="1600" height="900">
-      {sound.map((v, i) => <i style={`--i:${i};--h:${v}`}></i>)}
-      <svg class="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M26 20.5v23a1.5 1.5 0 0 0 2.3 1.3l18-11.5a1.5 1.5 0 0 0 0-2.6l-18-11.5a1.5 1.5 0 0 0-2.3 1.3z"/></svg>
+      <div class="sound">
+        {sound.map((v, i) => <i style={`--i:${i};--h:${v}`}></i>)}
+        <div class="picture">
+          <svg class="arm" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke="none"><circle cx="1290" cy="218" r="112" fill="#04201d" fill-opacity=".2"/><circle cx="1276" cy="200" r="112" fill="#fff"/><circle cx="1490" cy="200" r="44" fill="#fff"/></g>
+            <path d="M1490 200v-36" stroke="#14171c" stroke-width="8"/>
+            <g class="swing"><path d="M1292 218l-52 424-274 108" stroke="#04201d" stroke-opacity=".2" stroke-width="30"/><path d="M1276 200l-52 424-274 108" stroke="#fff" stroke-width="26"/><path d="M986 686l34 86-104 42-34-86z" fill="#fff"/></g>
+            <circle cx="1276" cy="200" r="34" fill="#14171c"/>
+          </svg>
+        </div>
+      </div>
+      <div class="track"><b></b></div>
+      <svg class="play" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24"/><path class="go" d="M19 15.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.7l-14-8.5a1 1 0 0 0-1.5.8z"/><path class="pause" d="M17 15h5v18h-5zM26 15h5v18h-5z"/></svg>
     </div>}
   </div>
 </div>
 <script is:inline>
-  // Plays each time the picture comes into view, and gets ready again once it has left.
+  // Plays each time the picture comes into view, gets ready again once it has left, and replays on a click.
   (function () {
     var art = document.querySelector('.art'), wait;
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    art.classList.add('before');
+    art.classList.add('ready', 'before');
     new IntersectionObserver(function (e) {
       var r = e[e.length - 1].intersectionRatio;
       if (r === 0) { clearTimeout(wait); wait = 0; art.classList.add('before'); }
       else if (r >= .6 && !wait) wait = setTimeout(function () { art.classList.remove('before'); }, 900);
     }, { threshold: [0, .6] }).observe(art);
+    art.addEventListener('click', function () {
+      clearTimeout(wait);
+      art.classList.add('before');
+      wait = setTimeout(function () { art.classList.remove('before'); }, 300);
+    });
   })();
 </script>
