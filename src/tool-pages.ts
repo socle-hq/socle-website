@@ -20,7 +20,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
   en: {
     'convert-images': {
       title: 'Convert HEIC to JPG offline, free — Socle Tools',
-      description: 'Turn iPhone photos from HEIC to JPG on Windows, Mac or Linux, several at a time. Also PNG, WEBP, AVIF, TIFF and BMP. Free, and nothing is uploaded.',
+      description: 'Turn iPhone photos from HEIC to JPG on Windows, Mac or Linux, several at a time. Also PNG, WEBP, AVIF, TIFF and BMP. Free desktop app, nothing is uploaded.',
       h1: 'Convert your HEIC photos to JPG.',
       intro: 'A photo won’t open, or a site refuses it? Turn it into a JPG, right on your computer.',
       steps: [['Add your images.', 'Several at a time if you like.'], ['Choose a format.', 'JPG opens everywhere.'], ['The new images appear next to the originals.', 'The originals stay as they were.']],
@@ -28,7 +28,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-video': {
       title: 'Compress a video for WhatsApp, Discord or email — Socle Tools',
-      description: 'Make a video small enough for WhatsApp, Discord or an email, right on your computer. Free app for Windows, Mac and Linux. No upload, no watermark.',
+      description: 'Make a video small enough for WhatsApp, Discord or an email, offline. Free desktop app for Windows, Mac and Linux. No upload, no watermark.',
       h1: 'Compress a video so it’s easy to send.',
       intro: 'Reduce the size of a video without uploading it. Say what it’s for, and the app takes care of the settings.',
       steps: [['Add your video.', 'Or several at a time.'], ['Say what it’s for.', 'WhatsApp, an email, Discord…'], ['The smaller video appears next to the original.', 'The original stays as it was.']],
@@ -36,7 +36,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'extract-audio': {
       title: 'Extract audio from a video, MP4 to MP3 — Socle Tools',
-      description: 'Convert MP4 to MP3, or save the sound as M4A or WAV, right on your computer. Also for MOV, MKV and WEBM. Free app for Windows, Mac and Linux.',
+      description: 'Convert MP4 to MP3 offline, or save the sound as M4A or WAV. Also for MOV, MKV and WEBM. Free desktop app for Windows, Mac and Linux. No upload.',
       h1: 'Extract the audio from a video.',
       intro: 'Turn an MP4 into an MP3 and keep only the sound. Your video never leaves your computer.',
       steps: [['Add your videos.', 'One or several at a time.'], ['Choose MP3, M4A or WAV.', 'Not sure? Take MP3.'], ['The audio file appears next to the video.', 'The video stays as it was.']],
@@ -44,7 +44,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-pdf': {
       title: 'Compress a PDF without uploading it, free — Socle Tools',
-      description: 'Make a PDF smaller for an email or an online form without sending it to a website. Three levels, several files at a time. Free for Windows, Mac and Linux.',
+      description: 'Reduce the size of a PDF offline, for an email or a form. Three levels, several files at a time. Free desktop app for Windows, Mac and Linux.',
       h1: 'Compress a PDF without uploading it.',
       intro: 'Reduce the size of a PDF that an email or an online form refuses because it’s too big.',
       steps: [['Add your PDFs.', 'One or several at a time.'], ['Choose how small.', 'Recommended works for most PDFs.'], ['The smaller PDFs appear next to the originals.', 'The originals stay as they were.']],
@@ -52,7 +52,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'merge-pdf': {
       title: 'Merge PDF files offline, free — Socle Tools',
-      description: 'Combine several PDFs into one, in the order you want, without uploading them. Free, open source app for Windows, Mac and Linux. No account.',
+      description: 'Combine several PDFs into one, in the order you want, without uploading them. Free, open source desktop app for Windows, Mac and Linux. No account.',
       h1: 'Merge your PDFs without uploading them.',
       intro: 'Put your documents in one file, in the order you want. They stay on your computer.',
       steps: [['Add your PDFs.', 'Two or more.'], ['Put them in order.', 'Drag a file up or down.'], ['The merged PDF appears next to the originals.', 'The originals stay as they were.']],
@@ -62,7 +62,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
   fr: {
     'convert-images': {
       title: 'Convertir HEIC en JPG gratuitement, hors ligne — Socle Tools',
-      description: 'Convertissez vos photos iPhone de HEIC en JPG sur Windows, Mac ou Linux, plusieurs à la fois. Aussi PNG, WEBP, AVIF, TIFF et BMP. Gratuit, rien n’est envoyé.',
+      description: 'Convertissez vos photos iPhone de HEIC en JPG, plusieurs à la fois. Aussi PNG, WEBP et AVIF. Logiciel gratuit pour Windows, Mac et Linux. Rien n’est envoyé.',
       h1: 'Convertissez vos photos HEIC en JPG.',
       intro: 'Une photo ne s’ouvre pas, ou un site la refuse ? Passez-la en JPG, directement sur votre ordinateur.',
       steps: [['Ajoutez vos images.', 'Plusieurs à la fois si vous voulez.'], ['Choisissez un format.', 'Le JPG s’ouvre partout.'], ['Les nouvelles images arrivent à côté des originaux.', 'Les originaux restent tels quels.']],
@@ -70,7 +70,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-video': {
       title: 'Compresser une vidéo pour WhatsApp, Discord ou un e-mail — Socle Tools',
-      description: 'Réduisez une vidéo pour WhatsApp, Discord ou un e-mail, directement sur votre ordinateur. Logiciel gratuit pour Windows, Mac et Linux. Sans filigrane.',
+      description: 'Réduisez la taille d’une vidéo pour WhatsApp, Discord ou un e-mail, hors ligne. Logiciel gratuit pour Windows, Mac et Linux. Sans envoi, sans filigrane.',
       h1: 'Compressez une vidéo pour l’envoyer facilement.',
       intro: 'Réduisez la taille d’une vidéo sans l’envoyer sur un site. Dites à quoi elle va servir, l’application s’occupe des réglages.',
       steps: [['Ajoutez votre vidéo.', 'Ou plusieurs à la fois.'], ['Dites à quoi elle va servir.', 'WhatsApp, un e-mail, Discord…'], ['La vidéo allégée arrive à côté de l’originale.', 'L’originale reste telle quelle.']],
@@ -78,7 +78,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'extract-audio': {
       title: 'Extraire l’audio d’une vidéo, MP4 en MP3 — Socle Tools',
-      description: 'Convertissez un MP4 en MP3, ou gardez le son en M4A ou WAV, directement sur votre ordinateur. Aussi MOV, MKV et WEBM. Gratuit sur Windows, Mac et Linux.',
+      description: 'Convertissez un MP4 en MP3 hors ligne, ou gardez le son en M4A ou WAV. Aussi pour MOV, MKV et WEBM. Logiciel gratuit pour Windows, Mac et Linux.',
       h1: 'Extrayez le son d’une vidéo.',
       intro: 'Convertissez un MP4 en MP3 pour garder seulement le son. Votre vidéo ne quitte jamais votre ordinateur.',
       steps: [['Ajoutez vos vidéos.', 'Une seule ou plusieurs à la fois.'], ['Choisissez MP3, M4A ou WAV.', 'Vous hésitez ? Prenez MP3.'], ['Le fichier audio arrive à côté de la vidéo.', 'La vidéo reste telle quelle.']],
@@ -86,7 +86,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-pdf': {
       title: 'Compresser un PDF gratuitement, hors ligne — Socle Tools',
-      description: 'Réduisez la taille d’un PDF pour un e-mail ou un formulaire, sans l’envoyer sur un site. Trois niveaux, plusieurs fichiers à la fois. Windows, Mac et Linux.',
+      description: 'Réduisez la taille d’un PDF pour un e-mail ou un formulaire, sans l’envoyer sur un site. Trois niveaux au choix. Logiciel gratuit pour Windows, Mac et Linux.',
       h1: 'Compressez un PDF sans l’envoyer sur un site.',
       intro: 'Réduisez la taille d’un PDF qu’un e-mail ou un formulaire refuse parce qu’il est trop lourd.',
       steps: [['Ajoutez vos PDF.', 'Un seul ou plusieurs à la fois.'], ['Choisissez un niveau.', 'Recommandé convient à la plupart des PDF.'], ['Les PDF allégés arrivent à côté des originaux.', 'Les originaux restent tels quels.']],
@@ -112,7 +112,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-video': {
       title: 'Video verkleinern für WhatsApp, Discord oder E-Mail — Socle Tools',
-      description: 'Videos für WhatsApp, Discord oder E-Mails komprimieren, direkt auf Ihrem Computer. Kostenlose App für Windows, Mac und Linux. Ohne Upload und Wasserzeichen.',
+      description: 'Videos offline komprimieren, für WhatsApp, Discord oder E-Mails. Kostenlose App für Windows, Mac und Linux. Ohne Upload, ohne Wasserzeichen.',
       h1: 'Videos komprimieren und einfach verschicken.',
       intro: 'Machen Sie Videos kleiner, direkt auf Ihrem Computer. Sagen Sie, wofür das Video gedacht ist, um die Einstellungen kümmert sich die App.',
       steps: [['Fügen Sie Ihr Video hinzu.', 'Oder mehrere auf einmal.'], ['Sagen Sie, wofür es ist.', 'WhatsApp, eine E-Mail, Discord …'], ['Das kleinere Video landet neben dem Original.', 'Das Original bleibt, wie es war.']],
@@ -120,7 +120,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'extract-audio': {
       title: 'Audio aus Video extrahieren, MP4 in MP3 — Socle Tools',
-      description: 'MP4 in MP3 umwandeln oder den Ton als M4A oder WAV speichern, direkt auf Ihrem Computer. Auch für MOV, MKV und WEBM. Kostenlos für Windows, Mac und Linux.',
+      description: 'MP4 offline in MP3 umwandeln oder den Ton als M4A oder WAV speichern. Auch für MOV, MKV und WEBM. Kostenlose App für Windows, Mac und Linux. Ohne Upload.',
       h1: 'Audio aus einem Video extrahieren.',
       intro: 'Wandeln Sie ein MP4 in MP3 um und behalten Sie nur den Ton. Ihr Video verlässt nie Ihren Computer.',
       steps: [['Fügen Sie Ihre Videos hinzu.', 'Eines oder mehrere auf einmal.'], ['Wählen Sie MP3, M4A oder WAV.', 'Unsicher? Nehmen Sie MP3.'], ['Die Audiodatei landet neben dem Video.', 'Das Video bleibt, wie es war.']],
@@ -128,7 +128,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-pdf': {
       title: 'PDF verkleinern ohne Upload, kostenlos — Socle Tools',
-      description: 'PDFs für E-Mails oder Onlineformulare komprimieren, ohne sie hochzuladen. Drei Stufen, mehrere Dateien auf einmal. Für Windows, Mac und Linux.',
+      description: 'PDFs offline komprimieren, für E-Mails oder Formulare. Drei Stufen, mehrere Dateien auf einmal. Kostenlose App für Windows, Mac und Linux.',
       h1: 'PDFs verkleinern, ohne sie hochzuladen.',
       intro: 'Komprimieren Sie ein PDF, das für eine E-Mail oder ein Onlineformular zu groß ist.',
       steps: [['Fügen Sie Ihre PDFs hinzu.', 'Eines oder mehrere auf einmal.'], ['Wählen Sie eine Stufe.', 'Empfohlen passt für die meisten PDFs.'], ['Die kleineren PDFs landen neben den Originalen.', 'Die Originale bleiben, wie sie waren.']],
@@ -154,7 +154,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-video': {
       title: 'Comprimir un video para WhatsApp, Discord o correo — Socle Tools',
-      description: 'Reduce un video para WhatsApp, Discord o el correo, directamente en tu equipo. App gratis para Windows, Mac y Linux. Sin subir nada y sin marca de agua.',
+      description: 'Reduce el tamaño de un video para WhatsApp, Discord o el correo, sin conexión. App gratis para Windows, Mac y Linux. Sin subir nada y sin marca de agua.',
       h1: 'Comprime un video para enviarlo fácilmente.',
       intro: 'Reduce el tamaño de un video sin subirlo a internet. Di para qué es y la app se encarga de los ajustes.',
       steps: [['Agrega tu video.', 'O varios a la vez.'], ['Di para qué es.', 'WhatsApp, un correo, Discord…'], ['El video más ligero queda junto al original.', 'El original queda como estaba.']],
@@ -162,7 +162,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'extract-audio': {
       title: 'Extraer audio de un video, MP4 a MP3 — Socle Tools',
-      description: 'Convierte MP4 a MP3 o guarda el sonido en M4A o WAV, directamente en tu equipo. También para MOV, MKV y WEBM. Gratis en Windows, Mac y Linux.',
+      description: 'Convierte MP4 a MP3 sin conexión o guarda el sonido en M4A o WAV. También para MOV, MKV y WEBM. App gratis para Windows, Mac y Linux. No se sube nada.',
       h1: 'Extrae el audio de un video.',
       intro: 'Convierte un MP4 a MP3 y quédate solo con el sonido. Tu video nunca sale de tu equipo.',
       steps: [['Agrega tus videos.', 'Uno o varios a la vez.'], ['Elige MP3, M4A o WAV.', '¿Tienes dudas? Elige MP3.'], ['El archivo de audio queda junto al video.', 'El video queda como estaba.']],
@@ -170,7 +170,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-pdf': {
       title: 'Comprimir un PDF gratis, sin subirlo a internet — Socle Tools',
-      description: 'Reduce el tamaño de un PDF para un correo o un formulario sin subirlo a ningún sitio. Tres niveles, varios archivos a la vez. Windows, Mac y Linux.',
+      description: 'Reduce el tamaño de un PDF para un correo o un formulario, sin conexión. Tres niveles, varios archivos a la vez. App gratis para Windows, Mac y Linux.',
       h1: 'Comprime un PDF sin subirlo a internet.',
       intro: 'Reduce el tamaño de un PDF que un correo o un formulario rechaza porque pesa demasiado.',
       steps: [['Agrega tus PDF.', 'Uno o varios a la vez.'], ['Elige un nivel.', 'Recomendado va bien para la mayoría de los PDF.'], ['Los PDF más ligeros quedan junto a los originales.', 'Los originales quedan como estaban.']],
@@ -196,7 +196,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-video': {
       title: 'Comprimir vídeo para WhatsApp, Discord ou e-mail — Socle Tools',
-      description: 'Diminua um vídeo para o WhatsApp, o Discord ou um e-mail, direto no seu computador. App grátis para Windows, Mac e Linux. Sem marca-d’água.',
+      description: 'Diminua o tamanho de um vídeo para o WhatsApp, o Discord ou um e-mail, offline. App grátis para Windows, Mac e Linux. Sem marca-d’água.',
       h1: 'Comprima um vídeo para enviar com facilidade.',
       intro: 'Diminua o tamanho de um vídeo sem enviá-lo a um site. Diga para que ele serve e o app cuida dos ajustes.',
       steps: [['Adicione seu vídeo.', 'Ou vários de uma vez.'], ['Diga para que ele serve.', 'WhatsApp, um e-mail, Discord…'], ['O vídeo mais leve fica ao lado do original.', 'O original continua como estava.']],
@@ -204,7 +204,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'extract-audio': {
       title: 'Extrair áudio de vídeo, MP4 para MP3 — Socle Tools',
-      description: 'Converta MP4 para MP3 ou salve o som em M4A ou WAV, direto no seu computador. Também para MOV, MKV e WEBM. Grátis para Windows, Mac e Linux.',
+      description: 'Converta MP4 para MP3 offline ou salve o som em M4A ou WAV. Também para MOV, MKV e WEBM. App grátis para Windows, Mac e Linux. Nada é enviado.',
       h1: 'Extraia o áudio de um vídeo.',
       intro: 'Converta um MP4 para MP3 e fique só com o som. Seu vídeo nunca sai do seu computador.',
       steps: [['Adicione seus vídeos.', 'Um ou vários de uma vez.'], ['Escolha MP3, M4A ou WAV.', 'Na dúvida, escolha MP3.'], ['O arquivo de áudio fica ao lado do vídeo.', 'O vídeo continua como estava.']],
@@ -212,7 +212,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-pdf': {
       title: 'Comprimir PDF grátis, sem enviar a um site — Socle Tools',
-      description: 'Diminua o tamanho de um PDF para um e-mail ou um formulário sem enviá-lo a um site. Três níveis, vários arquivos de uma vez. Grátis para Windows, Mac e Linux.',
+      description: 'Diminua o tamanho de um PDF para um e-mail ou um formulário, offline. Três níveis, vários arquivos de uma vez. App grátis para Windows, Mac e Linux.',
       h1: 'Comprima um PDF direto no computador.',
       intro: 'Diminua o tamanho de um PDF que o e-mail ou o formulário recusa por ser pesado demais.',
       steps: [['Adicione seus PDFs.', 'Um ou vários de uma vez.'], ['Escolha um nível.', 'Recomendado serve para a maioria dos PDFs.'], ['Os PDFs menores ficam ao lado dos originais.', 'Os originais continuam como estavam.']],
@@ -238,7 +238,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-video': {
       title: 'Kompres video untuk WhatsApp, Discord, atau email — Socle Tools',
-      description: 'Kecilkan video untuk WhatsApp, Discord, atau email, langsung di komputer Anda. Aplikasi gratis untuk Windows, Mac, dan Linux. Tanpa watermark.',
+      description: 'Kecilkan ukuran video untuk WhatsApp, Discord, atau email secara offline. Aplikasi gratis untuk Windows, Mac, dan Linux. Tanpa unggah, tanpa watermark.',
       h1: 'Kompres video agar mudah dikirim.',
       intro: 'Perkecil ukuran video langsung di komputer Anda. Pilih tujuan videonya, dan aplikasi mengurus pengaturannya.',
       steps: [['Tambahkan video Anda.', 'Atau beberapa sekaligus.'], ['Pilih tujuan videonya.', 'WhatsApp, email, Discord…'], ['Video yang lebih kecil muncul di samping file asli.', 'File asli tetap seperti semula.']],
@@ -254,7 +254,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
     },
     'compress-pdf': {
       title: 'Kompres PDF gratis tanpa unggah — Socle Tools',
-      description: 'Kecilkan PDF untuk email atau formulir online tanpa mengirimnya ke situs web. Tiga tingkat, beberapa file sekaligus. Gratis untuk Windows, Mac, dan Linux.',
+      description: 'Kecilkan ukuran PDF secara offline untuk email atau formulir. Tiga tingkat, beberapa file sekaligus. Aplikasi gratis untuk Windows, Mac, dan Linux.',
       h1: 'Kompres PDF tanpa mengunggahnya.',
       intro: 'Perkecil ukuran PDF yang ditolak email atau formulir online karena terlalu besar.',
       steps: [['Tambahkan PDF Anda.', 'Satu atau beberapa sekaligus.'], ['Pilih tingkat.', 'Disarankan cocok untuk kebanyakan PDF.'], ['PDF yang lebih kecil muncul di samping file asli.', 'File asli tetap seperti semula.']],
