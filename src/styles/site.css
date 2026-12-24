@@ -75,7 +75,7 @@ p{margin:0}
 .before .clip{transform:translateY(-90%) rotate(-2deg);opacity:0}
 /* Play: the bird sings, and its sound comes out of the video, bar by bar */
 .listen{--read:3s;--start:.7s;display:grid;grid-template-columns:minmax(0,1fr);width:100%;font-size:20px;font-weight:600;line-height:1}
-.video{aspect-ratio:16/9;border-radius:12px;overflow:hidden;transition:opacity .6s calc(var(--start) + var(--read));opacity:.55}
+.video{aspect-ratio:16/9;border-radius:12px;overflow:hidden}
 .video svg{display:block;width:100%;height:100%}
 .sound{order:3;display:flex;gap:clamp(2px,.35vw,5px);height:110px;margin-top:20px}
 .sound i{flex:1;background:#ff7aa2;clip-path:inset(calc(50% - var(--h)*.5%) 0 round 99px);transition:clip-path .45s var(--ease-out),background .2s;transition-delay:calc(var(--start) + var(--i)*var(--read)/48)}
@@ -99,7 +99,6 @@ p{margin:0}
 @keyframes shown{0%{opacity:0}4%{opacity:1}100%{opacity:0}}
 @keyframes look{12%,46%{transform:rotate(-9deg)}56%{transform:rotate(-4deg)}66%,90%{transform:rotate(-10deg)}}
 @keyframes sing{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}}
-.before .video{opacity:1}
 .before .sound i{clip-path:inset(calc(50% - 2px) 0 round 99px);background:rgba(255,255,255,.3)}
 .before .track b{width:0}
 .before .gives{opacity:.4}
