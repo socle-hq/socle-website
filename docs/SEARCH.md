@@ -35,7 +35,7 @@ The property is the domain `heyramzy.com`.
 ## One page per tool
 
 - Five tools have their own page, in every language: Convert images, Compress video, Extract audio, Compress PDF, Merge PDF. Each answers one search ("convert HEIC to JPG offline", "compress video for Discord").
-- The phrases were chosen by judgement, not from data. Correct them with what Search Console shows, then decide whether other tools need a page.
+- Each page carries the words people type in its title, its big title and its first sentence: "HEIC to JPG", "compress a video", "reduce the size", "MP4 to MP3", "extract audio", "compress a PDF", and what the same search says in each language ("MP4 in MP3 umwandeln", "video ke MP3"). They were read from the pages Google already shows for these searches, not from search volumes. Correct them with what Search Console shows, then decide whether other tools need a page.
 - A page must say something of its own: formats, limits, what to choose. No near-copies.
 
 ## What to expect
