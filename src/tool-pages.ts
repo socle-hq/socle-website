@@ -23,13 +23,13 @@ export const toolScreens: Record<ToolPageId, { wide: number; phone: number }> = 
   'merge-pdf': { wide: 671, phone: 1110 },
 };
 
-export const toolLabels: Record<Locale, { back: string; facts: string; others: string }> = {
-  en: { back: 'All tools', facts: 'Good to know', others: 'Other tools' },
-  fr: { back: 'Tous les outils', facts: 'Bon à savoir', others: 'Autres outils' },
-  de: { back: 'Alle Werkzeuge', facts: 'Gut zu wissen', others: 'Weitere Werkzeuge' },
-  es: { back: 'Todas las herramientas', facts: 'Bueno saberlo', others: 'Otras herramientas' },
-  'pt-br': { back: 'Todas as ferramentas', facts: 'Bom saber', others: 'Outras ferramentas' },
-  id: { back: 'Semua alat', facts: 'Perlu diketahui', others: 'Alat lainnya' },
+export const toolLabels: Record<Locale, { back: string; facts: string; others: string; listen: string }> = {
+  en: { back: 'All tools', facts: 'Good to know', others: 'Other tools', listen: 'Listen' },
+  fr: { back: 'Tous les outils', facts: 'Bon à savoir', others: 'Autres outils', listen: 'Écouter' },
+  de: { back: 'Alle Werkzeuge', facts: 'Gut zu wissen', others: 'Weitere Werkzeuge', listen: 'Anhören' },
+  es: { back: 'Todas las herramientas', facts: 'Bueno saberlo', others: 'Otras herramientas', listen: 'Escuchar' },
+  'pt-br': { back: 'Todas as ferramentas', facts: 'Bom saber', others: 'Outras ferramentas', listen: 'Ouvir' },
+  id: { back: 'Semua alat', facts: 'Perlu diketahui', others: 'Alat lainnya', listen: 'Dengarkan' },
 };
 
 export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
