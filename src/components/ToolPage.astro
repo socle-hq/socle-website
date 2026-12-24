@@ -1,0 +1,88 @@
+---
+import Sprite from './Sprite.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import HeadCommon from './HeadCommon.astro';
+import '../styles/socle.css';
+import '../styles/site.css';
+import { locales, languages, strings, type Locale } from '../i18n';
+import { toolsPage, fill } from '../tools';
+import { toolPages, toolLabels, toolScreens, toolPageIds, type ToolPageId } from '../tool-pages';
+
+interface Props { lang: Locale; id: ToolPageId }
+const { lang, id } = Astro.props;
+const p = toolPages[lang][id];
+const labels = toolLabels[lang];
+const t = strings[lang];
+const tools = toolsPage[lang].categories.flatMap((c) => c.tools);
+const tool = tools.find((x) => x.id === id)!;
+const others = toolPageIds.filter((x) => x !== id).map((x) => tools.find((y) => y.id === x)!);
+const screen = (kind: string) => `/assets/screens/${lang}/${id}-tool${kind}.webp`;
+const site = 'https://socle.heyramzy.com';
+const page = `tools/${id}/`;
+const url = site + languages[lang].path + page;
+---
+<!doctype html>
+<html lang={languages[lang].tag}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p.title}</title>
+<meta name="description" content={p.description}>
+<link rel="canonical" href={url}>
+{locales.map((l) => <link rel="alternate" hreflang={languages[l].tag} href={site + languages[l].path + page}>)}
+<link rel="alternate" hreflang="x-default" href={site + '/' + page}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={languages[lang].og}>
+<meta property="og:site_name" content="Socle Tools">
+<meta property="og:title" content={p.title}>
+<meta property="og:description" content={p.description}>
+<meta property="og:image" content={site + '/assets/og.png'}>
+<HeadCommon />
+</head>
+<body>
+<Sprite />
+<Header lang={lang} page={page} />
+
+<main class="tools-page tool-page">
+  <div class="wrap">
+    <a class="back" href={languages[lang].path + 'tools/'}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{labels.back}</a>
+    <h1>{p.h1}</h1>
+    <p class="tools-intro">{p.intro}</p>
+    <div class="tool-cta">
+      <a class="btn btn-primary" href={languages[lang].path + '#download'}><svg aria-hidden="true"><use href="#i-download"/></svg>{t.cta}</a>
+      <p>{t.heroMeta}</p>
+    </div>
+
+    <figure class="tool-shot">
+      {['light', 'dark'].map((theme) => <picture class={`${theme}-only`}><source media="(max-width:560px)" srcset={screen(`-phone-${theme}`)} width="820" height={toolScreens[id].phone}><img src={screen(`-${theme}`)} alt={`Socle Tools: ${tool.name}`} width="1488" height={toolScreens[id].wide}></picture>)}
+    </figure>
+
+    <section class="tool-cat" aria-labelledby="how">
+      <h2 id="how">{t.navHow}</h2>
+      <ol class="tool-steps">
+        {p.steps.map(([title, text], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><b>{title}</b><span>{text}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="tool-cat" aria-labelledby="facts">
+      <h2 id="facts">{labels.facts}</h2>
+      <dl class="tool-facts">
+        {p.facts.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="tool-cat" aria-labelledby="others">
+      <h2 id="others">{labels.others}</h2>
+      <ul class="tool-grid tool-others">
+        {others.map((o) => <li><span class="ic"><svg aria-hidden="true"><use href={'#' + o.icon}/></svg></span><b><a href={`${languages[lang].path}tools/${o.id}/`}>{o.name}</a></b><span>{o.desc}</span></li>)}
+      </ul>
+      <a class="link tool-all" href={languages[lang].path + 'tools/'}>{fill(toolsPage[lang].seeAll, lang)}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+  </div>
+</main>
+
+<Footer lang={lang} />
+</body>
+</html>
