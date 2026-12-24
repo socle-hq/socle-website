@@ -2,7 +2,10 @@
 // (socle-tools v0.0.13); option names are the app's own. Check them again when a tool changes.
 import type { Locale } from './i18n';
 
-export interface ToolPage { title: string; description: string; h1: string; intro: string; steps: [string, string][]; facts: [string, string][] }
+export interface ToolPage { title: string; description: string; h1: string; intro: string; steps?: [string, string][]; result?: ToolResult; facts: [string, string][] }
+// A real file put through the app, shown in place of the steps. Sizes are the ones measured (MB).
+export interface ToolResult { title: string; note: string; before: string; after: string; beforeNote: string; afterNote: string; unit: string }
+export const toolResults: Partial<Record<ToolPageId, { before: number; after: number }>> = { 'compress-video': { before: 99, after: 8 } };
 export const toolPageIds = ['convert-images', 'compress-video', 'extract-audio', 'compress-pdf', 'merge-pdf'] as const;
 export type ToolPageId = (typeof toolPageIds)[number];
 
@@ -39,7 +42,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Make a video small enough for WhatsApp, Discord or an email, right on your computer. Free app for Windows, Mac and Linux. No upload, no watermark.',
       h1: 'Make a video small enough to send.',
       intro: 'Say what the video is for, and the app takes care of the settings. It all happens on your computer, with no upload and no watermark.',
-      steps: [['Add your video.', 'Or several at a time.'], ['Say what it’s for.', 'WhatsApp, an email, Discord…'], ['The smaller video appears next to the original.', 'The original stays as it was.']],
+      result: { title: 'Same video, much lighter.', note: '37 seconds filmed in 4K, compressed with “For a message”.', before: 'Before', after: 'After', beforeNote: 'Too big for an email', afterNote: 'Ready to send', unit: 'MB' },
       facts: [['Why your video is refused', 'One minute filmed on a phone can weigh more than 100 MB. Many email services refuse anything over 25 MB.'], ['No settings to learn', 'You say where the video is going, not which resolution you need. If a site gives you a limit, just type it.'], ['When the video is long', 'A very long video can’t be tiny and still look good. For an email, the limit is about 9 minutes.']],
     },
     'extract-audio': {
@@ -81,7 +84,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Réduisez une vidéo pour WhatsApp, Discord ou un e-mail, directement sur votre ordinateur. Logiciel gratuit pour Windows, Mac et Linux. Sans filigrane.',
       h1: 'Une vidéo assez légère pour être envoyée.',
       intro: 'Dites à quoi va servir la vidéo, l’application s’occupe des réglages. Tout se passe sur votre ordinateur, sans filigrane.',
-      steps: [['Ajoutez votre vidéo.', 'Ou plusieurs à la fois.'], ['Dites à quoi elle va servir.', 'WhatsApp, un e-mail, Discord…'], ['La vidéo allégée arrive à côté de l’originale.', 'L’originale reste telle quelle.']],
+      result: { title: 'La même vidéo, bien plus légère.', note: '37 secondes filmées en 4K, compressées avec « Pour un message ».', before: 'Avant', after: 'Après', beforeNote: 'Trop lourde pour un e-mail', afterNote: 'Prête à envoyer', unit: 'Mo' },
       facts: [['Pourquoi votre vidéo est refusée', 'Une minute filmée au téléphone peut peser plus de 100 Mo. Beaucoup de messageries refusent les pièces jointes de plus de 25 Mo.'], ['Aucun réglage à connaître', 'Vous dites où va la vidéo, pas quelle résolution il faut. Si un site impose une limite, indiquez-la.'], ['Quand la vidéo est longue', 'Une très longue vidéo ne peut pas être minuscule et rester belle. Pour un e-mail, la limite est d’environ 9 minutes.']],
     },
     'extract-audio': {
@@ -123,7 +126,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Videos für WhatsApp, Discord oder E-Mails komprimieren, direkt auf Ihrem Computer. Kostenlose App für Windows, Mac und Linux. Ohne Upload und Wasserzeichen.',
       h1: 'Videos klein genug zum Verschicken.',
       intro: 'Sagen Sie, wofür das Video gedacht ist, um die Einstellungen kümmert sich die App. Alles auf Ihrem Computer, ohne Wasserzeichen.',
-      steps: [['Fügen Sie Ihr Video hinzu.', 'Oder mehrere auf einmal.'], ['Sagen Sie, wofür es ist.', 'WhatsApp, eine E-Mail, Discord …'], ['Das kleinere Video landet neben dem Original.', 'Das Original bleibt, wie es war.']],
+      result: { title: 'Dasselbe Video, viel kleiner.', note: '37 Sekunden in 4K gefilmt, komprimiert mit „Für eine Nachricht“.', before: 'Vorher', after: 'Nachher', beforeNote: 'Zu groß für eine E-Mail', afterNote: 'Bereit zum Verschicken', unit: 'MB' },
       facts: [['Warum Ihr Video abgelehnt wird', 'Eine Minute Handyvideo kann über 100 MB groß sein. Viele E-Mail-Anbieter lassen höchstens 25 MB zu.'], ['Keine Einstellungen nötig', 'Sie sagen, wohin das Video soll, nicht welche Auflösung es braucht. Nennt eine Website ein Limit, geben Sie es einfach ein.'], ['Wenn das Video lang ist', 'Ein sehr langes Video kann nicht winzig sein und trotzdem gut aussehen. Für eine E-Mail sind etwa 9 Minuten das Maximum.']],
     },
     'extract-audio': {
@@ -165,7 +168,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Reduce un video para WhatsApp, Discord o el correo, directamente en tu equipo. App gratis para Windows, Mac y Linux. Sin subir nada y sin marca de agua.',
       h1: 'Un video ligero, listo para enviar.',
       intro: 'Di para qué es el video y la app se encarga de los ajustes. Todo ocurre en tu equipo, sin marca de agua.',
-      steps: [['Agrega tu video.', 'O varios a la vez.'], ['Di para qué es.', 'WhatsApp, un correo, Discord…'], ['El video más ligero queda junto al original.', 'El original queda como estaba.']],
+      result: { title: 'El mismo video, mucho más ligero.', note: '37 segundos grabados en 4K, comprimidos con «Para un mensaje».', before: 'Antes', after: 'Después', beforeNote: 'Demasiado pesado para un correo', afterNote: 'Listo para enviar', unit: 'MB' },
       facts: [['Por qué rechazan tu video', 'Un minuto grabado con el teléfono puede pesar más de 100 MB. Muchos servicios de correo no aceptan más de 25 MB.'], ['Sin ajustes que aprender', 'Dices adónde va el video, no qué resolución necesita. Si un sitio pone un límite, solo escríbelo.'], ['Si el video es largo', 'Un video muy largo no puede ser diminuto y verse bien. Para un correo, el límite es de unos 9 minutos.']],
     },
     'extract-audio': {
@@ -207,7 +210,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Diminua um vídeo para o WhatsApp, o Discord ou um e-mail, direto no seu computador. App grátis para Windows, Mac e Linux. Sem marca-d’água.',
       h1: 'Um vídeo leve, pronto para enviar.',
       intro: 'Diga para que serve o vídeo e o app cuida dos ajustes. Tudo acontece no seu computador, sem marca-d’água.',
-      steps: [['Adicione seu vídeo.', 'Ou vários de uma vez.'], ['Diga para que ele serve.', 'WhatsApp, um e-mail, Discord…'], ['O vídeo mais leve fica ao lado do original.', 'O original continua como estava.']],
+      result: { title: 'O mesmo vídeo, bem mais leve.', note: '37 segundos filmados em 4K, comprimidos com “Para uma mensagem”.', before: 'Antes', after: 'Depois', beforeNote: 'Pesado demais para um e-mail', afterNote: 'Pronto para enviar', unit: 'MB' },
       facts: [['Por que seu vídeo é recusado', 'Um minuto filmado no celular pode passar de 100 MB. Muitos serviços de e-mail não aceitam mais de 25 MB.'], ['Nenhum ajuste para aprender', 'Você diz para onde vai o vídeo, não qual resolução ele precisa ter. Se um site tiver um limite, é só digitar.'], ['Quando o vídeo é longo', 'Um vídeo muito longo não pode ser minúsculo e continuar bonito. Para um e-mail, o limite é de uns 9 minutos.']],
     },
     'extract-audio': {
@@ -249,7 +252,7 @@ export const toolPages: Record<Locale, Record<ToolPageId, ToolPage>> = {
       description: 'Kecilkan video untuk WhatsApp, Discord, atau email, langsung di komputer Anda. Aplikasi gratis untuk Windows, Mac, dan Linux. Tanpa watermark.',
       h1: 'Kecilkan video agar mudah dikirim.',
       intro: 'Pilih untuk apa videonya, aplikasi yang mengurus pengaturannya. Semuanya berjalan di komputer Anda, tanpa watermark.',
-      steps: [['Tambahkan video Anda.', 'Atau beberapa sekaligus.'], ['Pilih untuk apa videonya.', 'WhatsApp, email, Discord…'], ['Video yang lebih kecil muncul di samping file asli.', 'File asli tetap seperti semula.']],
+      result: { title: 'Video yang sama, jauh lebih ringan.', note: 'Rekaman 4K berdurasi 37 detik, dikompres dengan “Untuk pesan”.', before: 'Sebelum', after: 'Sesudah', beforeNote: 'Terlalu besar untuk email', afterNote: 'Siap dikirim', unit: 'MB' },
       facts: [['Mengapa video Anda ditolak', 'Satu menit rekaman ponsel bisa lebih dari 100 MB. Banyak layanan email menolak file di atas 25 MB.'], ['Tidak perlu paham pengaturan', 'Cukup pilih ke mana videonya dikirim, bukan resolusinya. Jika ada batas ukuran, tinggal ketik angkanya.'], ['Jika videonya panjang', 'Video yang sangat panjang sulit dibuat kecil tanpa menurunkan kualitasnya. Untuk email, batasnya sekitar 9 menit.']],
     },
     'extract-audio': {

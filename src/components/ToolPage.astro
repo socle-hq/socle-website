@@ -7,7 +7,7 @@ import '../styles/socle.css';
 import '../styles/site.css';
 import { locales, languages, strings, type Locale } from '../i18n';
 import { toolsPage, fill } from '../tools';
-import { toolPages, toolLabels, toolScreens, toolPageIds, type ToolPageId } from '../tool-pages';
+import { toolPages, toolLabels, toolScreens, toolResults, toolPageIds, type ToolPageId } from '../tool-pages';
 
 interface Props { lang: Locale; id: ToolPageId }
 const { lang, id } = Astro.props;
@@ -17,6 +17,7 @@ const t = strings[lang];
 const tools = toolsPage[lang].categories.flatMap((c) => c.tools);
 const tool = tools.find((x) => x.id === id)!;
 const others = toolPageIds.filter((x) => x !== id).map((x) => tools.find((y) => y.id === x)!);
+const size = toolResults[id];
 const screen = (kind: string) => `/assets/screens/${lang}/${id}-tool${kind}.webp`;
 const site = 'https://socle.heyramzy.com';
 const page = `tools/${id}/`;
@@ -59,12 +60,24 @@ const url = site + languages[lang].path + page;
       {['light', 'dark'].map((theme) => <picture class={`${theme}-only`}><source media="(max-width:900px)" srcset={screen(`-phone-${theme}`)} width="700" height={toolScreens[id].phone}><img src={screen(`-${theme}`)} alt={`Socle Tools: ${tool.name}`} width="1488" height={toolScreens[id].wide}></picture>)}
     </figure>
 
-    <section class="tool-cat" aria-labelledby="how">
+    {p.result && size && <section class="tool-cat tool-result" aria-labelledby="result">
+      <h2 id="result">{p.result.title}</h2>
+      <p class="result-note">{p.result.note}</p>
+      <div class="result-photo"><picture><source media="(max-width:560px)" srcset={`/assets/examples/${id}-small.webp`} width="960" height="420"><img src={`/assets/examples/${id}.webp`} alt="" width="1920" height="840" loading="lazy"></picture></div>
+      <dl class="result-sizes">
+        {([['before', p.result.beforeNote], ['after', p.result.afterNote]] as const).map(([k, note]) => <div class={k}>
+          <dt>{p.result![k]}</dt>
+          <dd><b>{size[k]}&nbsp;{p.result!.unit}</b><i class="bar" aria-hidden="true"><i style={`--w:${size[k] / size.before}`}></i></i><span>{note}</span></dd>
+        </div>)}
+      </dl>
+    </section>}
+
+    {p.steps && <section class="tool-cat" aria-labelledby="how">
       <h2 id="how">{t.navHow}</h2>
       <ol class="tool-steps">
         {p.steps.map(([title, text], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><b>{title}</b><span>{text}</span></li>)}
       </ol>
-    </section>
+    </section>}
 
     <section class="tool-cat" aria-labelledby="facts">
       <h2 id="facts">{labels.facts}</h2>
@@ -84,5 +97,19 @@ const url = site + languages[lang].path + page;
 </main>
 
 <Footer lang={lang} />
+{p.result && <script is:inline>
+  // The second bar starts as long as the first, then shrinks once, when it comes into view.
+  (function () {
+    var box = document.querySelector('.result-sizes');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    box.classList.add('waiting');
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      setTimeout(function () { box.classList.remove('waiting'); }, 350);
+    }, { threshold: .6 });
+    io.observe(box);
+  })();
+</script>}
 </body>
 </html>
