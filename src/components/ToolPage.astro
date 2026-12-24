@@ -1,13 +1,14 @@
 ---
 import Sprite from './Sprite.astro';
 import Header from './Header.astro';
+import ToolArt from './ToolArt.astro';
 import Footer from './Footer.astro';
 import HeadCommon from './HeadCommon.astro';
 import '../styles/socle.css';
 import '../styles/site.css';
 import { locales, languages, strings, type Locale } from '../i18n';
 import { toolsPage, fill } from '../tools';
-import { toolPages, toolLabels, toolScreens, toolResults, toolPageIds, type ToolPageId } from '../tool-pages';
+import { toolPages, toolLabels, toolScreens, toolResults, toolArt, toolPageIds, type ToolPageId } from '../tool-pages';
 
 interface Props { lang: Locale; id: ToolPageId }
 const { lang, id } = Astro.props;
@@ -18,6 +19,8 @@ const tools = toolsPage[lang].categories.flatMap((c) => c.tools);
 const tool = tools.find((x) => x.id === id)!;
 const others = toolPageIds.filter((x) => x !== id).map((x) => tools.find((y) => y.id === x)!);
 const size = toolResults[id];
+// These languages write the plural of PDF with an s.
+const art = toolArt[id] && { ...toolArt[id]!, from: toolArt[id]!.from.replace(/PDF$/, ['en', 'de', 'pt-br'].includes(lang) ? 'PDFs' : 'PDF') };
 const screen = (kind: string) => `/assets/screens/${lang}/${id}-tool${kind}.webp`;
 const site = 'https://socle.heyramzy.com';
 const page = `tools/${id}/`;
@@ -46,7 +49,7 @@ const url = site + languages[lang].path + page;
 <Sprite />
 <Header lang={lang} page={page} />
 
-<main class:list={['tools-page', 'tool-page', { 'with-result': p.result }]}>
+<main class:list={['tools-page', 'tool-page', { 'with-result': p.result || art }]}>
   <div class="wrap">
     <a class="back" href={languages[lang].path + 'tools/'}><svg aria-hidden="true"><use href="#i-arrow"/></svg>{labels.back}</a>
     <div class="tool-head">
@@ -68,11 +71,11 @@ const url = site + languages[lang].path + page;
         <i class="bar" aria-hidden="true"><i style={`--w:${size.after / size.before}`}></i></i>
         <p>{p.result.source}</p>
       </div>
-    </div> : <figure class="tool-shot">
+    </div> : art ? <ToolArt id={id} lang={lang} from={art.from} to={art.to} /> : <figure class="tool-shot">
       {['light', 'dark'].map((theme) => <picture class={`${theme}-only`}><source media="(max-width:900px)" srcset={screen(`-phone-${theme}`)} width="700" height={toolScreens[id].phone}><img src={screen(`-${theme}`)} alt={`Socle Tools: ${tool.name}`} width="1488" height={toolScreens[id].wide}></picture>)}
     </figure>}
 
-    {p.steps && <section class="tool-cat" aria-labelledby="how">
+    {p.steps && !art && <section class="tool-cat" aria-labelledby="how">
       <h2 id="how">{t.navHow}</h2>
       <ol class="tool-steps">
         {p.steps.map(([title, text], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><b>{title}</b><span>{text}</span></li>)}

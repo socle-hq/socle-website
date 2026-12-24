@@ -6,6 +6,11 @@ export interface ToolPage { title: string; description: string; h1: string; intr
 // A real file put through the app, shown in place of the screen and the steps. Sizes are the ones measured (MB).
 export interface ToolResult { file: string; source: string; unit: string }
 export const toolResults: Partial<Record<ToolPageId, { before: number; after: number }>> = { 'compress-video': { before: 99, after: 8 } };
+// Tools whose page opens on a drawn picture (ToolArt) in place of the screen and the steps.
+export const toolArt: Partial<Record<ToolPageId, { from: string; to: string }>> = {
+  'extract-audio': { from: 'MP4', to: 'MP3' },
+  'merge-pdf': { from: '3 PDF', to: '1 PDF' },
+};
 export const toolPageIds = ['convert-images', 'compress-video', 'extract-audio', 'compress-pdf', 'merge-pdf'] as const;
 export type ToolPageId = (typeof toolPageIds)[number];
 

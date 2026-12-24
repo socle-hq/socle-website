@@ -1,0 +1,39 @@
+---
+// The picture that opens a tool page: drawn objects, one movement, the same one the tool makes.
+// Without script or motion, the finished picture is shown.
+import type { Locale } from '../i18n';
+import type { ToolPageId } from '../tool-pages';
+
+interface Props { id: ToolPageId; lang: Locale; from: string; to: string }
+const { id, lang, from, to } = Astro.props;
+const sheets = ['letter', 'resume', 'diploma'];
+// Loudness of a real guitar recording, cut into 48 parts.
+const sound = [9, 29, 27, 40, 51, 43, 33, 40, 37, 50, 45, 42, 35, 30, 35, 45, 42, 37, 39, 41, 48, 39, 48, 65, 52, 85, 68, 68, 67, 51, 43, 54, 44, 29, 100, 81, 66, 53, 42, 35, 27, 22, 17, 14, 12, 8, 6, 6];
+---
+<div class={`art art-${id}`}>
+  <p class="art-label"><span>{from}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg><b>{to}</b></p>
+  <div class="art-scene" aria-hidden="true">
+    {id === 'merge-pdf' && <div class="sheets">
+      {sheets.map((s) => <img class={s} src={`/assets/examples/${s}-${lang}.webp`} alt="" width="620" height="877">)}
+      <svg class="clip" viewBox="0 0 44 120" fill="none" stroke-linecap="round"><path d="M10 34v56a12 12 0 0 0 24 0V22a16 16 0 0 0-32 0" transform="translate(4 6)"/></svg>
+    </div>}
+    {id === 'extract-audio' && <div class="film">
+      <img src="/assets/examples/turntable.svg" alt="" width="1600" height="900">
+      {sound.map((v, i) => <i style={`--i:${i};--h:${v}`}></i>)}
+      <svg class="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32"/><path d="M26 20.5v23a1.5 1.5 0 0 0 2.3 1.3l18-11.5a1.5 1.5 0 0 0 0-2.6l-18-11.5a1.5 1.5 0 0 0-2.3 1.3z"/></svg>
+    </div>}
+  </div>
+</div>
+<script is:inline>
+  // Plays each time the picture comes into view, and gets ready again once it has left.
+  (function () {
+    var art = document.querySelector('.art'), wait;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    art.classList.add('before');
+    new IntersectionObserver(function (e) {
+      var r = e[e.length - 1].intersectionRatio;
+      if (r === 0) { clearTimeout(wait); wait = 0; art.classList.add('before'); }
+      else if (r >= .6 && !wait) wait = setTimeout(function () { art.classList.remove('before'); }, 900);
+    }, { threshold: [0, .6] }).observe(art);
+  })();
+</script>
