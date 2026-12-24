@@ -40,8 +40,8 @@ p{margin:0}
 
 /* One tool */
 .tool-page h1{font-size:clamp(36px,5vw,60px);line-height:1.05;max-width:19ch;text-wrap:balance}
-.tool-cta{margin-top:32px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
-.tool-cta p{font-size:14px;color:var(--muted-foreground)}
+.tool-cta{margin-top:32px}
+.tool-cta p{margin-top:16px;font-size:14px;color:var(--muted-foreground)}
 .tool-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
 .tool-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:4px;align-content:start}
 .tool-steps .num{grid-row:span 2;width:28px;height:28px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:12.5px;border:1px solid var(--border-strong);color:var(--muted-foreground)}
