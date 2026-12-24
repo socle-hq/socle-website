@@ -10,7 +10,7 @@ const t = strings[lang];
 // On another page, the section links lead back to the home page.
 const home = page ? languages[lang].path : '';
 const tools = languages[lang].path + 'tools/';
-const onTools = page === 'tools/' ? 'page' : undefined;
+const onTools = page === 'tools/' ? 'page' : page.startsWith('tools/') ? 'true' : undefined;
 ---
 {/* On the home page the header's Download button starts hidden on phones, until the hero's own button scrolls away. */}
 <header class:list={['top', !page && 'has-hero']}>

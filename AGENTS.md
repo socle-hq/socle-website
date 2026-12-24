@@ -6,7 +6,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 - The public site of [Socle Tools](https://github.com/socle-hq/socle-tools), the first project of the Socle brand: an offline desktop app for files (PDF, images, video and audio), open source and free.
 - Address: https://socle.heyramzy.com (set in `public/CNAME` and `astro.config.mjs`).
-- Pages: home (hero, how it works in 3 steps, the promise, download, first launch help), tools (every tool of the current release, by category), what's new and privacy.
+- Pages: home (hero, how it works in 3 steps, the promise, download, first launch help), tools (every tool of the current release, by category), one page for each of five tools (`/tools/<tool>/`), what's new and privacy.
 - Six languages, the same as the app: English (`/`), Français (`/fr/`), Deutsch (`/de/`), Español (`/es/`), Português (`/pt-br/`), Bahasa Indonesia (`/id/`).
 
 ## Stack and commands
@@ -18,11 +18,12 @@ Read this before changing anything in this repository. Every agent follows it; `
 ## Structure
 
 - `src/pages/` — routes only. `index.astro`, `tools/`, `whats-new/`, `privacy/` for English; `[lang]/…` for the other languages; `sitemap.xml.ts` lists every page in every language.
-- `src/components/` — `Page.astro` (home), `Tools.astro` (tools page), `WhatsNew.astro`, `Privacy.astro`, shared by every language; `Header.astro`, `Footer.astro` (also holds the shared client script: theme, segmented controls, menu and language list animations), `HeadCommon.astro` (meta, hreflang, share tags), `Sprite.astro` (inline Lucide icons).
+- `src/components/` — `Page.astro` (home), `Tools.astro` (tools page), `ToolPage.astro` (one tool), `WhatsNew.astro`, `Privacy.astro`, shared by every language; `Header.astro`, `Footer.astro` (also holds the shared client script: theme, segmented controls, menu and language list animations), `HeadCommon.astro` (meta, hreflang, share tags), `Sprite.astro` (inline Lucide icons).
 - `src/i18n.ts` — every string of the home, header, footer, what's new and privacy pages, per language. Terms follow the app's own translations.
 - `src/changelog.ts` — reads the What's new content at build time from the latest published release of socle-tools, whose tag GitHub gives in the redirect of a download link: `CHANGELOG.md` (English, the reference) and `locales/<language>/CHANGELOG.md` (translations, English shown for a missing version). `## Unreleased` sections are ignored. Never copied by hand. The build fails if `CHANGELOG.md` can't be read; `SOCLE_TOOLS_REF=<branch>` reads another branch for a local check. `WhatsNew.astro` shows it; the latest version also appears at the top of the download section.
 - `src/release.ts` — the installers' fixed names and their sizes, read at build time from the latest release (first byte only). A size GitHub doesn't give is left out; the build goes on.
 - `src/tools.ts` — the tools page content per language: names and descriptions copied from the app's `locales/<lang>/main.ftl` in socle-tools.
+- `src/tool-pages.ts` — the pages for one tool, per language: search title and description, three steps, three short answers to what people wonder. Never a list of the options seen in the app: say why the reader needs it and what it changes for them. `toolPageIds` lists the tools that have a page; the tools page, the sitemap and the routes follow it. The address is the same in every language.
 - `src/styles/socle.css` — design tokens from the Socle design system. `src/styles/site.css` — page styles.
 - `public/` — copied as is: brand files, fonts, app screenshots (`assets/screens/<language>/`, light and dark), share image, `CNAME`, `robots.txt`, licences.
 - `docs/WORDS.md` — the words, form of address and text files of Socle, read by both writing skills.
@@ -32,7 +33,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 
 - Work on `dev` (or a branch from it). Only `main` deploys: `.github/workflows/deploy.yml` publishes to GitHub Pages on every push to `main`.
 - After a change: build, review with the skills, commit and push to `dev`, then show the maintainer a preview.
-- **Every visible change goes through the `review-screens` skill** (`.agents/skills/review-screens/SKILL.md`) before it is shown. Here: six languages, light and dark, home, tools, what's new and privacy pages.
+- **Every visible change goes through the `review-screens` skill** (`.agents/skills/review-screens/SKILL.md`) before it is shown. Here: six languages, light and dark, home, tools, one-tool, what's new and privacy pages.
 - Open and merge a pull request `dev` → `main` only when the maintainer says so. Several changes are usually grouped before one merge.
 - `scripts/clean-branches.sh` deletes the merged branches on GitHub, except `main` and `dev`; the maintainer runs it. Leave GitHub's "Automatically delete head branches" setting off: it would delete `dev` too.
 - Commit messages and documentation in English.
@@ -76,6 +77,8 @@ Read this before changing anything in this repository. Every agent follows it; `
 - When the tools list grows past about 25 to 30 tools, add a row of category links at the top of the tools page to jump to each category.
 - The site is rebuilt only on a push to `main` (or a manual run of the Deploy workflow): run Deploy after each published release of the app, to show its version and its changelog. A later correction of the changelog on `main` of socle-tools shows with the next release.
 - The "How it works" screens are made by `scripts/screens.mjs` from the app's 0.1 prototype (`socle-tools/design/`) and the app's own translations, in every language, light and dark, with a closer view for phones. Never edit them by hand: run the script again. It stops if a text has no translation, and writes `src/screens.json`, where the step 1 drop-zone overlay reads its position. Step 2 shows the tool choice screen (only the PDF part: three PDFs dropped), then Compress PDF. Replace them with captures of the real app when it matches; never a drawn screen.
+- `src/styles/site.css` is shared by every page: before adding a class, search for its name, and after a change made for one page, compare the others with the live site, the hero animation of the home page included. A tool page once broke it by reusing `.track`.
+- A one-tool page is text only, on the maintainer's choice: title, one sentence, download button, three steps, three facts, other tools. Drawn animations, photos, videos and captures of the app were tried and removed: they made the page heavy and looked like another site. Check the steps and the facts against the app when a tool changes: formats, sizes, options.
 - The hero has no badge above the title. A badge may come back for a release with news that speaks to everyone, linking to the What's new page (`/whats-new/#<version>`), never to GitHub release notes. Reuse its design, kept in commit e839aae (`.pill` in `src/styles/site.css`, markup in `src/components/Page.astro`):
 
   ```css

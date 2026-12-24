@@ -7,6 +7,7 @@ import '../styles/socle.css';
 import '../styles/site.css';
 import { locales, languages, strings, type Locale } from '../i18n';
 import { toolsPage, fill } from '../tools';
+import { toolPageIds } from '../tool-pages';
 import { latestVersion } from '../changelog';
 
 interface Props { lang: Locale }
@@ -15,6 +16,7 @@ const p = toolsPage[lang];
 const version = await latestVersion();
 const description = fill(p.description, lang, version);
 const t = strings[lang];
+const hasPage = (id: string) => (toolPageIds as readonly string[]).includes(id);
 const site = 'https://socle.heyramzy.com';
 const url = site + languages[lang].path + 'tools/';
 ---
@@ -52,7 +54,7 @@ const url = site + languages[lang].path + 'tools/';
         <h2 id={'cat-' + c.id}><svg aria-hidden="true"><use href={'#' + c.icon}/></svg>{c.name}</h2>
         <ul class="tool-grid">
           {c.tools.map((tool) => (
-            <li><span class="ic"><svg aria-hidden="true"><use href={'#' + tool.icon}/></svg></span><b>{tool.name}</b><span>{tool.desc}</span></li>
+            <li><span class="ic"><svg aria-hidden="true"><use href={'#' + tool.icon}/></svg></span><b>{hasPage(tool.id) ? <a href={`${languages[lang].path}tools/${tool.id}/`}>{tool.name}</a> : tool.name}</b><span>{tool.desc}</span></li>
           ))}
         </ul>
       </section>
