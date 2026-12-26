@@ -20,6 +20,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - `src/pages/` — routes only. `index.astro`, `tools/`, `whats-new/`, `privacy/` for English; `[lang]/…` for the other languages; `sitemap.xml.ts` lists every page in every language.
 - `src/components/` — `Page.astro` (home), `Tools.astro` (tools page), `ToolPage.astro` (one tool), `WhatsNew.astro`, `Privacy.astro`, shared by every language; `Header.astro`, `Footer.astro` (also holds the shared client script: theme, segmented controls, menu and language list animations), `HeadCommon.astro` (meta, hreflang, share tags), `Sprite.astro` (inline Lucide icons).
 - `src/i18n.ts` — every string of the home, header, footer, what's new and privacy pages, per language. Terms follow the app's own translations.
+- In `src/i18n.ts`, `kinds` is the hero sentence that names the kinds of files the app handles. When the app gets a new kind, change it in every language.
 - `src/changelog.ts` — reads the What's new content at build time from the latest published release of socle-tools, whose tag GitHub gives in the redirect of a download link: `CHANGELOG.md` (English, the reference) and `locales/<language>/CHANGELOG.md` (translations, English shown for a missing version). `## Unreleased` sections are ignored. Never copied by hand. The build fails if `CHANGELOG.md` can't be read; `SOCLE_TOOLS_REF=<branch>` reads another branch for a local check. `WhatsNew.astro` shows it; the latest version also appears at the top of the download section.
 - `src/release.ts` — the installers' fixed names and their sizes, read at build time from the latest release (first byte only). A size GitHub doesn't give is left out; the build goes on.
 - `src/tools.ts` — the tools page content per language: tool names match the app; the descriptions are the site's own.
@@ -68,7 +69,7 @@ Read this before changing anything in this repository. Every agent follows it; `
 - A page other than home has a back link that names a fixed destination ("Back to home"), never "previous page".
 - Header: navigation shown above 900px; at 900px and below, a menu button with three uneven bars (20/14/8px) that become an X when open.
 - Section rhythm comes from `--gap` (`clamp(72px, calc(9vw + 36px), 136px)`); do not add ad-hoc section margins.
-- Hero title: about three lines on desktop and phone, one sentence per line on tablet (600 to 960px). Languages other than English use a smaller size, and shrink with the screen under 375px.
+- Hero title: about three lines on desktop and phone, one or two on tablet (600 to 960px). Languages other than English use a smaller size, and shrink with the screen under 375px.
 - On a phone, the download section shows a short note that the app installs on a computer, and the "Other systems" link is hidden.
 
 ## Follow-ups
