@@ -31,7 +31,6 @@ function messages(folder) {
 
 function texts(lang) {
   const m = messages(langs[lang]);
-  const pdfs = m('dropped-kind-pdf', { count: 3 });
   const size = (pages, mb) => `${m('file-pages', { count: pages })} · ${comma(lang) ? mb.replace('.', ',') : mb} ${megabyte(lang)}`;
   return {
     'Drop your files here': m('home-drop-title'),
@@ -44,10 +43,10 @@ function texts(lang) {
     placeholder: m('home-search-placeholder'),
     'What do you want to do?': m('dropped-title'),
     Cancel: m('dropped-cancel'),
-    '5 files ready': m('dropped-files-ready', { count: 3 }),
-    '3 PDFs · 2 images (HEIC)': pdfs,
-    'For the 3 PDFs': m('dropped-for-kind', { kind: pdfs, count: 3 }),
-    ...Object.fromEntries([['Merge PDF', 'In the order you want', 'merge-pdf'], ['Split PDF', 'Extract pages', 'split-pdf'], ['Compress PDF', 'Easier to send by email', 'compress-pdf'], ['PDF to images', 'PNG, JPG or WEBP', 'pdf-images'], ['Images to PDF', 'One page per image', 'images-pdf']]
+    '3 files ready': m('dropped-files-ready', { count: 3 }),
+    '3 PDFs': m('dropped-kind-pdf', { count: 3 }),
+    'Show files': m('dropped-show-files'), 'Hide files': m('dropped-hide-files'),
+    ...Object.fromEntries([['Merge PDF', 'In the order you want', 'merge-pdf'], ['Split PDF', 'Extract pages', 'split-pdf'], ['Compress PDF', 'Easier to send by email', 'compress-pdf'], ['PDF to images', 'PNG, JPG or WEBP', 'pdf-images']]
       .flatMap(([name, desc, id]) => [[name, m(`tool-${id}-name`)], [desc, m(`tool-${id}-description`)]])),
     Files: m('files-title'),
     'Add PDFs': m('add-pdfs'),
@@ -68,10 +67,7 @@ function stage({ screen, phone, words, ratio }) {
   const page = screen === 'home' ? $('.home') : $('.page');
   if (screen === 'home') { $('.browse').remove(); page.querySelector('.sr-only').remove(); if (phone) $('.quick').remove(); }
   if (screen === 'dropped') {
-    page.querySelector('.alert').remove();
-    const second = page.querySelectorAll('.section-label')[1];
-    second.nextElementSibling.remove(); second.remove();
-    if (phone) { page.querySelector('.ph').remove(); page.querySelector('.drop').remove(); }
+    if (phone) page.querySelector('.ph').remove();
     // The app's own hover style.
     [...page.querySelectorAll('.tool')].find((t) => t.textContent.includes('Compress PDF')).style.background = 'var(--surface-sunken)';
   }
@@ -95,12 +91,11 @@ function stage({ screen, phone, words, ratio }) {
   const frame = document.createElement('div');
   document.body.append(frame);
   frame.append(page);
-  Object.assign(page.style, { width: phone ? '362px' : screen === 'home' ? '760px' : '868px', maxWidth: 'none', minHeight: '0', padding: '0', margin: '0' });
+  Object.assign(page.style, { width: phone ? '362px' : { home: '760px', dropped: '640px', 'compress-pdf': '868px' }[screen], maxWidth: 'none', minHeight: '0', padding: '0', margin: '0' });
   const height = page.offsetHeight, width = page.offsetWidth;
-  const H = phone ? 500 : Math.ceil(Math.max(screen === 'home' ? height + 64 : 598, (width + 96) / ratio));
+  const H = phone ? 500 : Math.ceil(Math.max({ home: height + 64, dropped: height + 96, 'compress-pdf': 598 }[screen], (width + 96) / ratio));
   const W = phone ? 410 : Math.round(H * ratio);
-  // The two screens of step 2 share their top edge, so the title does not jump between them.
-  const top = phone || screen === 'home' ? (H - height) / 2 : 32;
+  const top = phone || screen !== 'compress-pdf' ? (H - height) / 2 : 32;
   Object.assign(frame.style, { position: 'fixed', left: 0, top: 0, width: `${W}px`, height: `${H}px`, zIndex: 9999, background: color, boxSizing: 'border-box', paddingLeft: `${(W - width) / 2}px`, paddingTop: `${top}px`, overflow: 'hidden' });
   const rect = (s) => { const r = page.querySelector(s).getBoundingClientRect(); return [r.left / W, r.top / H, r.width / W, r.height / H].map((n) => +(n * 100).toFixed(2)); };
   return { W, H, height, left, zones: screen === 'home' ? { box: rect('.launch'), icon: rect('.big-ico') } : null };
