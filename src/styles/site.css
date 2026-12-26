@@ -165,7 +165,7 @@ p,li{text-wrap:pretty}
 .step-head:hover b,.step.is-on .step-head b{color:var(--foreground)}
 .step.is-on .num{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
 .step-head:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:8px}
-.run{position:absolute;left:44px;right:0;bottom:-1px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:0 50%;z-index:1}
+.run{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--primary);transform:scaleX(0);transform-origin:0 50%;z-index:1}
 .demo.auto .step.is-on .run{animation:run 5.5s linear forwards}
 /* It fills the line before the next step: the last step has none. */
 .step:last-child .run{display:none}
